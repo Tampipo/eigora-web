@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/Tampipo/eigora-web/compare/v0.1.7...v0.1.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* keep the electron in frame in the consecutive measurements video ([a2554f6](https://github.com/Tampipo/eigora-web/commit/a2554f6262011b2eda24e3eeae0b4625aede981b))
+
 ## [0.1.7](https://github.com/Tampipo/eigora-web/compare/v0.1.6...v0.1.7) (2026-11-06)
 
 
