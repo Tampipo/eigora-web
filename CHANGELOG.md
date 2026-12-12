@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.9](https://github.com/Tampipo/eigora-web/compare/v0.1.8...v0.1.9) (2026-12-12)
+
+
+### Bug Fixes
+
+* correct physics formulas ([2c716c0](https://github.com/Tampipo/eigora-web/commit/2c716c0365155edfe3afcfbf192935b22a6986c6))
+* correct physics formulas ([2899c3f](https://github.com/Tampipo/eigora-web/commit/2899c3f070cf162d56c6ee4879f682d670b41d3c))
+
 ## [0.1.8](https://github.com/Tampipo/eigora-web/compare/v0.1.7...v0.1.8) (2026-12-12)
 
 
