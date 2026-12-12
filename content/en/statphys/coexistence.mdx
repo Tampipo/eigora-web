@@ -42,10 +42,10 @@ Solve the equality for $P$ and the temperature dependence separates into an expo
 
 $$
 P(T) = \frac{T}{\lambda^3}\exp\!\left(\frac{f_{\text{solid}}}{T}\right)
-\ \sim\ T^{5/2}\, e^{-L/T}, \qquad L = \varepsilon_c - \frac{3\hbar\omega}{2}
+= \frac{T}{\lambda^3}\left(1 - e^{-\hbar\omega/T}\right)^3 e^{-L/T}, \qquad L = \varepsilon_c - \frac{3\hbar\omega}{2}
 $$
 
-Take a logarithm and the exponential becomes a straight line in $1/T$ with slope $-L$, while the prefactor contributes only $\tfrac{5}{2}\log T$ — a slowly varying correction that bends the line very gently. Over the window plotted, that bend is a few percent.
+Take a logarithm and the exponential becomes a straight line in $1/T$ with slope $-L$, while the prefactor contributes only $\tfrac{5}{2}\log T + 3\log(1 - e^{-\hbar\omega/T})$ — a slowly varying correction that bends the line very gently. Over the window plotted, that bend is a few percent.
 
 Which is exactly what the figure reports: the **exact** $L = \varepsilon_c - 3\hbar\omega/2$ from the model, and the **fitted slope** measured off the curve the way an experimentalist would. They differ, and the difference is the prefactor. A straight-line fit to real sublimation data measures $L$ with the same small bias, for the same reason.
 
@@ -57,7 +57,7 @@ With argon's defaults — $\hbar\omega/k_B = 90\ \text{K}$, $\varepsilon_c/k_B =
 
 Two knobs to try:
 
-- **Mass** moves the curve up or down without tilting it. $m$ enters only through the thermal wavelength $\lambda \propto m^{-1/2}$, which sits in the prefactor, never in the exponent. A heavier atom of the same binding sublimes at lower pressure, but with the same latent heat.
+- **Mass** moves the curve up or down without tilting it. $m$ enters only through the thermal wavelength $\lambda \propto m^{-1/2}$, which sits in the prefactor, never in the exponent. A heavier atom of the same binding sublimes at higher pressure, since $P \propto m^{3/2}$, but with the same latent heat.
 - **$\hbar\omega$** tilts it. Raising the Einstein temperature stiffens the crystal, deepens the zero-point energy, and *lowers* $L$ — a stiffer solid is easier to sublime, at fixed cohesion, because its atoms start with more energy.
 
 ### What this is an instance of

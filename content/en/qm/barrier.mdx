@@ -24,9 +24,15 @@ $$
 T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
-for $\varepsilon < 1$ (tunneling below the barrier). For $\varepsilon > 1$ (above the barrier) the same formula holds with $\sinh \to \sin$. This is the exact result — valid at any energy, not just deep in the tunneling regime.
+for $\varepsilon < 1$ (tunneling below the barrier). For $\varepsilon > 1$ (above the barrier) the square root turns imaginary, and $\sinh(ix) = i\sin x$ gives
 
-For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's mean energy ($E = 2$, so $\varepsilon = 2/3$, $\sigma = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
+$$
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+$$
+
+This is the exact result — valid at any energy, not just deep in the tunneling regime.
+
+For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $\sigma = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
 
 ### The deep-tunneling approximation
 
@@ -54,7 +60,7 @@ $$
       Both sides share one vertical scale, so the transmitted lobe really is
       about a quarter of the incident packet. The measured fraction converges
       to the energy-averaged prediction, well above{" "}
-      <Tex>{`T(\\langle E\\rangle) \\approx 0.192`}</Tex>.
+      <Tex>{`T(E(k_0)) \\approx 0.192`}</Tex>.
     </>
   }
 />

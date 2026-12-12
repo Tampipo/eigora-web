@@ -180,7 +180,7 @@ function BarrierScatteringRun({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-xs text-muted">
           {meanEnergyT !== null && (
             <span className="inline-flex items-baseline gap-1">
-              <Tex>{`T(\\langle E\\rangle)`}</Tex> ={" "}
+              <Tex>{`T(E(k_0))`}</Tex> ={" "}
               <span className="font-mono text-foreground">{meanEnergyT.toFixed(3)}</span>
             </span>
           )}

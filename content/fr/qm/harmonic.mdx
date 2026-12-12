@@ -51,7 +51,7 @@ qui est précisément celle de l'état fondamental. Un paquet préparé à $\sig
 $$
 |c_n|^2 = e^{-|\alpha|^2}\,\frac{|\alpha|^{2n}}{n!},
 \qquad
-\alpha = \sqrt{\frac{m\omega}{2\hbar}}\,x_0 + \frac{i\,k_0}{\sqrt{2m\omega\hbar}}
+\alpha = \sqrt{\frac{m\omega}{2\hbar}}\,x_0 + i\,k_0\sqrt{\frac{\hbar}{2m\omega}}
 $$
 
 de nombre d'occupation moyen $\bar n = |\alpha|^2$ et d'énergie $E = \hbar\omega\left(\bar n + \tfrac12\right)$ — la formule d'un niveau unique, l'entier étant remplacé par une moyenne. Pour $\omega = 1$ et $x_0 = 2{,}5$, on obtient $\bar n = 3{,}125$ et $E = 3{,}625$, le paquet se répartissant sur les états $n = 0$ à $7$ environ.
@@ -59,7 +59,7 @@ de nombre d'occupation moyen $\bar n = |\alpha|^2$ et d'énergie $E = \hbar\omeg
 Trois propriétés le rendent remarquable, et elles sont vérifiées simultanément :
 
 1. **Il ne s'étale pas.** $\Delta x = \sigma_0$ à tout instant. Toute autre gaussienne respire, sa largeur oscillant à $2\omega$ — deux fois la fréquence du va-et-vient.
-2. **Son centre obéit exactement à Newton.** $\langle x\rangle(t) = x_0\cos\omega t + \dfrac{k_0}{m\omega}\sin\omega t$. Le théorème d'Ehrenfest donne $m\,\mathrm{d}^2\langle x\rangle/\mathrm{d}t^2 = -\langle V'(x)\rangle$, et la force étant ici *linéaire*, $\langle V'(x)\rangle = V'(\langle x\rangle)$ : la position moyenne suit la trajectoire classique sans la moindre approximation.
+2. **Son centre obéit exactement à Newton.** $\langle x\rangle(t) = x_0\cos\omega t + \dfrac{\hbar k_0}{m\omega}\sin\omega t$. Le théorème d'Ehrenfest donne $m\,\mathrm{d}^2\langle x\rangle/\mathrm{d}t^2 = -\langle V'(x)\rangle$, et la force étant ici *linéaire*, $\langle V'(x)\rangle = V'(\langle x\rangle)$ : la position moyenne suit la trajectoire classique sans la moindre approximation.
 3. **Il sature la borne de Heisenberg.** $\Delta x\,\Delta p = \hbar/2$ à chaque instant, le minimum autorisé.
 
 En somme : un paquet de probabilité qui conserve sa forme, suit la trajectoire classique et reste aussi bien défini que le principe d'indétermination l'autorise. C'est ce que la mécanique quantique offre de plus proche d'une bille roulant dans une cuvette, et c'est pourquoi les états cohérents constituent le pont naturel entre descriptions quantique et classique.
