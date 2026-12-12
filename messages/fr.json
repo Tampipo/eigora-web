@@ -84,7 +84,7 @@
       },
       "barrier": {
         "title": "Effet tunnel",
-        "summary": "Transmission et réflexion sur une marche de potentiel finie.",
+        "summary": "Transmission et réflexion sur une barrière de potentiel rectangulaire.",
         "tags": "fonction d'onde, dynamique, probabilité"
       },
       "well-bound-states": {

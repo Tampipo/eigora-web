@@ -84,7 +84,7 @@
       },
       "barrier": {
         "title": "Tunneling through a barrier",
-        "summary": "Transmission and reflection at a finite potential step.",
+        "summary": "Transmission and reflection at a rectangular potential barrier.",
         "tags": "wavefunction, dynamics, probability"
       },
       "well-bound-states": {

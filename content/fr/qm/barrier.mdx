@@ -24,9 +24,15 @@ $$
 T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
-pour $\varepsilon < 1$ (effet tunnel sous la barrière). Pour $\varepsilon > 1$ (au-dessus de la barrière), la même formule s'applique avec $\sinh \to \sin$. C'est le résultat exact — valable à toute énergie, et pas seulement au cœur du régime tunnel.
+pour $\varepsilon < 1$ (effet tunnel sous la barrière). Pour $\varepsilon > 1$ (au-dessus de la barrière), la racine devient imaginaire, et $\sinh(ix) = i\sin x$ donne
 
-Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule à l'énergie moyenne du paquet ($E = 2$, soit $\varepsilon = 2/3$, $\sigma = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
+$$
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+$$
+
+C'est le résultat exact — valable à toute énergie, et pas seulement au cœur du régime tunnel.
+
+Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $\sigma = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
 
 ### L'approximation en régime tunnel profond
 
@@ -55,7 +61,7 @@ $$
       le lobe transmis représente donc réellement environ un quart du paquet
       incident. La fraction mesurée converge vers la prédiction moyennée en
       énergie, bien au-dessus de{" "}
-      <Tex>{`T(\\langle E\\rangle) \\approx 0{,}192`}</Tex>.
+      <Tex>{`T(E(k_0)) \\approx 0{,}192`}</Tex>.
     </>
   }
 />

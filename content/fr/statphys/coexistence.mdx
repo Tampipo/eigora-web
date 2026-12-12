@@ -43,10 +43,10 @@ En résolvant l'égalité pour $P$, la dépendance en température se sépare en
 
 $$
 P(T) = \frac{T}{\lambda^3}\exp\!\left(\frac{f_{\text{solide}}}{T}\right)
-\ \sim\ T^{5/2}\, e^{-L/T}, \qquad L = \varepsilon_c - \frac{3\hbar\omega}{2}
+= \frac{T}{\lambda^3}\left(1 - e^{-\hbar\omega/T}\right)^3 e^{-L/T}, \qquad L = \varepsilon_c - \frac{3\hbar\omega}{2}
 $$
 
-Le logarithme transforme l'exponentielle en droite de pente $-L$ en $1/T$, tandis que le préfacteur n'apporte que $\tfrac{5}{2}\log T$ — une correction lentement variable qui courbe très légèrement la droite. Sur la fenêtre tracée, cette courbure vaut quelques pour cent.
+Le logarithme transforme l'exponentielle en droite de pente $-L$ en $1/T$, tandis que le préfacteur n'apporte que $\tfrac{5}{2}\log T + 3\log(1 - e^{-\hbar\omega/T})$ — une correction lentement variable qui courbe très légèrement la droite. Sur la fenêtre tracée, cette courbure vaut quelques pour cent.
 
 C'est exactement ce que rapporte la figure : le $L = \varepsilon_c - 3\hbar\omega/2$ **exact** du modèle, et la **pente ajustée** mesurée sur la courbe comme le ferait un expérimentateur. Ils diffèrent, et la différence est le préfacteur. Un ajustement linéaire sur des données réelles de sublimation mesure $L$ avec le même petit biais, pour la même raison.
 
@@ -58,7 +58,7 @@ Avec les valeurs de l'argon — $\hbar\omega/k_B = 90\ \text{K}$, $\varepsilon_c
 
 Deux réglages à essayer :
 
-- **La masse** déplace la courbe verticalement sans l'incliner. $m$ n'intervient que par la longueur d'onde thermique $\lambda \propto m^{-1/2}$, qui est dans le préfacteur, jamais dans l'exposant. Un atome plus lourd à liaison égale sublime à plus basse pression, mais avec la même chaleur latente.
+- **La masse** déplace la courbe verticalement sans l'incliner. $m$ n'intervient que par la longueur d'onde thermique $\lambda \propto m^{-1/2}$, qui est dans le préfacteur, jamais dans l'exposant. Un atome plus lourd à liaison égale sublime à plus haute pression, puisque $P \propto m^{3/2}$, mais avec la même chaleur latente.
 - **$\hbar\omega$** l'incline. Augmenter la température d'Einstein rigidifie le cristal, creuse l'énergie de point zéro et *abaisse* $L$ — à cohésion fixée, un solide plus rigide sublime plus facilement, parce que ses atomes partent avec plus d'énergie.
 
 ### De quoi ceci est un cas particulier
