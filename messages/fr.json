@@ -236,7 +236,7 @@
     },
     "exercises": {
       "title": "Exercices",
-      "intro": "Répondez, puis ouvrez le corrigé. Rien n'est enregistré."
+      "intro": "Une question à la fois, avec un score à la fin. Rien n'est enregistré."
     },
     "right": "Juste",
     "wrong": "Faux",
@@ -245,6 +245,11 @@
     "showSolution": "Voir le corrigé",
     "hideSolution": "Masquer le corrigé",
     "retry": "Recommencer",
-    "score": "{right} juste(s) sur {answered} répondue(s) ({total} questions)"
+    "score": "{right} juste(s) sur {answered} répondue(s) ({total} questions)",
+    "start": "Commencer ({total} questions)",
+    "next": "Question suivante",
+    "finish": "Voir mon score",
+    "progress": "Question {n} sur {total}",
+    "final": "Score : {right} / {total}"
   }
 }

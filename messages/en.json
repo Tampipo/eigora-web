@@ -236,7 +236,7 @@
     },
     "exercises": {
       "title": "Exercises",
-      "intro": "Answer, then open the worked solution. Nothing is recorded."
+      "intro": "One question at a time, with a score at the end. Nothing is recorded."
     },
     "right": "Right",
     "wrong": "Wrong",
@@ -245,6 +245,11 @@
     "showSolution": "Show the solution",
     "hideSolution": "Hide the solution",
     "retry": "Start again",
-    "score": "{right} right out of {answered} answered ({total} questions)"
+    "score": "{right} right out of {answered} answered ({total} questions)",
+    "start": "Start ({total} questions)",
+    "next": "Next question",
+    "finish": "See my score",
+    "progress": "Question {n} of {total}",
+    "final": "Score: {right} / {total}"
   }
 }

@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { QM_QUIZZES, type QmQuizModule } from "@/content/quizzes/qm";
@@ -25,6 +25,7 @@ export function Quiz({ module, part }: { module: QmQuizModule; part: QuizPart })
 
   const [answers, setAnswers] = useState<Record<string, number>>({});
   if (questions.length === 0) return null;
+  if (part === "exercises") return <SteppedQuiz questions={questions} locale={locale} />;
 
   const answered = questions.filter((q) => q.id in answers).length;
   const right = questions.filter(
@@ -65,6 +66,108 @@ export function Quiz({ module, part }: { module: QmQuizModule; part: QuizPart })
           >
             ↻ {t("retry")}
           </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// The end-of-page exercises: folded behind a start button, then one question
+// at a time, with the score at the end. Keeps a long page readable.
+function SteppedQuiz({ questions, locale }: { questions: McqQuestion[]; locale: Locale }) {
+  const t = useTranslations("quiz");
+  // null: not started; questions.length: finished.
+  const [step, setStep] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const total = questions.length;
+  const right = questions.filter(
+    (q) => q.id in answers && q.choices[answers[q.id]].correct,
+  ).length;
+
+  // Move keyboard and screen-reader focus to the new question (or the score)
+  // on each step, rather than leaving it on a button that just vanished.
+  useEffect(() => {
+    if (step !== null) bodyRef.current?.focus();
+  }, [step]);
+
+  const restart = () => {
+    setAnswers({});
+    setStep(0);
+  };
+
+  const q = step !== null && step < total ? questions[step] : null;
+  const btn =
+    "rounded-lg border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-accent/60 hover:bg-surface";
+
+  return (
+    <section
+      className="not-prose my-10 rounded-xl border border-border bg-surface/40 px-5 py-4 shadow-card"
+      aria-label={t("exercises.title")}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-base font-semibold text-foreground">{t("exercises.title")}</h3>
+        {q && (
+          <span className="font-mono text-xs tabular-nums text-muted">
+            {t("progress", { n: step! + 1, total })}
+          </span>
+        )}
+      </div>
+
+      {step === null && (
+        <>
+          <p className="mt-1 text-sm text-muted">{t("exercises.intro")}</p>
+          <button type="button" onClick={() => setStep(0)} className={cn(btn, "mt-4")}>
+            {t("start", { total })}
+          </button>
+        </>
+      )}
+
+      {step !== null && (
+        <div ref={bodyRef} tabIndex={-1} className="mt-4 outline-none">
+          {q ? (
+            <>
+              <div
+                className="mb-4 h-1 overflow-hidden rounded-full bg-border"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={step}
+              >
+                <div
+                  className="h-full bg-accent transition-[width]"
+                  style={{ width: `${(step / total) * 100}%` }}
+                />
+              </div>
+              <ol>
+                <QuestionItem
+                  key={q.id}
+                  question={q}
+                  index={null}
+                  locale={locale}
+                  chosen={answers[q.id]}
+                  onChoose={(c) => setAnswers((a) => ({ ...a, [q.id]: c }))}
+                  followUp={null}
+                />
+              </ol>
+              {q.id in answers && (
+                <div className="mt-4 flex justify-end">
+                  <button type="button" onClick={() => setStep(step! + 1)} className={btn}>
+                    {step! + 1 < total ? `${t("next")} →` : t("finish")}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="flex flex-wrap items-center gap-4" aria-live="polite">
+              <span className="text-2xl font-semibold tabular-nums text-foreground">
+                {t("final", { right, total })}
+              </span>
+              <button type="button" onClick={restart} className={cn(btn, "ml-auto")}>
+                ↻ {t("retry")}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>
