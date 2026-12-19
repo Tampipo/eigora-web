@@ -496,6 +496,51 @@
       "alone": "{list} alone on this ellipse — not degenerate.",
       "square": "degenerate by the symmetry of the square",
       "accidental": "an accidental degeneracy, no symmetry relates them"
-    }
+    },
+    "updating": "updating",
+    "eig": {
+      "frequency": "frequency",
+      "height": "height",
+      "width": "width",
+      "depth": "depth",
+      "energy": "Energy",
+      "noParams": "No tunable parameters for this potential.",
+      "levels": "Levels",
+      "drawnOn": "<psi></psi>, drawn on its level <e></e>"
+    },
+    "operator": {
+      "operator": "Operator",
+      "state": "State",
+      "notHermitian": "Not Hermitian — Â ≠ Â† at the cell(s) marked in red. The measurement postulate needs real eigenvalues and an orthonormal eigenbasis, which only a Hermitian operator guarantees, so nothing is sent while this holds.",
+      "fix": "Fix the operator above to measure it.",
+      "emptyState": "Give the state at least one non-zero coefficient.",
+      "eigenvector": "eigenvector",
+      "projected": "projected state",
+      "never": "never observed for this state"
+    },
+    "spin": {
+      "direction": "Direction of the spin, in degrees from the measured axis",
+      "degrees": "{theta} degrees",
+      "measuring": "Measuring…",
+      "draw": "Draw {shots} shots",
+      "reset": "Reset",
+      "intro": "Each shot prepares the spin afresh and reads it along the amber axis, returning nothing but +1 or −1.",
+      "shots": "shots",
+      "measured": "measured"
+    },
+    "orbital": {
+      "computing": "Computing orbital…",
+      "enable": "Click to enable rotate and zoom",
+      "hint": "Click to rotate · scroll to zoom",
+      "quantumNumbers": "Quantum numbers",
+      "principal": "principal",
+      "angular": "angular momentum",
+      "magnetic": "magnetic",
+      "triangles": "{count, number} tris",
+      "decrease": "Decrease {what}",
+      "increase": "Increase {what}",
+      "title": "{label} orbital"
+    },
+    "unitsWith": "units with"
   }
 }

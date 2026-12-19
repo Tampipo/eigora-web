@@ -91,7 +91,7 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
         <Tex className="normal-case">{`V(x) = x^4 - 4x^2`}</Tex>
         <span className="text-border">·</span>
         <span className="text-faint">
-          units with <Tex className="normal-case">{`\\hbar = m = 1`}</Tex>
+          {t("unitsWith")} <Tex className="normal-case">{`\\hbar = m = 1`}</Tex>
         </span>
       </div>
 

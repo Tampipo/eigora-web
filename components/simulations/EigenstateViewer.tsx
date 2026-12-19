@@ -16,6 +16,7 @@ import type {
 import { useEigenstates } from "@/lib/use-eigenstates";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useTranslations } from "next-intl";
 import { useFixed, type Fixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -40,6 +41,7 @@ export function EigenstateViewer({
   caption,
 }: EigenstateViewerProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [params, setParams] = useState<PotentialSchemaParams>(
     initialParams ?? defaultParamsFor(potential),
   );
@@ -113,7 +115,7 @@ export function EigenstateViewer({
           {loading && !data && (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Solving Schrödinger equation…
+                <Spinner /> {t("doubleWell.solving")}
               </span>
             </div>
           )}
@@ -177,7 +179,7 @@ export function EigenstateViewer({
                 },
                 yaxis: {
                   title: {
-                    text: "Energy",
+                    text: t("eig.energy"),
                     standoff: 20,
                     font: {
                       family: "var(--font-serif), Georgia, serif",
@@ -218,7 +220,7 @@ export function EigenstateViewer({
           )}
           {loading && data && (
             <div className="absolute right-3 top-3 text-[10px] uppercase tracking-wider text-muted">
-              <Spinner /> updating
+              <Spinner /> {t("updating")}
             </div>
           )}
         </div>
@@ -273,6 +275,7 @@ function ParamSliders({
   params: PotentialSchemaParams;
   onChange: (p: PotentialSchemaParams) => void;
 }) {
+  const t = useTranslations("sims");
   const set = (key: string, value: number) => {
     onChange({ ...(params ?? {}), [key]: value } as PotentialSchemaParams);
   };
@@ -289,7 +292,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`\\omega`}</Tex>}
-            hint="frequency"
+            hint={t("eig.frequency")}
             value={p.omega ?? 1}
             onChange={(v) => set("omega", v)}
             min={0.2}
@@ -303,7 +306,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="height"
+            hint={t("eig.height")}
             value={p.height ?? 2}
             onChange={(v) => set("height", v)}
             min={0.5}
@@ -312,7 +315,7 @@ function ParamSliders({
           />
           <Slider
             label={<Tex>{`a`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 1}
             onChange={(v) => set("width", v)}
             min={0.1}
@@ -334,7 +337,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="depth"
+            hint={t("eig.depth")}
             value={p.depth ?? 5}
             onChange={(v) => set("depth", v)}
             min={0.5}
@@ -343,7 +346,7 @@ function ParamSliders({
           />
           <Slider
             label={<Tex>{`L`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 4}
             onChange={(v) => set("width", v)}
             min={0.5}
@@ -365,7 +368,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`L`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 4}
             onChange={(v) => set("width", v)}
             min={0.5}
@@ -387,7 +390,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="height"
+            hint={t("eig.height")}
             value={p.height ?? 1}
             onChange={(v) => set("height", v)}
             min={-5}
@@ -428,7 +431,7 @@ function ParamSliders({
     default:
       return (
         <p className="text-xs text-muted">
-          No tunable parameters for this potential.
+          {t("eig.noParams")}
         </p>
       );
   }
@@ -474,10 +477,11 @@ function ModeToggle({
 
 function EnergyList({ energies }: { energies: number[] }) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   return (
     <div className="mt-4">
       <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-        Levels
+        {t("eig.levels")}
       </p>
       <ul className="space-y-1 font-mono text-[11px] tabular-nums">
         {energies.map((E, n) => (
@@ -525,6 +529,7 @@ function Spinner() {
 }
 
 function Legend({ mode }: { mode: DisplayMode }) {
+  const t = useTranslations("sims");
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <LegendKey color="rgb(190 197 210)" label={<Tex>{`V(x)`}</Tex>} dashed />
@@ -532,8 +537,10 @@ function Legend({ mode }: { mode: DisplayMode }) {
         gradient
         label={
           <>
-            <Tex>{mode === "psi" ? `\\psi_n(x)` : `|\\psi_n(x)|^2`}</Tex>,
-            drawn on its level <Tex>{`E_n`}</Tex>
+            {t.rich("eig.drawnOn", {
+              psi: () => <Tex>{mode === "psi" ? `\\psi_n(x)` : `|\\psi_n(x)|^2`}</Tex>,
+              e: () => <Tex>{`E_n`}</Tex>,
+            })}
           </>
         }
       />

@@ -496,6 +496,51 @@
       "alone": "{list} seul sur cette ellipse — non dégénéré.",
       "square": "dégénérés par la symétrie du carré",
       "accidental": "une dégénérescence accidentelle, aucune symétrie ne les relie"
-    }
+    },
+    "updating": "mise à jour",
+    "eig": {
+      "frequency": "fréquence",
+      "height": "hauteur",
+      "width": "largeur",
+      "depth": "profondeur",
+      "energy": "Énergie",
+      "noParams": "Aucun paramètre réglable pour ce potentiel.",
+      "levels": "Niveaux",
+      "drawnOn": "<psi></psi>, tracée à son niveau <e></e>"
+    },
+    "operator": {
+      "operator": "Opérateur",
+      "state": "État",
+      "notHermitian": "Non hermitien — Â ≠ Â† dans la ou les cases en rouge. Le postulat de la mesure exige des valeurs propres réelles et une base propre orthonormée, ce que seul un opérateur hermitien garantit : rien n'est envoyé tant que c'est le cas.",
+      "fix": "Corrigez l'opérateur ci-dessus pour le mesurer.",
+      "emptyState": "Donnez à l'état au moins un coefficient non nul.",
+      "eigenvector": "vecteur propre",
+      "projected": "état projeté",
+      "never": "jamais observé pour cet état"
+    },
+    "spin": {
+      "direction": "Direction du spin, en degrés depuis l'axe de mesure",
+      "degrees": "{theta} degrés",
+      "measuring": "Mesure…",
+      "draw": "Tirer {shots} mesures",
+      "reset": "Réinitialiser",
+      "intro": "Chaque tir prépare le spin à nouveau et le mesure selon l'axe orange : le résultat n'est jamais que +1 ou −1.",
+      "shots": "tirs",
+      "measured": "mesuré"
+    },
+    "orbital": {
+      "computing": "Calcul de l'orbitale…",
+      "enable": "Cliquer pour activer la rotation et le zoom",
+      "hint": "Cliquer pour tourner · molette pour zoomer",
+      "quantumNumbers": "Nombres quantiques",
+      "principal": "principal",
+      "angular": "moment cinétique",
+      "magnetic": "magnétique",
+      "triangles": "{count, number} triangles",
+      "decrease": "Diminuer {what}",
+      "increase": "Augmenter {what}",
+      "title": "orbitale {label}"
+    },
+    "unitsWith": "unités où"
   }
 }

@@ -5,6 +5,7 @@
 
 import dynamic from "next/dynamic";
 import { Minus, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   type ReactNode,
   useEffect,
@@ -65,6 +66,7 @@ export function OrbitalViewer({
   height = 460,
   caption,
 }: OrbitalViewerProps) {
+  const t = useTranslations("sims");
   // Z (atomic number) only rescales the orbital's size, which the auto-framing
   // immediately cancels out — so it had no visible effect and the slider was
   // dropped. Fixed at hydrogen.
@@ -160,7 +162,7 @@ export function OrbitalViewer({
       <div className="flex items-baseline justify-between gap-3 border-b border-border px-5 py-4">
         <div>
           <p className="font-serif text-xl font-medium tracking-tight text-foreground">
-            {label} orbital
+            {t("orbital.title", { label })}
           </p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
             <Tex>{`n = ${dN}`}</Tex>
@@ -187,7 +189,7 @@ export function OrbitalViewer({
           {loading && !data && (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Computing orbital…
+                <Spinner /> {t("orbital.computing")}
               </span>
             </div>
           )}
@@ -209,31 +211,31 @@ export function OrbitalViewer({
               type="button"
               onClick={() => setArmed(true)}
               className="group absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-transparent pb-4"
-              aria-label="Click to enable rotate and zoom"
+              aria-label={t("orbital.enable")}
             >
               <span
                 className={`rounded-full border border-border-strong bg-surface-2/90 px-3 py-1.5 text-xs text-muted shadow-card transition-opacity duration-700 group-hover:opacity-100 ${
                   hintVisible ? "opacity-100" : "opacity-0"
                 }`}
               >
-                Click to rotate · scroll to zoom
+                {t("orbital.hint")}
               </span>
             </button>
           )}
           {loading && data && (
             <div className="absolute right-3 top-3 text-[10px] uppercase tracking-wider text-muted">
-              <Spinner /> updating
+              <Spinner /> {t("updating")}
             </div>
           )}
         </div>
 
         <div className="space-y-6 border-t border-border p-5 lg:border-l lg:border-t-0">
           <div className="space-y-3.5">
-            <SectionLabel>Quantum numbers</SectionLabel>
+            <SectionLabel>{t("orbital.quantumNumbers")}</SectionLabel>
             <div className="space-y-2.5">
               <Stepper
                 label={<Tex>{"n"}</Tex>}
-                hint="principal"
+                hint={t("orbital.principal")}
                 value={n}
                 onChange={changeN}
                 min={1}
@@ -241,7 +243,7 @@ export function OrbitalViewer({
               />
               <Stepper
                 label={<Tex>{"l"}</Tex>}
-                hint="angular momentum"
+                hint={t("orbital.angular")}
                 value={l}
                 onChange={changeL}
                 min={0}
@@ -250,7 +252,7 @@ export function OrbitalViewer({
               />
               <Stepper
                 label={<Tex>{"m"}</Tex>}
-                hint="magnetic"
+                hint={t("orbital.magnetic")}
                 value={m}
                 onChange={setM}
                 min={-l}
@@ -269,7 +271,7 @@ export function OrbitalViewer({
         </div>
         {data && (
           <span className="ml-auto font-mono tabular-nums">
-            {triangleCount.toLocaleString()} tris
+            {t("orbital.triangles", { count: triangleCount })}
           </span>
         )}
       </div>
@@ -325,6 +327,7 @@ function Stepper({
   max: number;
   disabled?: boolean;
 }) {
+  const t = useTranslations("sims");
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="inline-flex items-baseline gap-1.5 text-foreground">
@@ -338,7 +341,7 @@ function Stepper({
           type="button"
           disabled={disabled || value <= min}
           onClick={() => onChange(value - 1)}
-          aria-label={`Decrease ${hint ?? "value"}`}
+          aria-label={t("orbital.decrease", { what: hint ?? "" })}
           className="flex h-6 w-6 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-3 hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
         >
           <Minus className="h-3 w-3" strokeWidth={2.5} />
@@ -350,7 +353,7 @@ function Stepper({
           type="button"
           disabled={disabled || value >= max}
           onClick={() => onChange(value + 1)}
-          aria-label={`Increase ${hint ?? "value"}`}
+          aria-label={t("orbital.increase", { what: hint ?? "" })}
           className="flex h-6 w-6 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-3 hover:text-foreground disabled:pointer-events-none disabled:opacity-30"
         >
           <Plus className="h-3 w-3" strokeWidth={2.5} />
