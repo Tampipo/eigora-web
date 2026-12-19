@@ -25,6 +25,7 @@ import { SuperpositionPhases } from "@/components/simulations/SuperpositionPhase
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { CodeCell } from "@/components/ui/CodeCell";
 import { FormulaBlock } from "@/components/ui/FormulaBlock";
+import { Quiz } from "@/components/ui/Quiz";
 import { Tex } from "@/components/ui/Tex";
 import { Video } from "@/components/ui/Video";
 
@@ -54,6 +55,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     SpinMeasurement,
     SuperpositionPhases,
     FormulaBlock,
+    Quiz,
     Tex,
     Video,
   };

@@ -223,5 +223,28 @@
   },
   "locale": {
     "switchTo": "Changer de langue"
+  },
+  "quiz": {
+    "entry": {
+      "title": "Avant de commencer",
+      "intro": "Quelques questions pour vérifier les prérequis. Rien n'est enregistré."
+    },
+    "trap": {
+      "title": "Votre pronostic",
+      "intro": "Répondez avant de lancer la simulation ci-dessous.",
+      "followUp": "Vérifiez-le avec la simulation ci-dessous."
+    },
+    "exercises": {
+      "title": "Exercices",
+      "intro": "Répondez, puis ouvrez le corrigé. Rien n'est enregistré."
+    },
+    "right": "Juste",
+    "wrong": "Faux",
+    "rightChoice": "bonne réponse",
+    "yourChoice": "votre réponse",
+    "showSolution": "Voir le corrigé",
+    "hideSolution": "Masquer le corrigé",
+    "retry": "Recommencer",
+    "score": "{right} juste(s) sur {answered} répondue(s) ({total} questions)"
   }
 }
