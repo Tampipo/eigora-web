@@ -59,33 +59,33 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-524",
         "source": "mnemo#524",
         "statement": {
-          "en": "In quantum mechanics, the second postulate associates a measurable physical quantity with an operator $\\widehat{A}$ on the state space. Which property must this operator have?",
-          "fr": "En mécanique quantique, le deuxième postulat associe une grandeur physique mesurable à un opérateur $\\widehat{A}$ sur l'espace des états. Quelle propriété cet opérateur doit-il vérifier ?"
+          "en": "In quantum mechanics, the second postulate associates a measurable physical quantity with an operator $\\hat{A}$ on the state space. Which property must this operator have?",
+          "fr": "En mécanique quantique, le deuxième postulat associe une grandeur physique mesurable à un opérateur $\\hat{A}$ sur l'espace des états. Quelle propriété cet opérateur doit-il vérifier ?"
         },
         "choices": [
           {
             "text": {
-              "en": "It is Hermitian: $\\widehat{A}^\\dagger=\\widehat{A}$",
-              "fr": "Il est hermitien : $\\widehat{A}^\\dagger=\\widehat{A}$"
+              "en": "It is Hermitian: $\\hat{A}^\\dagger=\\hat{A}$",
+              "fr": "Il est hermitien : $\\hat{A}^\\dagger=\\hat{A}$"
             },
             "correct": true
           },
           {
             "text": {
-              "en": "It is unitary: $\\widehat{A}^\\dagger\\widehat{A}=\\mathbb{1}$",
-              "fr": "Il est unitaire : $\\widehat{A}^\\dagger\\widehat{A}=\\mathbb{1}$"
+              "en": "It is unitary: $\\hat{A}^\\dagger\\hat{A}=\\mathbb{1}$",
+              "fr": "Il est unitaire : $\\hat{A}^\\dagger\\hat{A}=\\mathbb{1}$"
             }
           },
           {
             "text": {
-              "en": "It is anti-Hermitian: $\\widehat{A}^\\dagger=-\\widehat{A}$",
-              "fr": "Il est antihermitien : $\\widehat{A}^\\dagger=-\\widehat{A}$"
+              "en": "It is anti-Hermitian: $\\hat{A}^\\dagger=-\\hat{A}$",
+              "fr": "Il est antihermitien : $\\hat{A}^\\dagger=-\\hat{A}$"
             }
           },
           {
             "text": {
-              "en": "It is a projector: $\\widehat{A}^2=\\widehat{A}$",
-              "fr": "Il est de projection : $\\widehat{A}^2=\\widehat{A}$"
+              "en": "It is a projector: $\\hat{A}^2=\\hat{A}$",
+              "fr": "Il est de projection : $\\hat{A}^2=\\hat{A}$"
             }
           }
         ],
@@ -98,14 +98,14 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-526",
         "source": "mnemo#526",
         "statement": {
-          "en": "An observable $\\widehat{A}$ (a Hermitian operator) is measured on a system in an arbitrary state $\\ket{\\psi}$. Which results can a measurement give?",
-          "fr": "On mesure une observable $\\widehat{A}$ (opérateur hermitien) sur un système dans un état $\\ket{\\psi}$ quelconque. Quels résultats une mesure peut-elle donner ?"
+          "en": "An observable $\\hat{A}$ (a Hermitian operator) is measured on a system in an arbitrary state $\\ket{\\psi}$. Which results can a measurement give?",
+          "fr": "On mesure une observable $\\hat{A}$ (opérateur hermitien) sur un système dans un état $\\ket{\\psi}$ quelconque. Quels résultats une mesure peut-elle donner ?"
         },
         "choices": [
           {
             "text": {
-              "en": "Only one of the eigenvalues of $\\widehat{A}$, which are real",
-              "fr": "Uniquement l'une des valeurs propres de $\\widehat{A}$, qui sont réelles"
+              "en": "Only one of the eigenvalues of $\\hat{A}$, which are real",
+              "fr": "Uniquement l'une des valeurs propres de $\\hat{A}$, qui sont réelles"
             },
             "correct": true
           },
@@ -117,14 +117,14 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
           },
           {
             "text": {
-              "en": "Only the eigenvalues of $\\widehat{A}$ present in the decomposition of the state, complex ones included",
-              "fr": "Uniquement les valeurs propres de $\\widehat{A}$ présentes dans la décomposition de l'état, y compris complexes"
+              "en": "Only the eigenvalues of $\\hat{A}$ present in the decomposition of the state, complex ones included",
+              "fr": "Uniquement les valeurs propres de $\\hat{A}$ présentes dans la décomposition de l'état, y compris complexes"
             }
           },
           {
             "text": {
-              "en": "An eigenvalue of $\\widehat{A}$ or a linear combination of several of them",
-              "fr": "Une valeur propre de $\\widehat{A}$ ou une combinaison linéaire de plusieurs d'entre elles"
+              "en": "An eigenvalue of $\\hat{A}$ or a linear combination of several of them",
+              "fr": "Une valeur propre de $\\hat{A}$ ou une combinaison linéaire de plusieurs d'entre elles"
             }
           }
         ],
@@ -137,8 +137,8 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-527",
         "source": "mnemo#527",
         "statement": {
-          "en": "A system is in the state $\\ket{\\psi}=\\frac{1}{\\sqrt2}(\\ket{e_1}+\\ket{e_2})$, where $\\ket{e_1},\\ket{e_2}$ are orthonormal eigenvectors of an observable $\\widehat{A}$ with eigenvalues $a_1=0$ and $a_2=2$. Which result is impossible when measuring $\\widehat{A}$?",
-          "fr": "Un système est dans un état $\\ket{\\psi}=\\frac{1}{\\sqrt2}(\\ket{e_1}+\\ket{e_2})$, où $\\ket{e_1},\\ket{e_2}$ sont des vecteurs propres orthonormés d'une observable $\\widehat{A}$, de valeurs propres $a_1=0$ et $a_2=2$. Quel résultat est impossible lors d'une mesure de $\\widehat{A}$ ?"
+          "en": "A system is in the state $\\ket{\\psi}=\\frac{1}{\\sqrt2}(\\ket{e_1}+\\ket{e_2})$, where $\\ket{e_1},\\ket{e_2}$ are orthonormal eigenvectors of an observable $\\hat{A}$ with eigenvalues $a_1=0$ and $a_2=2$. Which result is impossible when measuring $\\hat{A}$?",
+          "fr": "Un système est dans un état $\\ket{\\psi}=\\frac{1}{\\sqrt2}(\\ket{e_1}+\\ket{e_2})$, où $\\ket{e_1},\\ket{e_2}$ sont des vecteurs propres orthonormés d'une observable $\\hat{A}$, de valeurs propres $a_1=0$ et $a_2=2$. Quel résultat est impossible lors d'une mesure de $\\hat{A}$ ?"
         },
         "choices": [
           {
@@ -334,14 +334,14 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-537",
         "source": "mnemo#537",
         "statement": {
-          "en": "A quantum system is prepared in the state $\\ket{\\psi(0)}$ and then evolves, without being measured, according to the Schrödinger equation with a Hermitian Hamiltonian $\\widehat{H}$. Which statement about the evolution is correct?",
-          "fr": "Un système quantique est préparé dans l'état $\\ket{\\psi(0)}$ puis évolue sans être mesuré selon l'équation de Schrödinger avec un hamiltonien $\\widehat{H}$ hermitien. Laquelle de ces affirmations sur l'évolution est correcte ?"
+          "en": "A quantum system is prepared in the state $\\ket{\\psi(0)}$ and then evolves, without being measured, according to the Schrödinger equation with a Hermitian Hamiltonian $\\hat{H}$. Which statement about the evolution is correct?",
+          "fr": "Un système quantique est préparé dans l'état $\\ket{\\psi(0)}$ puis évolue sans être mesuré selon l'équation de Schrödinger avec un hamiltonien $\\hat{H}$ hermitien. Laquelle de ces affirmations sur l'évolution est correcte ?"
         },
         "choices": [
           {
             "text": {
-              "en": "The state at $t>0$ is entirely determined by $\\ket{\\psi(0)}$ and $\\widehat{H}$: the equation is first order in time",
-              "fr": "L'état à $t>0$ est entièrement déterminé par $\\ket{\\psi(0)}$ et $\\widehat{H}$ : l'équation est du premier ordre en temps"
+              "en": "The state at $t>0$ is entirely determined by $\\ket{\\psi(0)}$ and $\\hat{H}$: the equation is first order in time",
+              "fr": "L'état à $t>0$ est entièrement déterminé par $\\ket{\\psi(0)}$ et $\\hat{H}$ : l'équation est du premier ordre en temps"
             },
             "correct": true
           },
@@ -353,20 +353,20 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
           },
           {
             "text": {
-              "en": "The state at $t>0$ is random, with a distribution given by $\\widehat{H}$",
-              "fr": "L'état à $t>0$ est aléatoire, avec une loi donnée par $\\widehat{H}$"
+              "en": "The state at $t>0$ is random, with a distribution given by $\\hat{H}$",
+              "fr": "L'état à $t>0$ est aléatoire, avec une loi donnée par $\\hat{H}$"
             }
           },
           {
             "text": {
-              "en": "The state at $t>0$ is the projection of $\\ket{\\psi(0)}$ onto an eigenspace of $\\widehat{H}$",
-              "fr": "L'état à $t>0$ est la projection de $\\ket{\\psi(0)}$ sur un espace propre de $\\widehat{H}$"
+              "en": "The state at $t>0$ is the projection of $\\ket{\\psi(0)}$ onto an eigenspace of $\\hat{H}$",
+              "fr": "L'état à $t>0$ est la projection de $\\ket{\\psi(0)}$ sur un espace propre de $\\hat{H}$"
             }
           }
         ],
         "explanation": {
-          "en": "The equation is first order in time: the initial datum $\\ket{\\psi(0)}$ and $\\widehat{H}$ fix the later state deterministically. The second-order claim is wrong (a confusion with classical wave equations). Randomness only appears at measurement. Projection onto an eigenspace only happens when energy is measured, not during free evolution.",
-          "fr": "L'équation est du premier ordre en temps : la donnée initiale $\\ket{\\psi(0)}$ et $\\widehat{H}$ fixent l'état ultérieur de façon déterministe. L'affirmation du second ordre est fausse (confusion avec les équations d'onde classiques). Le caractère aléatoire n'apparaît qu'à la mesure. La projection sur un espace propre n'a lieu qu'à une mesure de l'énergie, pas pendant l'évolution libre."
+          "en": "The equation is first order in time: the initial datum $\\ket{\\psi(0)}$ and $\\hat{H}$ fix the later state deterministically. The second-order claim is wrong (a confusion with classical wave equations). Randomness only appears at measurement. Projection onto an eigenspace only happens when energy is measured, not during free evolution.",
+          "fr": "L'équation est du premier ordre en temps : la donnée initiale $\\ket{\\psi(0)}$ et $\\hat{H}$ fixent l'état ultérieur de façon déterministe. L'affirmation du second ordre est fausse (confusion avec les équations d'onde classiques). Le caractère aléatoire n'apparaît qu'à la mesure. La projection sur un espace propre n'a lieu qu'à une mesure de l'énergie, pas pendant l'évolution libre."
         }
       }
     ]
