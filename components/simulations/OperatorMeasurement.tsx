@@ -13,6 +13,8 @@ import type {
   MeasurementRequest,
   OutcomeSchema,
 } from "@/lib/api/schemas";
+import { useLocale, useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
 
 const DIMS = [2, 3, 4] as const;
 
@@ -28,6 +30,8 @@ export interface OperatorMeasurementProps {
 }
 
 export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [dim, setDim] = useState<number>(2);
   const [opText, setOpText] = useState(() => defaultOperatorText(2));
   const [stText, setStText] = useState(() => defaultStateText(2));
@@ -89,14 +93,14 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
             disabled={pristine}
             className="rounded px-1.5 py-0.5 text-[10px] text-muted transition-colors hover:text-foreground disabled:opacity-30"
           >
-            reset
+            {t("reset")}
           </button>
         </div>
 
         <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
           <div className="space-y-1.5">
             <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-              Operator Â
+              {t("operator.operator")} Â
             </p>
             <MatrixEditor
               text={opText}
@@ -107,7 +111,8 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
 
           <div className="space-y-1.5">
             <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-              State |ψ⟩
+              {/* normal-case: "uppercase" would turn ψ into Ψ. */}
+              {t("operator.state")} <span className="normal-case">|ψ⟩</span>
             </p>
             <VectorEditor
               dim={dim}
@@ -121,10 +126,7 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
           <div className="flex items-start gap-2 rounded border border-red-400/40 bg-red-400/5 px-3 py-2 text-xs text-red-400">
             <span aria-hidden>⚠</span>
             <span>
-              Not Hermitian — Â ≠ Â† at the cell(s) marked in red. The
-              measurement postulate needs real eigenvalues and an orthonormal
-              eigenbasis, which only a Hermitian operator guarantees, so
-              nothing is sent while this holds.
+              {t("operator.notHermitian")}
             </span>
           </div>
         )}
@@ -134,12 +136,12 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
         {!data && !error && (
           <div className="flex items-center justify-center py-6 text-sm text-muted">
             {issues.length > 0 ? (
-              <span>Fix the operator above to measure it.</span>
+              <span>{t("operator.fix")}</span>
             ) : !hasState ? (
-              <span>Give the state at least one non-zero coefficient.</span>
+              <span>{t("operator.emptyState")}</span>
             ) : (
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Solving…
+                <Spinner /> {t("solving")}
               </span>
             )}
           </div>
@@ -159,7 +161,7 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
                 {loading && <Spinner />}
               </span>
               <span className="tabular-nums text-foreground">
-                {expectation!.toFixed(3)}
+                {fx(expectation!, 3)}
               </span>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -190,7 +192,8 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
  * error, since it's usually just a value mid-keystroke.
  */
 function parseComplex(input: string): { re: number; im: number } | null {
-  const s = input.replace(/\s+/g, "");
+  // A decimal comma is accepted, as French readers will type one.
+  const s = input.replace(/\s+/g, "").replace(/,/g, ".");
   if (s === "") return null;
 
   if (!/i$/i.test(s)) {
@@ -311,8 +314,12 @@ function setEntry<T>(vector: T[], i: number, value: T): T[] {
 }
 
 /** A real KaTeX column vector, not text pretending to be one. */
-function texColumnVector(v: ComplexVectorSchema): string {
-  const rows = v.re.map((re, k) => formatComplex(re, v.im?.[k] ?? 0));
+function texColumnVector(v: ComplexVectorSchema, decimalComma: boolean): string {
+  // {,} so that TeX sets the comma as a decimal mark, without a space after it.
+  const rows = v.re.map((re, k) => {
+    const entry = formatComplex(re, v.im?.[k] ?? 0);
+    return decimalComma ? entry.replace(/\./g, "{,}") : entry;
+  });
   return `\\begin{pmatrix} ${rows.join(" \\\\ ")} \\end{pmatrix}`;
 }
 
@@ -445,11 +452,14 @@ function ComplexCellInput({
 }
 
 function OutcomeRow({ outcome }: { outcome: OutcomeSchema }) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
+  const locale = useLocale();
   const pct = Math.max(0, Math.min(100, outcome.probability * 100));
   return (
     <div className="rounded border border-border p-3">
       <div className="flex items-baseline justify-between font-mono text-[11px]">
-        <span className="text-foreground">a = {outcome.value.toFixed(3)}</span>
+        <span className="text-foreground">a = {fx(outcome.value, 3)}</span>
         {outcome.degeneracy > 1 && (
           <span className="text-muted">×{outcome.degeneracy}</span>
         )}
@@ -459,19 +469,19 @@ function OutcomeRow({ outcome }: { outcome: OutcomeSchema }) {
           <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
         </div>
         <span className="w-11 shrink-0 text-right font-mono text-[11px] tabular-nums text-muted">
-          {pct.toFixed(1)}%
+          {fx(pct, 1)} %
         </span>
       </div>
       {outcome.state ? (
         <div className="mt-1 [&_.katex-display]:my-1">
           <p className="text-center text-[9px] uppercase tracking-[0.1em] text-faint">
-            {outcome.degeneracy === 1 ? "eigenvector" : "projected state"}
+            {outcome.degeneracy === 1 ? t("operator.eigenvector") : t("operator.projected")}
           </p>
-          <Tex block>{texColumnVector(outcome.state)}</Tex>
+          <Tex block>{texColumnVector(outcome.state, locale === "fr")}</Tex>
         </div>
       ) : (
         <p className="mt-2 text-center text-[11px] text-faint">
-          never observed for this state
+          {t("operator.never")}
         </p>
       )}
     </div>

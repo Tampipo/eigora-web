@@ -3,14 +3,15 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
 import { customFetch } from "@/lib/http";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // Hand-written until POST /qm/separable-state ships in the published
 // openapi.yaml and orval regenerates the client into @/lib/api/schemas.
@@ -52,6 +53,8 @@ export function SeparableStateViewer({
   height = 420,
   caption,
 }: SeparableStateViewerProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [n1, setN1] = useState(initialN1);
   const [n2, setN2] = useState(initialN2);
   const [ratio, setRatio] = useState(initialRatio);
@@ -164,27 +167,27 @@ export function SeparableStateViewer({
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`n_1`}</Tex>}
-              hint={<Tex>{`\\text{nodes across } x`}</Tex>}
+              hint={t.rich("separable.nodes", { axis: () => <Tex>{`x`}</Tex> })}
               value={n1}
               onChange={(v) => setN1(Math.round(v))}
               min={1}
               max={8}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`n_2`}</Tex>}
-              hint={<Tex>{`\\text{nodes across } y`}</Tex>}
+              hint={t.rich("separable.nodes", { axis: () => <Tex>{`y`}</Tex> })}
               value={n2}
               onChange={(v) => setN2(Math.round(v))}
               min={1}
               max={8}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`r`}</Tex>}
-              hint={<Tex>{`\\text{width ratio } L_x/L_y`}</Tex>}
+              hint={t.rich("separable.ratio", { r: () => <Tex>{`L_x/L_y`}</Tex> })}
               value={ratio}
               onChange={setRatio}
               min={0.5}
@@ -206,9 +209,7 @@ export function SeparableStateViewer({
                 </span>
               ))}
               <span>
-                {data.degeneracy > 1
-                  ? `· ${data.degeneracy}-fold degenerate`
-                  : "· non-degenerate"}
+                · {t("separable.degeneracy", { count: data.degeneracy })}
               </span>
             </>
           ) : (
@@ -217,7 +218,7 @@ export function SeparableStateViewer({
         </span>
         {data && (
           <span className="shrink-0 font-mono tabular-nums">
-            E = {data.energy.toFixed(3)}
+            E = {fx(data.energy, 3)}
           </span>
         )}
       </div>

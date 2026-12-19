@@ -7,6 +7,8 @@ import { useCallback, useId, useRef, useState, type ReactNode } from "react";
 
 import { Tex } from "@/components/ui/Tex";
 import { useSpinMeasurement } from "@/lib/use-spin-measurement";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
 
 // The figure is the x–z great circle of the Bloch sphere, drawn face on: +z up,
 // +x right, and theta swept from +z so that the arrow sits where the algebra
@@ -36,6 +38,7 @@ export function SpinMeasurement({
   shots = 100,
   caption,
 }: SpinMeasurementProps) {
+  const t = useTranslations("sims");
   const [theta, setTheta] = useState(clampDeg(initialTheta));
   const svgRef = useRef<SVGSVGElement>(null);
   const arrowId = useId();
@@ -100,11 +103,11 @@ export function SpinMeasurement({
             className="w-full max-w-[360px] cursor-grab touch-none select-none active:cursor-grabbing"
             role="slider"
             tabIndex={0}
-            aria-label="Direction of the spin, in degrees from the measured axis"
+            aria-label={t("spin.direction")}
             aria-valuemin={0}
             aria-valuemax={359}
             aria-valuenow={theta}
-            aria-valuetext={`${theta} degrees`}
+            aria-valuetext={t("spin.degrees", { theta })}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onKeyDown={onKeyDown}
@@ -226,7 +229,7 @@ export function SpinMeasurement({
               disabled={drawing || !probabilities}
               className="flex-1 rounded border border-border-strong bg-surface-2 px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-surface-3 disabled:opacity-40"
             >
-              {drawing ? "Measuring…" : `Draw ${shots} shots`}
+              {drawing ? t("spin.measuring") : t("spin.draw", { shots })}
             </button>
             <button
               type="button"
@@ -234,7 +237,7 @@ export function SpinMeasurement({
               disabled={total === 0}
               className="rounded border border-border px-3 py-1.5 text-xs text-muted transition-colors hover:text-foreground disabled:opacity-30"
             >
-              Reset
+              {t("spin.reset")}
             </button>
           </div>
 
@@ -272,6 +275,7 @@ function OutcomeRow({
   count: number;
   total: number;
 }) {
+  const fx = useFixed();
   const fraction = total > 0 ? count / total : 0;
 
   return (
@@ -279,7 +283,7 @@ function OutcomeRow({
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] text-foreground">{label}</span>
         <span className="font-mono text-[11px] tabular-nums text-muted">
-          {theory === undefined ? "—" : theory.toFixed(3)}
+          {theory === undefined ? "—" : fx(theory, 3)}
         </span>
       </div>
       <div className="relative h-2 overflow-hidden rounded-sm bg-surface-2">
@@ -296,7 +300,7 @@ function OutcomeRow({
       </div>
       <div className="flex justify-between font-mono text-[10px] tabular-nums text-faint">
         <span>{count} shots</span>
-        <span>{total > 0 ? fraction.toFixed(3) : "—"}</span>
+        <span>{total > 0 ? fx(fraction, 3) : "—"}</span>
       </div>
     </div>
   );
@@ -317,11 +321,12 @@ function Statistics({
   tally: { plus: number; minus: number };
   total: number;
 }) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   if (total === 0) {
     return (
       <p className="text-[11px] leading-relaxed text-muted">
-        Each shot prepares the spin afresh and reads it along the amber axis,
-        returning nothing but +1 or −1.
+        {t("spin.intro")}
       </p>
     );
   }
@@ -330,16 +335,16 @@ function Statistics({
 
   return (
     <dl className="space-y-1 font-mono text-[11px] tabular-nums text-muted">
-      <Stat label="shots" value={String(total)} />
+      <Stat label={t("spin.shots")} value={String(total)} />
       <Stat
         label={
           <>
-            <Tex>{`\\langle\\sigma_z\\rangle`}</Tex> measured
+            <Tex>{`\\langle\\sigma_z\\rangle`}</Tex> {t("spin.measured")}
           </>
         }
-        value={mean.toFixed(3)}
+        value={fx(mean, 3)}
       />
-      <Stat label={<Tex>{`\\cos\\theta`}</Tex>} value={expected.toFixed(3)} />
+      <Stat label={<Tex>{`\\cos\\theta`}</Tex>} value={fx(expected, 3)} />
     </dl>
   );
 }

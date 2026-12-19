@@ -4,9 +4,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useFixed } from "@/lib/use-fixed";
 
 // A fixed, closed-form example — two Gaussian lobes of opposite sign, so the
 // picture makes the point that psi itself can go negative (only |psi|^2 is a
@@ -53,6 +55,8 @@ export function PositionBins({ height = 300, caption }: PositionBinsProps) {
   // curve both read off this table rather than calling psiRaw() directly, so
   // refining N never re-normalises anything.
   const table = useMemo(() => buildTable(), []);
+  const t = useTranslations("sims");
+  const fx = useFixed();
 
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -96,7 +100,7 @@ export function PositionBins({ height = 300, caption }: PositionBinsProps) {
         <canvas
           ref={canvasRef}
           className="block h-full w-full"
-          aria-label={`Wavefunction approximated by ${N} position intervals`}
+          aria-label={t("bins.canvas", { n: N })}
         />
       </div>
 
@@ -108,7 +112,7 @@ export function PositionBins({ height = 300, caption }: PositionBinsProps) {
         <div className="min-w-[180px] flex-1">
           <Slider
             label={<Tex>{`N`}</Tex>}
-            hint={<span>intervals</span>}
+            hint={<span>{t("bins.intervals")}</span>}
             value={stepIdx}
             onChange={(v) => {
               setPlaying(false);
@@ -121,7 +125,7 @@ export function PositionBins({ height = 300, caption }: PositionBinsProps) {
           />
         </div>
         <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted">
-          <Tex>{`\\Delta`}</Tex> = {delta.toFixed(3)}
+          <Tex>{`\\Delta`}</Tex> = {fx(delta, 3)}
         </span>
       </div>
 
@@ -282,12 +286,13 @@ function PlayButton({
   playing: boolean;
   onClick: () => void;
 }) {
+  const t = useTranslations("sims");
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={playing ? "Pause" : "Play"}
-      title={playing ? "Pause" : "Play"}
+      aria-label={playing ? t("pause") : t("play")}
+      title={playing ? t("pause") : t("play")}
       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-foreground transition-colors hover:bg-surface"
     >
       {playing ? "⏸" : "▶"}

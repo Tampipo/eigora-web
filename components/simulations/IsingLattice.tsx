@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -12,8 +11,10 @@ import { useDebouncedValue } from "@/lib/use-debounced";
 import { useIsingRun } from "@/lib/use-statphys-stream";
 import type { IsingRequest } from "@/lib/statphys-ws";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // The two-dimensional Ising model has no closed form for the magnetisation of
 // a finite lattice, and no partition function anyone can sum: 48 x 48 spins is
@@ -42,6 +43,8 @@ export function IsingLattice({
   height = 300,
   caption,
 }: IsingLatticeProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [size, setSize] = useState(initialSize);
   const [temperature, setTemperature] = useState(initialTemperature);
   const [sweepsPerFrame, setSweepsPerFrame] = useState(2);
@@ -111,7 +114,7 @@ export function IsingLattice({
         <span className="text-border">·</span>
         <Tex className="normal-case">{`T_c = \\dfrac{2J}{\\ln(1+\\sqrt{2})}`}</Tex>
         <span className="text-border">·</span>
-        <span className="text-faint">Onsager, exact</span>
+        <span className="text-faint">{t("ising.onsager")}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_268px]">
@@ -120,12 +123,12 @@ export function IsingLattice({
             <canvas
               ref={canvas}
               className="block h-full w-full rounded"
-              aria-label="The spin lattice, one pixel per site"
+              aria-label={t("ising.canvas")}
             />
             {!frame && !error && (
               <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
                 <span className="inline-flex items-center gap-2">
-                  <Spinner /> Warming up…
+                  <Spinner /> {t("ising.warming")}
                 </span>
               </div>
             )}
@@ -146,7 +149,7 @@ export function IsingLattice({
                   mode: "lines" as const,
                   name: "|m|",
                   line: { color: COLORS.series[2], width: 1.6 },
-                  hovertemplate: "sweep %{x}, |m|=%{y:.3f}<extra></extra>",
+                  hovertemplate: `${t("ising.sweep")} %{x}, |m|=%{y:.3f}<extra></extra>`,
                 },
                 {
                   x: traces.sweeps,
@@ -156,18 +159,18 @@ export function IsingLattice({
                   name: "e",
                   yaxis: "y2",
                   line: { color: COLORS.series[1], width: 1.6 },
-                  hovertemplate: "sweep %{x}, e=%{y:.3f}<extra></extra>",
+                  hovertemplate: `${t("ising.sweep")} %{x}, e=%{y:.3f}<extra></extra>`,
                 },
               ]}
               layout={baseLayout("ising-trace", height, {
                 title: {
-                  text: "magnetisation and energy per site",
+                  text: t("ising.plotTitle"),
                   font: { size: 10, color: COLORS.faint },
                   x: 0,
                   xanchor: "left",
                 },
                 margin: { t: 34, r: 46, b: 44, l: 50 },
-                xaxis: axis("sweeps"),
+                xaxis: axis(t("ising.sweeps")),
                 // |m| is bounded by construction, so pinning it says whether
                 // the lattice ordered rather than merely that it moved.
                 yaxis: axis("|m|", { range: [0, 1.02] }),
@@ -188,7 +191,7 @@ export function IsingLattice({
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`T`}</Tex>}
-              hint={<Tex>{`\\text{in units of } J/k_B`}</Tex>}
+              hint={t.rich("ising.tUnits", { u: () => <Tex>{`J/k_B`}</Tex> })}
               value={temperature}
               onChange={setTemperature}
               min={0.5}
@@ -197,34 +200,32 @@ export function IsingLattice({
             />
             <Slider
               label={<Tex>{`L`}</Tex>}
-              hint={<Tex>{`\\text{lattice edge}`}</Tex>}
+              hint={t("ising.edge")}
               value={size}
               onChange={(v) => setSize(Math.round(v))}
               min={8}
               max={128}
               step={4}
-              format={(v) => `${v.toFixed(0)}²`}
+              format={(v) => `${fx(v, 0)}²`}
             />
             <Slider
-              label={<Tex>{`\\text{sweeps/frame}`}</Tex>}
+              label={t("ising.sweepsPerFrame")}
               value={sweepsPerFrame}
               onChange={(v) => setSweepsPerFrame(Math.round(v))}
               min={1}
               max={20}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <button
               type="button"
               onClick={() => setTemperature(critical)}
               className="w-full rounded border border-border px-2 py-1.5 text-[11px] text-muted transition-colors hover:text-foreground"
             >
-              Jump to T<sub>c</sub> = {critical.toFixed(4)}
+              {t("ising.jumpTc")} T<sub>c</sub> = {fx(critical, 4)}
             </button>
             <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-faint">
-              Changing anything starts a fresh chain — a Markov chain carries
-              its temperature in every sample it has already taken, so there is
-              nothing to reuse.
+              {t("ising.freshChain")}
             </p>
           </div>
         </div>
@@ -234,28 +235,28 @@ export function IsingLattice({
         <span className="font-mono tabular-nums">
           T/T<sub>c</sub> ={" "}
           <span className={reduced < 1 ? "text-foreground" : "text-muted"}>
-            {reduced.toFixed(3)}
+            {fx(reduced, 3)}
           </span>
           <span className="mx-2 text-border">·</span>
           {reduced < 0.97
-            ? "ordered — one domain wins"
+            ? t("ising.ordered")
             : reduced > 1.03
-              ? "disordered — no domain survives"
-              : "critical — domains on every scale"}
+              ? t("ising.disordered")
+              : t("ising.critical")}
         </span>
         <span className="flex items-center gap-2 font-mono tabular-nums">
           {frame && (
             <>
-              sweep <span className="text-foreground">{frame.sweep}</span>
+              {t("ising.sweep")} <span className="text-foreground">{frame.sweep}</span>
               <span className="text-border">·</span>
               |m| ={" "}
               <span className="text-foreground">
-                {Math.abs(frame.magnetisation_per_site).toFixed(3)}
+                {fx(Math.abs(frame.magnetisation_per_site), 3)}
               </span>
               <span className="text-border">·</span>
-              accept{" "}
+              {t("accept")}{" "}
               <span className="text-foreground">
-                {(frame.acceptance * 100).toFixed(0)}%
+                {fx((frame.acceptance * 100), 0)} %
               </span>
             </>
           )}

@@ -1,6 +1,34 @@
 ## Effet tunnel
 
+<Prerequisites module="barrier" />
+
+<Quiz module="barrier" part="entry" />
+
+<Quiz module="barrier" part="trap" />
+
 Une particule d'énergie $E$ inférieure à la hauteur $V_0$ d'une barrière a une probabilité non nulle de se trouver de l'autre côté — c'est l'effet tunnel.
+
+### En pratique
+
+<BarrierScattering
+  initial={{ E: 2, V0: 3, a: 1, sigma: 1 }}
+  caption={
+    <>
+      Avec les réglages initiaux, un paquet d'ondes de <Tex>{`\\langle k\\rangle = 2`}</Tex> et
+      d'étalement <Tex>{`\\Delta k \\approx 0{,}5`}</Tex> diffusé par la
+      barrière. Les deux côtés partagent la même échelle verticale :
+      le lobe transmis représente donc réellement environ un quart du paquet
+      incident. La fraction mesurée converge vers la transmission moyennée sur
+      le paquet, <Tex>{`\\langle T(E)\\rangle`}</Tex>, bien au-dessus de{" "}
+      <Tex>{`T(E(k_0)) \\approx 0{,}192`}</Tex>. Ce n'est pas non plus{" "}
+      <Tex>{`T(\\langle E\\rangle)`}</Tex> : comme{" "}
+      <Tex>{`E \\propto k^2`}</Tex>,{" "}
+      <Tex>{`\\langle E\\rangle \\neq E(\\langle k\\rangle)`}</Tex>, et
+      moyenner T sur les énergies ne revient pas à l'évaluer en une énergie
+      moyenne.
+    </>
+  }
+/>
 
 ### Pourquoi un paquet d'ondes ?
 
@@ -14,29 +42,33 @@ $$
 T_{\text{eff}} = \int |\varphi(k)|^2\, T\big(E(k)\big)\, dk, \qquad E(k) = \frac{\hbar^2 k^2}{2m}
 $$
 
-où $|\varphi(k)|^2$ est la distribution en impulsion du paquet d'ondes. La simulation plus bas le vérifie directement : elle fait évoluer un vrai paquet d'ondes dans le temps, mesure la fraction transmise, et la compare au $T_{\text{eff}}$ calculé par cette formule.
+où $|\varphi(k)|^2$ est la distribution en impulsion du paquet d'ondes. La simulation ci-dessus le vérifie directement : elle fait évoluer un vrai paquet d'ondes dans le temps, mesure la fraction transmise, et la compare au $T_{\text{eff}}$ calculé par cette formule.
 
-### Coefficient de transmission exact
+<Quiz module="barrier" part="check" />
 
-Pour une barrière rectangulaire de largeur $a$ et de hauteur $V_0$, en posant $\varepsilon = E/V_0$ et $\sigma = 2mV_0a^2/\hbar^2$ :
+<Theory title="Le coefficient de transmission exact">
+
+Pour une barrière rectangulaire de largeur totale $a$ et de hauteur $V_0$, en posant $\varepsilon = E/V_0$ et $R^2 = 2mV_0a^2/\hbar^2$ (la même combinaison que pour le puits fini, où $a$ était la *demi*-largeur) :
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
+T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{R^2(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
 pour $\varepsilon < 1$ (effet tunnel sous la barrière). Pour $\varepsilon > 1$ (au-dessus de la barrière), la racine devient imaginaire, et $\sinh(ix) = i\sin x$ donne
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{R^2(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
 $$
 
 C'est le résultat exact — valable à toute énergie, et pas seulement au cœur du régime tunnel.
 
-Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $\sigma = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
+Pour la barrière utilisée dans la simulation ci-dessus ($V_0 = 3$, $a = 1$, en unités où $\hbar = m = 1$, donc $E = k^2/2$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $R^2 = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
 
-### L'approximation en régime tunnel profond
+</Theory>
 
-Lorsque la barrière est opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ et la formule exacte ci-dessus se réduit à la forme familière
+<Theory title="L'approximation en régime tunnel profond">
+
+Lorsque la barrière est opaque ($\sqrt{R^2(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ et la formule exacte ci-dessus se réduit à la forme familière
 
 $$
 T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \quad \kappa = \sqrt{\frac{2m(V_0 - E)}{\hbar^2}}
@@ -44,30 +76,24 @@ $$
 
 — l'approximation habituellement citée pour l'effet tunnel, et une bonne approximation dès que la barrière est suffisamment épaisse ou haute. Elle cesse d'être valable quand $E \to V_0$, où il faut utiliser la formule exacte.
 
-### En pratique
-
-<BarrierScattering
-  params={{ height: 3.0, width: 1.0 }}
-  wavepacket={{ x0: -8.0, k0: 2.0, sigma: 1.0 }}
-  grid={{ x_min: -30, x_max: 30, n_points: 2048 }}
-  tMax={9}
-  dt={0.005}
-  nFrames={110}
-  caption={
-    <>
-      Un paquet d'ondes de <Tex>{`\\langle k\\rangle = 2`}</Tex> et
-      d'étalement <Tex>{`\\Delta k \\approx 0{,}5`}</Tex> diffusé par la
-      barrière ci-dessus. Les deux côtés partagent la même échelle verticale :
-      le lobe transmis représente donc réellement environ un quart du paquet
-      incident. La fraction mesurée converge vers la prédiction moyennée en
-      énergie, bien au-dessus de{" "}
-      <Tex>{`T(E(k_0)) \\approx 0{,}192`}</Tex>.
-    </>
-  }
-/>
+</Theory>
 
 ### Microscope à effet tunnel
 
-La sensibilité exponentielle de $T$ à la largeur $a$ de la barrière — et pas seulement à son existence — est ce qui donne au microscope à effet tunnel sa résolution atomique : faire varier la distance pointe-échantillon d'environ un rayon atomique change le courant tunnel d'un ordre de grandeur. Un échantillon réel est une surface, pas une ligne : l'espace est une fonction de deux coordonnées, $a(x, y)$, et le courant est maximal là où cet espace est minimal — typiquement juste au-dessus d'un atome.
+La sensibilité exponentielle de $T$ à la largeur $a$ de la barrière — et pas seulement à son existence — est ce qui donne au microscope à effet tunnel sa résolution atomique : faire varier la distance pointe-échantillon d'environ un rayon atomique change le courant tunnel d'un ordre de grandeur. Un échantillon réel est une surface : l'écart pointe-échantillon $a$ dépend de la position $(x, y)$ de la pointe. Le courant tunnel suit le facteur $e^{-2\kappa a}$ de $T$, mais il est aussi proportionnel à la densité locale d'états électroniques de l'échantillon (au niveau de Fermi) sous la pointe. Une image STM mêle donc relief et structure électronique : un point brillant n'est pas forcément un atome plus haut.
 
-<Video src="/videos/STMSurfaceZoom.mp4" caption="Une pointe balaie une surface d'échantillon accidentée — le faible flux d'électrons passant par effet tunnel de l'échantillon vers la pointe s'intensifie au-dessus des bosses, là où l'espace est le plus faible. Le zoom sur le point le plus haut aplatit la vue en ce même balayage à hauteur constante vu de profil : le courant tunnel suit le coefficient de transmission, fortement piqué là où l'espace se resserre." />
+<Video src="/videos/STMSurfaceZoom.mp4" caption="Une pointe balaie une surface accidentée ; le flux d'électrons qui passe par effet tunnel augmente au-dessus des bosses, là où l'écart est le plus faible. Le zoom passe ensuite à une coupe de profil : la pointe avance à hauteur fixe, et le courant présente un pic marqué là où l'écart se resserre." />
+
+<Quiz module="barrier" part="exercises" />
+
+<Pitfall>
+
+Penser que la particule « perd de l'énergie » en traversant la barrière. Chaque composante du paquet garde son énergie : ce qui décroît dans la barrière, c'est l'amplitude de la fonction d'onde. La partie transmise est même, en moyenne, plus énergétique que le paquet incident, puisque $T(E)$ favorise les hautes énergies.
+
+</Pitfall>
+
+<Bridge module="barrier">
+
+Le passage à plusieurs dimensions. Dans le puits à deux dimensions, on retrouve la même logique d'états propres et de conditions aux bords, mais la séparation des variables fait apparaître un phénomène nouveau : la dégénérescence.
+
+</Bridge>

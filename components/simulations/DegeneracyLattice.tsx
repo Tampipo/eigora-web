@@ -3,13 +3,14 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // A state of a particle in a 2D box sits at an integer point of the (n1, n2)
 // lattice, and its energy in units of pi^2 / 2 L_x^2 is
@@ -39,6 +40,8 @@ export function DegeneracyLattice({
   height = 420,
   caption,
 }: DegeneracyLatticeProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [ratio, setRatio] = useState(initialRatio);
   const [energy, setEnergy] = useState(initialEnergy);
 
@@ -75,7 +78,7 @@ export function DegeneracyLattice({
                 type: "scatter",
                 mode: "markers",
                 marker: { size: 9, color: "rgb(239 68 68)" },
-                hovertemplate: "n₁=%{x}, n₂=%{y}<extra>on the ellipse</extra>",
+                hovertemplate: `n₁=%{x}, n₂=%{y}<extra>${t("degeneracy.onEllipse")}</extra>`,
               },
             ]}
             layout={{
@@ -122,7 +125,7 @@ export function DegeneracyLattice({
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`r`}</Tex>}
-              hint={<Tex>{`\\text{width ratio } L_x/L_y`}</Tex>}
+              hint={t.rich("separable.ratio", { r: () => <Tex>{`L_x/L_y`}</Tex> })}
               value={ratio}
               onChange={setRatio}
               min={0.25}
@@ -131,13 +134,13 @@ export function DegeneracyLattice({
             />
             <Slider
               label={<Tex>{`E`}</Tex>}
-              hint={<Tex>{`\\text{in units of } \\pi^2/2L_x^2`}</Tex>}
+              hint={t.rich("degeneracy.units", { u: () => <Tex>{`\\pi^2/2L_x^2`}</Tex> })}
               value={energy}
               onChange={setEnergy}
               min={1}
               max={200}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
           </div>
         </div>
@@ -166,20 +169,21 @@ function Readout({
   ratio: number;
   states: [number, number][];
 }) {
+  const t = useTranslations("sims");
   if (states.length === 0) {
-    return <span>No state on this ellipse — tune E until it meets a point.</span>;
+    return <span>{t("degeneracy.none")}</span>;
   }
   const list = states.map(([n1, n2]) => `(${n1}, ${n2})`).join(", ");
   if (states.length === 1) {
-    return <span>{list} alone on this ellipse — not degenerate.</span>;
+    return <span>{t("degeneracy.alone", { list })}</span>;
   }
   const square = Math.abs(ratio - 1) < 0.005;
   return (
     <span>
       {list} —{" "}
       {square
-        ? "degenerate by the symmetry of the square"
-        : "an accidental degeneracy, no symmetry relates them"}
+        ? t("degeneracy.square")
+        : t("degeneracy.accidental")}
     </span>
   );
 }

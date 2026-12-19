@@ -22,6 +22,13 @@ export function Tex({
         throwOnError: false,
         output: "html",
         strict: "ignore",
+        // Dirac notation, as the question data writes it. A fresh object per
+        // call: KaTeX writes \gdef definitions back into it.
+        macros: {
+          "\\ket": "\\left|#1\\right\\rangle",
+          "\\bra": "\\left\\langle#1\\right|",
+          "\\braket": "\\left\\langle#1\\middle|#2\\right\\rangle",
+        },
       }),
     [children, block],
   );

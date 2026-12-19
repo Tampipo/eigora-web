@@ -1,6 +1,34 @@
 ## Tunneling Through a Barrier
 
+<Prerequisites module="barrier" />
+
+<Quiz module="barrier" part="entry" />
+
+<Quiz module="barrier" part="trap" />
+
 A particle with energy $E$ below a barrier of height $V_0$ has a non-zero probability of being found on the other side — quantum tunneling.
+
+### Watching it happen
+
+<BarrierScattering
+  initial={{ E: 2, V0: 3, a: 1, sigma: 1 }}
+  caption={
+    <>
+      With the initial settings, a wavepacket with <Tex>{`\\langle k\\rangle = 2`}</Tex> and spread{" "}
+      <Tex>{`\\Delta k \\approx 0.5`}</Tex> scattering off the barrier.
+      Both sides share one vertical scale, so the transmitted lobe really is
+      about a quarter of the incident packet. The measured fraction converges
+      to the transmission averaged over the packet,{" "}
+      <Tex>{`\\langle T(E)\\rangle`}</Tex>, well above{" "}
+      <Tex>{`T(E(k_0)) \\approx 0.192`}</Tex>. Nor is it{" "}
+      <Tex>{`T(\\langle E\\rangle)`}</Tex>: since{" "}
+      <Tex>{`E \\propto k^2`}</Tex>,{" "}
+      <Tex>{`\\langle E\\rangle \\neq E(\\langle k\\rangle)`}</Tex>, and
+      averaging T over the energies is not the same as evaluating T at one
+      averaged energy.
+    </>
+  }
+/>
 
 ### Why a wavepacket?
 
@@ -14,29 +42,33 @@ $$
 T_{\text{eff}} = \int |\varphi(k)|^2\, T\big(E(k)\big)\, dk, \qquad E(k) = \frac{\hbar^2 k^2}{2m}
 $$
 
-where $|\varphi(k)|^2$ is the wavepacket's momentum distribution. The simulation further down checks this directly: it evolves a genuine wavepacket in time, measures how much ends up transmitted, and compares it to $T_{\text{eff}}$ computed from this formula.
+where $|\varphi(k)|^2$ is the wavepacket's momentum distribution. The simulation above checks this directly: it evolves a genuine wavepacket in time, measures how much ends up transmitted, and compares it to $T_{\text{eff}}$ computed from this formula.
 
-### Exact transmission coefficient
+<Quiz module="barrier" part="check" />
 
-For a rectangular barrier of width $a$ and height $V_0$, with $\varepsilon = E/V_0$ and $\sigma = 2mV_0a^2/\hbar^2$:
+<Theory title="The exact transmission coefficient">
+
+For a rectangular barrier of total width $a$ and height $V_0$, with $\varepsilon = E/V_0$ and $R^2 = 2mV_0a^2/\hbar^2$ (the same combination as for the finite well, where $a$ was the *half*-width):
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
+T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{R^2(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
 for $\varepsilon < 1$ (tunneling below the barrier). For $\varepsilon > 1$ (above the barrier) the square root turns imaginary, and $\sinh(ix) = i\sin x$ gives
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{R^2(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
 $$
 
 This is the exact result — valid at any energy, not just deep in the tunneling regime.
 
-For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $\sigma = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
+For the barrier used in the simulation above ($V_0 = 3$, $a = 1$, in units where $\hbar = m = 1$, so that $E = k^2/2$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $R^2 = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
 
-### The deep-tunneling approximation
+</Theory>
 
-When the barrier is opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ and the exact formula above reduces to the familiar
+<Theory title="The deep-tunneling approximation">
+
+When the barrier is opaque ($\sqrt{R^2(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ and the exact formula above reduces to the familiar
 
 $$
 T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \quad \kappa = \sqrt{\frac{2m(V_0 - E)}{\hbar^2}}
@@ -44,29 +76,24 @@ $$
 
 — the approximation usually quoted for tunneling, and a good one once the barrier is thick or high enough. It breaks down as $E \to V_0$, where the exact formula must be used instead.
 
-### Watching it happen
-
-<BarrierScattering
-  params={{ height: 3.0, width: 1.0 }}
-  wavepacket={{ x0: -8.0, k0: 2.0, sigma: 1.0 }}
-  grid={{ x_min: -30, x_max: 30, n_points: 2048 }}
-  tMax={9}
-  dt={0.005}
-  nFrames={110}
-  caption={
-    <>
-      A wavepacket with <Tex>{`\\langle k\\rangle = 2`}</Tex> and spread{" "}
-      <Tex>{`\\Delta k \\approx 0.5`}</Tex> scattering off the barrier above.
-      Both sides share one vertical scale, so the transmitted lobe really is
-      about a quarter of the incident packet. The measured fraction converges
-      to the energy-averaged prediction, well above{" "}
-      <Tex>{`T(E(k_0)) \\approx 0.192`}</Tex>.
-    </>
-  }
-/>
+</Theory>
 
 ### Scanning tunneling microscopy
 
-The exponential sensitivity of $T$ to the gap width $a$ — not just to its existence — is what gives the scanning tunneling microscope its atomic resolution: changing the tip-sample distance by about one atomic radius changes the tunneling current by an order of magnitude. A real sample is a surface, not a line: the gap is a function of two coordinates, $a(x, y)$, and the current is highest wherever that gap is smallest — typically directly over an atom.
+The exponential sensitivity of $T$ to the gap width $a$ — not just to its existence — is what gives the scanning tunneling microscope its atomic resolution: changing the tip-sample distance by about one atomic radius changes the tunneling current by an order of magnitude. A real sample is a surface: the tip-sample gap $a$ depends on the tip's position $(x, y)$. The tunneling current follows the $e^{-2\kappa a}$ factor in $T$, but it is also proportional to the sample's local density of electronic states (at the Fermi level) under the tip. An STM image therefore mixes topography and electronic structure: a bright spot is not necessarily a higher atom.
 
-<Video src="/videos/STMSurfaceZoom.mp4" caption="A tip scans a bumpy sample surface — the faint flux of electrons tunneling from sample to tip brightens over the bumps, where the gap is smallest. Zooming in on the tallest point flattens into the same constant-height scan seen from directly side-on: the tunneling current traces the transmission coefficient, sharply peaked wherever the gap narrows." />
+<Video src="/videos/STMSurfaceZoom.mp4" caption="A tip scans a bumpy surface; the flux of electrons tunneling across grows over the bumps, where the gap is smallest. The zoom then switches to a side-on cut: the tip moves at constant height, and the current shows a sharp peak where the gap narrows." />
+
+<Quiz module="barrier" part="exercises" />
+
+<Pitfall>
+
+Thinking the particle “loses energy” crossing the barrier. Each component of the packet keeps its energy: what decays inside the barrier is the amplitude of the wave function. The transmitted part is even, on average, more energetic than the incident packet, since $T(E)$ favours high energies.
+
+</Pitfall>
+
+<Bridge module="barrier">
+
+Moving to more dimensions. In the two-dimensional well, the same logic of eigenstates and boundary conditions returns, but separating the variables brings in something new: degeneracy.
+
+</Bridge>

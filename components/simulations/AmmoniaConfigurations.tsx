@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 // NH3 in its two configurations, side by side: the nitrogen to the left of the
 // plane of the hydrogens, then to the right. Nothing here is solved for. It is
@@ -61,13 +62,14 @@ export interface AmmoniaConfigurationsProps {
 }
 
 export function AmmoniaConfigurations({ caption }: AmmoniaConfigurationsProps) {
+  const t = useTranslations("sims");
   return (
     <figure className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="block h-auto w-full"
         role="img"
-        aria-label="The ammonia molecule in its two configurations: the nitrogen to the left of the plane of the three hydrogens, and to the right"
+        aria-label={t("ammonia.configurations")}
       >
         <defs>
           <AtomGradient id="nh3-n-L" rgb={LEFT_RGB} />

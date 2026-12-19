@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -14,8 +13,10 @@ import { gasSweepV1StatphysGasSweepPost } from "@/lib/api/statistical-physics/st
 import type { GasSweepResponse } from "@/lib/api/schemas";
 import type { GasStreamRequest } from "@/lib/statphys-ws";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // A gas of identical particles in a cubic box, sampled by Metropolis. The only
 // quantum input is the move: a fermion may not enter an occupied orbital, and a
@@ -45,6 +46,8 @@ export interface GasMonteCarloProps {
 }
 
 export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [mode, setMode] = useState<Mode>("live");
   const [box, setBox] = useState(5);
   const [particles, setParticles] = useState(30);
@@ -138,7 +141,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
           <span className="text-border">·</span>
           <span className="text-faint">
             {metadata
-              ? `${metadata.statistics === "fermi" ? "fermions" : "bosons"}, ${metadata.orbitals} orbitals`
+              ? t("gas.kind", { statistics: metadata.statistics, orbitals: metadata.orbitals })
               : "—"}
           </span>
         </span>
@@ -156,7 +159,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                   : "text-muted hover:text-foreground")
               }
             >
-              {m === "live" ? "one chain, live" : "converged sweep"}
+              {m === "live" ? t("gas.live") : t("gas.sweepMode")}
             </button>
           ))}
         </span>
@@ -176,8 +179,8 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                       mode: "lines" as const,
                       name:
                         metadata.statistics === "fermi"
-                          ? "Fermi–Dirac, exact μ"
-                          : "Bose–Einstein, exact μ",
+                          ? t("gas.fdExact")
+                          : t("gas.beExact"),
                       line: { color: COLORS.reference, width: 1.6 },
                       hovertemplate: "ε=%{x:.0f} K, n=%{y:.4f}<extra></extra>",
                     },
@@ -193,14 +196,14 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                       },
                       type: "scatter" as const,
                       mode: "markers" as const,
-                      name: "sampled",
+                      name: t("gas.sampled"),
                       marker: { size: 5, color: COLORS.series[0] },
                       hovertemplate: "ε=%{x:.0f} K, n=%{y:.4f}<extra></extra>",
                     },
                   ]}
                   layout={baseLayout("gas-live", height, {
                     title: {
-                      text: `mean occupation per orbital — ${frame.samples} samples`,
+                      text: t("gas.occupation", { samples: frame.samples }),
                       font: { size: 10, color: COLORS.faint },
                       x: 0,
                       xanchor: "left",
@@ -217,7 +220,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               {!frame && !error && (
                 <div className="flex h-full min-h-[280px] items-center justify-center text-sm text-muted">
                   <span className="inline-flex items-center gap-2">
-                    <Spinner /> Burning in…
+                    <Spinner /> {t("gas.burning")}
                   </span>
                 </div>
               )}
@@ -244,7 +247,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                       },
                       type: "scatter" as const,
                       mode: "markers" as const,
-                      name: "fitted from the chain",
+                      name: t("gas.fittedChain"),
                       marker: { size: 7, color: COLORS.series[0] },
                       hovertemplate: "%{x}, μ=%{y:.0f} K<extra></extra>",
                     },
@@ -253,7 +256,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                       y: sweepAxis.exact,
                       type: "scatter" as const,
                       mode: "lines" as const,
-                      name: "exact solve",
+                      name: t("gas.exactSolve"),
                       line: { color: COLORS.reference, width: 1.6 },
                       hovertemplate: "%{x}, μ=%{y:.0f} K<extra></extra>",
                     },
@@ -292,8 +295,8 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                     title: {
                       text:
                         sweep.vary === "temperature"
-                          ? "chemical potential against temperature"
-                          : "chemical potential against particle number",
+                          ? t("gas.muVsT")
+                          : t("gas.muVsN"),
                       font: { size: 10, color: COLORS.faint },
                       x: 0,
                       xanchor: "left",
@@ -313,9 +316,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               {!sweep && !sweepError && (
                 <div className="flex h-full min-h-[280px] flex-col items-center justify-center gap-3 px-8 text-center">
                   <p className="max-w-sm text-xs leading-relaxed text-faint">
-                    {SWEEP_POINTS} independent chains, each run to convergence
-                    and each in its own process. Takes a few seconds — the
-                    streamed view is the one that responds instantly.
+                    {t("gas.sweepNote", { count: SWEEP_POINTS })}
                   </p>
                   <button
                     type="button"
@@ -323,7 +324,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                     disabled={sweeping}
                     className="rounded border border-border px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-surface disabled:opacity-40"
                   >
-                    {sweeping ? "Running…" : "Run the sweep"}
+                    {sweeping ? t("gas.running") : t("gas.runSweep")}
                   </button>
                 </div>
               )}
@@ -340,28 +341,28 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`s`}</Tex>}
-              hint={<Tex>{`\\text{spin}`}</Tex>}
+              hint={t("gas.spin")}
               value={spin}
               onChange={(v) => setSpin(Math.round(v * 2) / 2)}
               min={0}
               max={2}
               step={0.5}
-              format={(v) => (Number.isInteger(v) ? v.toFixed(0) : `${v * 2}/2`)}
+              format={(v) => (Number.isInteger(v) ? fx(v, 0) : `${v * 2}/2`)}
             />
             <p className="-mt-2 text-[10px] leading-relaxed text-faint">
-              Half-integer gives fermions, integer bosons — the spin–statistics
-              theorem doing the dispatch, and{" "}
-              <Tex className="normal-case">{`2s+1`}</Tex> states per orbital.
+              {t.rich("gas.spinNote", {
+                states: () => <Tex className="normal-case">{`2s+1`}</Tex>,
+              })}
             </p>
             <Slider
               label={<Tex>{`N`}</Tex>}
-              hint={<Tex>{`\\text{particles}`}</Tex>}
+              hint={t("gas.particles")}
               value={particles}
               onChange={(v) => setParticles(Math.round(v))}
               min={4}
               max={120}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`T`}</Tex>}
@@ -371,18 +372,18 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               max={6000}
               step={10}
               unit=" K"
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`L`}</Tex>}
-              hint={<Tex>{`\\text{box edge}`}</Tex>}
+              hint={t("gas.box")}
               value={box}
               onChange={setBox}
               min={2}
               max={12}
               step={0.5}
               unit=" nm"
-              format={(v) => v.toFixed(1)}
+              format={(v) => fx(v, 1)}
             />
 
             {mode === "sweep" && (
@@ -404,7 +405,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                           : "text-muted hover:text-foreground")
                       }
                     >
-                      vary {v === "temperature" ? "T" : "N"}
+                      {t("gas.vary")} {v === "temperature" ? "T" : "N"}
                     </button>
                   ))}
                 </div>
@@ -414,7 +415,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
                   disabled={sweeping}
                   className="w-full rounded border border-border px-2 py-1.5 text-[11px] text-foreground transition-colors hover:bg-surface disabled:opacity-40"
                 >
-                  {sweeping ? "Running…" : "Run the sweep"}
+                  {sweeping ? t("gas.running") : t("gas.runSweep")}
                 </button>
               </div>
             )}
@@ -428,17 +429,17 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
             <>
               T<sub>F</sub> ={" "}
               <span className="text-foreground">
-                {metadata.fermi_temperature.toFixed(0)} K
+                {fx(metadata.fermi_temperature, 0)} K
               </span>
               <span className="mx-2 text-border">·</span>
               T/T<sub>F</sub> ={" "}
               <span className="text-foreground">
-                {(temperature / metadata.fermi_temperature).toFixed(2)}
+                {fx((temperature / metadata.fermi_temperature), 2)}
               </span>
               <span className="mx-2 text-border">·</span>
-              μ exact{" "}
+              μ {t("gas.exact")}{" "}
               <span className="text-foreground">
-                {metadata.chemical_potential_exact.toFixed(0)} K
+                {fx(metadata.chemical_potential_exact, 0)} K
               </span>
             </>
           )}
@@ -446,21 +447,21 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
         <span className="flex items-center gap-2 font-mono tabular-nums">
           {mode === "live" && frame && (
             <>
-              μ fitted{" "}
+              μ {t("gas.fitted")}{" "}
               <span className="text-foreground">
                 {frame.chemical_potential_fitted === null
                   ? "—"
-                  : `${frame.chemical_potential_fitted.toFixed(0)} K`}
+                  : `${fx(frame.chemical_potential_fitted, 0)} K`}
               </span>
               {frame.chemical_potential_error !== null && (
                 <span className="text-faint">
-                  ± {frame.chemical_potential_error.toFixed(0)}
+                  ± {fx(frame.chemical_potential_error, 0)}
                 </span>
               )}
               <span className="text-border">·</span>
-              accept{" "}
+              {t("accept")}{" "}
               <span className="text-foreground">
-                {(frame.acceptance * 100).toFixed(0)}%
+                {fx((frame.acceptance * 100), 0)} %
               </span>
             </>
           )}

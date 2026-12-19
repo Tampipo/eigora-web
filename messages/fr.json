@@ -48,7 +48,7 @@
     "index": {
       "heading": "Mécanique quantique",
       "intro": "États propres, paquets d'ondes et géométrie des solutions de l'équation de Schrödinger.",
-      "readingOrder": "Les modules sont numérotés dans un ordre de lecture conseillé, mais chacun se suffit à lui-même — sélectionnez des tags pour filtrer la liste.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes, indiqués sous sa carte.",
       "searchPlaceholder": "Rechercher un module…",
       "filterLabel": "Filtrer par tag",
       "clearFilters": "Réinitialiser",
@@ -113,7 +113,7 @@
     "index": {
       "heading": "Physique statistique",
       "intro": "Des fonctions de partition sommées exactement quand c'est possible, échantillonnées quand ça ne l'est pas.",
-      "readingOrder": "Les modules sont numérotés dans un ordre de lecture conseillé — les deux premiers somment les états exactement, les deux derniers les échantillonnent. Sélectionnez des tags pour filtrer la liste.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes. Les deux premiers somment les états exactement, les deux derniers les échantillonnent.",
       "searchPlaceholder": "Rechercher un module…",
       "filterLabel": "Filtrer par tag",
       "clearFilters": "Réinitialiser",
@@ -223,5 +223,324 @@
   },
   "locale": {
     "switchTo": "Changer de langue"
+  },
+  "quiz": {
+    "entry": {
+      "title": "Avant de commencer",
+      "intro": "Quelques questions sur les prérequis, une à la fois, avec un score à la fin. Rien n'est enregistré."
+    },
+    "trap": {
+      "title": "Votre pronostic",
+      "intro": "Répondez avant de lancer la simulation ci-dessous.",
+      "followUp": "Vérifiez-le avec la simulation ci-dessous."
+    },
+    "exercises": {
+      "title": "Exercices",
+      "intro": "Une question à la fois, avec un score à la fin. Rien n'est enregistré."
+    },
+    "right": "Juste",
+    "wrong": "Faux",
+    "rightChoice": "bonne réponse",
+    "yourChoice": "votre réponse",
+    "showSolution": "Voir le corrigé",
+    "hideSolution": "Masquer le corrigé",
+    "retry": "Recommencer",
+    "start": "Commencer ({total} questions)",
+    "next": "Question suivante",
+    "finish": "Voir mon score",
+    "progress": "Question {n} sur {total}",
+    "final": "Score : {right} / {total}",
+    "hint": "Indice {n}/{total} :",
+    "showHint": "Indice {n}/{total}",
+    "yourAnswer": "Votre réponse",
+    "check": {
+      "title": "Vérification",
+      "intro": "La même idée dans une situation voisine. Si la simulation a fait son travail, ce devrait être rapide."
+    },
+    "invalidNumber": "Entrez un nombre, par exemple 0,25.",
+    "expected": "Réponse attendue : {value} (à ±{tolerance} près).",
+    "toSimulation": "Aller à la simulation",
+    "checkSettings": "Vérifier mes réglages",
+    "giveUp": "Voir la solution",
+    "needRun": "Ces réglages n'ont pas encore tourné : attendez la fin de la simulation, puis vérifiez."
+  },
+  "barrierSim": {
+    "reflected": "réfléchi",
+    "transmitted": "transmis",
+    "replay": "Rejouer",
+    "connecting": "Connexion…",
+    "failed": "Échec de l'évolution",
+    "planeWave": "onde plane",
+    "packetAveraged": "moyenné sur le paquet",
+    "measured": "mesuré",
+    "hint": {
+      "E": "énergie au centre du paquet",
+      "V0": "hauteur de la barrière",
+      "a": "largeur de la barrière",
+      "sigma": "largeur du paquet"
+    },
+    "below": "sous la barrière",
+    "above": "au-dessus de la barrière",
+    "reset": "Réinitialiser",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "canvasLabel": "Densité de probabilité d'un paquet d'ondes diffusé par une barrière rectangulaire",
+    "running": "simulation en cours",
+    "description": "Un paquet d'ondes gaussien d'énergie centrale E(k0) = {E} et de largeur sigma = {sigma} arrive sur une barrière de hauteur V0 = {V0} et de largeur a = {a}. Sa densité de probabilité se sépare en un lobe réfléchi à gauche et un lobe transmis à droite. Transmission de l'onde plane à E(k0) : {plane}. Transmission moyennée sur le paquet : {packet}. Fraction transmise mesurée : {measured}."
+  },
+  "course": {
+    "prerequisites": "Prérequis",
+    "theoryShow": "déplier",
+    "theoryHide": "replier",
+    "pitfall": "Erreur classique",
+    "bridge": "Ce que cette page prépare",
+    "next": "Page suivante : {title}",
+    "plan": {
+      "label": "Plan du chapitre",
+      "step": "Étape {n}",
+      "startHere": "point de départ",
+      "after": "Après :"
+    },
+    "start": {
+      "link": "Par où commencer ?",
+      "title": "Par où commencer",
+      "intro": "Deux parcours, selon ce que vous savez déjà. Chaque module indique aussi ses propres prérequis, et le plan de chaque chapitre les montre tous.",
+      "assumes": "Suppose connus :",
+      "fullPlans": "Plans complets des chapitres :"
+    },
+    "summary": {
+      "title": "{chapter} : fiche résumé",
+      "intro": "Le chapitre sur une page, dans l'ordre de lecture : le sujet de chaque module et ses équations clés, reprises du module lui-même. À imprimer (une page A4).",
+      "back": "Retour au plan du chapitre",
+      "link": "Fiche résumé"
+    }
+  },
+  "sims": {
+    "play": "Lecture",
+    "pause": "Pause",
+    "bins": {
+      "canvas": "Fonction d'onde approchée par {n} intervalles de position",
+      "intervals": "intervalles"
+    },
+    "reset": "réinitialiser",
+    "solving": "Calcul…",
+    "seekFrames": "Parcourir la simulation, une image par flèche du clavier",
+    "jumpStart": "Revenir à t = 0",
+    "loopAt": "boucle à",
+    "phases": {
+      "canvas": "Parties réelle et imaginaire de chaque coefficient de la superposition, de leur somme, et de l'amplitude de survie",
+      "empty": "Donnez une amplitude non nulle à au moins un niveau.",
+      "legend": "<sigma></sigma> additionne les flèches ; <amp></amp> compare l'état à son propre départ — tourner une phase initiale déplace donc <sigma></sigma>, jamais <a></a>."
+    },
+    "seek": "Parcourir la simulation",
+    "ammonia": {
+      "left": "puits gauche",
+      "right": "puits droit",
+      "configuration": "configuration : où est l'azote",
+      "energy": "énergie : ce que renvoie une mesure",
+      "constant": "constante dans le temps",
+      "units": "<t></t> en unités de <unit></unit>",
+      "stateCanvas": "Les deux amplitudes complexes de l'état, en flèches dans le plan complexe",
+      "probCanvas": "Probabilités de trouver la molécule dans chaque configuration, et de mesurer chaque énergie",
+      "gap": "écart",
+      "flipPeriod": "période de bascule",
+      "configurations": "La molécule d'ammoniac dans ses deux configurations : l'azote à gauche du plan des trois hydrogènes, et à droite"
+    },
+    "packet": {
+      "wellCanvas": "Densité de probabilité du paquet d'onde dans le puits de potentiel, tracée à son niveau d'énergie",
+      "failed": "L'évolution a échoué",
+      "positionCanvas": "Position moyenne au cours du temps, comparée à la trajectoire classique",
+      "momentumCanvas": "Impulsion moyenne au cours du temps, comparée à la trajectoire classique",
+      "jumpEnd": "Aller à la fin du calcul reçu",
+      "loop": "boucle",
+      "potential": "Potentiel",
+      "wavepacket": "Paquet d'onde",
+      "simulation": "Simulation",
+      "start": "départ",
+      "momentum": "impulsion",
+      "width": "largeur",
+      "frequency": "fréquence",
+      "noParams": "Aucun paramètre réglable.",
+      "isCoherent": "<b>État cohérent.</b> La forme est conservée ; <product></product> reste à <bound></bound>.",
+      "setCoherent": "Prendre <sigma></sigma> = {value} pour l'<b>état cohérent</b>",
+      "leaking": "Le paquet atteint le bord de la grille de calcul ({pct} % de <density></density>). Le propagateur est périodique : ces valeurs ne sont plus fiables. Réduisez <tmax></tmax> ou l'énergie de départ.",
+      "grid": "calculé sur {solved} points · {drawn} tracés",
+      "densityKey": "<density></density>, tracée au niveau <e></e>",
+      "classical": "classique"
+    },
+    "solvingLower": "calcul…",
+    "well": {
+      "even": "pair",
+      "odd": "impair",
+      "evenBranch": "branche paire",
+      "oddBranch": "branche impaire",
+      "curvesNote": "Les courbes sont la condition de raccordement ; les points, les états calculés.",
+      "boundStates": "{count, plural, one {# état lié} other {# états liés}}",
+      "missing": "{count, plural, one {# autre prévu, trop étalé pour la boîte du solveur} other {# autres prévus, trop étalés pour la boîte du solveur}}",
+      "nextBranch": "branche suivante à",
+      "outsidePct": "{pct} % à l'extérieur",
+      "cosInside": "cos à l'intérieur",
+      "sinInside": "sin à l'intérieur",
+      "out": "ext.",
+      "leaks": "l'état le plus haut déborde de <pct></pct> à l'extérieur",
+      "at": "en",
+      "wallNote": "La paroi impose <psi0></psi0> : seuls les états impairs du puits symétrique subsistent, et aucun en dessous de <r></r>.",
+      "oddBranches": "{count, plural, one {branche impaire} other {branches impaires}}",
+      "noneHalf": "aucun état lié — la paroi coûte à ce puits son état fondamental"
+    },
+    "accept": "acceptation",
+    "ising": {
+      "onsager": "Onsager, exact",
+      "canvas": "Le réseau de spins, un pixel par site",
+      "warming": "Mise en route…",
+      "sweep": "balayage",
+      "plotTitle": "aimantation et énergie par site",
+      "tUnits": "en unités de <u></u>",
+      "edge": "côté du réseau",
+      "sweepsPerFrame": "balayages/image",
+      "jumpTc": "Aller à",
+      "freshChain": "Tout changement relance une chaîne neuve : une chaîne de Markov porte sa température dans chaque échantillon déjà tiré, il n'y a rien à réutiliser.",
+      "ordered": "ordonné — un domaine l'emporte",
+      "disordered": "désordonné — aucun domaine ne survit",
+      "critical": "critique — des domaines à toutes les échelles",
+      "sweeps": "balayages"
+    },
+    "ensemble": {
+      "hint": {
+        "splitting": "écart entre niveaux",
+        "frequency": "fréquence du mode",
+        "spin": "nombre quantique de spin",
+        "rotational": "constante de rotation"
+      },
+      "kind": {
+        "two_level": "Deux niveaux",
+        "harmonic": "Mode harmonique",
+        "spin": "Spin j",
+        "rotor": "Rotateur rigide"
+      },
+      "energyPanel": "énergie et énergie libre, par copie",
+      "heatPanel": "capacité thermique, par copie",
+      "entropyPanel": "entropie, par copie",
+      "magnetPanel": "aimantation et susceptibilité, par copie",
+      "turnOnField": "Activez le champ magnétique pour libérer l'aimantation.",
+      "spinOnly": "Seul le système de spins donne une aimantation par micro-état : lui seul peut être placé dans un champ magnétique.",
+      "summing": "Sommation…",
+      "spectrum": "Spectre",
+      "copies": "copies discernables",
+      "magnetic": "ensemble magnétique",
+      "field": "champ",
+      "potential": {
+        "free_energy": "F — énergie libre de Helmholtz",
+        "grand_potential": "Ω — grand potentiel",
+        "gibbs_energy": "G — enthalpie libre de Gibbs",
+        "entropy": "S — entropie"
+      },
+      "microstates": "{count, number} micro-états",
+      "peak": "pic",
+      "at": "à"
+    },
+    "coex": {
+      "pressure": "pression de sublimation",
+      "line": "droite",
+      "clapeyron": "Clausius–Clapeyron : la pente est la chaleur latente",
+      "einstein": "température d'Einstein",
+      "cohesion": "énergie de cohésion",
+      "mass": "masse atomique",
+      "note": "Valeurs par défaut : l'argon. La masse ne change que le préfacteur — elle entre par la longueur d'onde thermique, jamais dans l'exponentielle — la courbe monte ou descend donc sans changer de pente.",
+      "exact": "exact",
+      "fitted": "pente ajustée",
+      "vs": "contre",
+      "measured": "{value} mesurés",
+      "solid": "solide",
+      "gas": "gaz",
+      "models": "solide : cristal d'Einstein · gaz : parfait"
+    },
+    "gas": {
+      "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitales",
+      "live": "une chaîne, en direct",
+      "sweepMode": "balayage convergé",
+      "fdExact": "Fermi–Dirac, μ exact",
+      "beExact": "Bose–Einstein, μ exact",
+      "sampled": "échantillonné",
+      "occupation": "occupation moyenne par orbitale — {samples} échantillons",
+      "burning": "Thermalisation…",
+      "fittedChain": "ajusté sur la chaîne",
+      "exactSolve": "résolution exacte",
+      "muVsT": "potentiel chimique en fonction de la température",
+      "muVsN": "potentiel chimique en fonction du nombre de particules",
+      "sweepNote": "{count} chaînes indépendantes, chacune menée à convergence dans son propre processus. Compter quelques secondes ; la vue en direct, elle, répond immédiatement.",
+      "running": "Calcul…",
+      "runSweep": "Lancer le balayage",
+      "spinNote": "Un spin demi-entier donne des fermions, un spin entier des bosons — c'est le théorème spin-statistique qui tranche — et <states></states> états par orbitale.",
+      "spin": "spin",
+      "particles": "particules",
+      "box": "côté de la boîte",
+      "vary": "faire varier",
+      "exact": "exact",
+      "fitted": "ajusté"
+    },
+    "doubleWell": {
+      "solving": "Résolution de l'équation de Schrödinger…",
+      "symmetric": "symétrique",
+      "antisymmetric": "antisymétrique"
+    },
+    "separable": {
+      "nodes": "demi-longueurs d'onde selon <axis></axis>",
+      "ratio": "rapport des largeurs <r></r>",
+      "degeneracy": "{count, plural, one {non dégénéré} other {dégénéré # fois}}"
+    },
+    "degeneracy": {
+      "onEllipse": "sur l'ellipse",
+      "units": "en unités de <u></u>",
+      "none": "Aucun état sur cette ellipse — réglez E jusqu'à toucher un point.",
+      "alone": "{list} seul sur cette ellipse — non dégénéré.",
+      "square": "dégénérés par la symétrie du carré",
+      "accidental": "une dégénérescence accidentelle, aucune symétrie ne les relie"
+    },
+    "updating": "mise à jour",
+    "eig": {
+      "frequency": "fréquence",
+      "height": "hauteur",
+      "width": "largeur",
+      "depth": "profondeur",
+      "energy": "Énergie",
+      "noParams": "Aucun paramètre réglable pour ce potentiel.",
+      "levels": "Niveaux",
+      "drawnOn": "<psi></psi>, tracée à son niveau <e></e>"
+    },
+    "operator": {
+      "operator": "Opérateur",
+      "state": "État",
+      "notHermitian": "Non hermitien — Â ≠ Â† dans la ou les cases en rouge. Le postulat de la mesure exige des valeurs propres réelles et une base propre orthonormée, ce que seul un opérateur hermitien garantit : rien n'est envoyé tant que c'est le cas.",
+      "fix": "Corrigez l'opérateur ci-dessus pour le mesurer.",
+      "emptyState": "Donnez à l'état au moins un coefficient non nul.",
+      "eigenvector": "vecteur propre",
+      "projected": "état projeté",
+      "never": "jamais observé pour cet état"
+    },
+    "spin": {
+      "direction": "Direction du spin, en degrés depuis l'axe de mesure",
+      "degrees": "{theta} degrés",
+      "measuring": "Mesure…",
+      "draw": "Tirer {shots} mesures",
+      "reset": "Réinitialiser",
+      "intro": "Chaque tir prépare le spin à nouveau et le mesure selon l'axe orange : le résultat n'est jamais que +1 ou −1.",
+      "shots": "tirs",
+      "measured": "mesuré"
+    },
+    "orbital": {
+      "computing": "Calcul de l'orbitale…",
+      "enable": "Cliquer pour activer la rotation et le zoom",
+      "hint": "Cliquer pour tourner · molette pour zoomer",
+      "quantumNumbers": "Nombres quantiques",
+      "principal": "principal",
+      "angular": "moment cinétique",
+      "magnetic": "magnétique",
+      "triangles": "{count, number} triangles",
+      "decrease": "Diminuer {what}",
+      "increase": "Augmenter {what}",
+      "title": "orbitale {label}"
+    },
+    "unitsWith": "unités où"
   }
 }

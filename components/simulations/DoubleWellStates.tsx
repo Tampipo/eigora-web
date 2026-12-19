@@ -3,15 +3,16 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, type ReactNode } from "react";
 import type { Config, Layout } from "plotly.js";
 
 import { Tex } from "@/components/ui/Tex";
 import type { GridSchema, PotentialSchema } from "@/lib/api/schemas";
 import { useEigenstates } from "@/lib/use-eigenstates";
+import { useTranslations } from "next-intl";
+import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // V(x) = x^4 - 4x^2: minima at x = +-sqrt(2), barrier of height 4 at x = 0.
 // One tunneling doublet fits under the barrier and the third level lands just
@@ -49,6 +50,8 @@ export interface DoubleWellStatesProps {
 }
 
 export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const { data, error, loading } = useEigenstates(POTENTIAL, 3, GRID);
 
   const states = useMemo(() => {
@@ -88,14 +91,14 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
         <Tex className="normal-case">{`V(x) = x^4 - 4x^2`}</Tex>
         <span className="text-border">·</span>
         <span className="text-faint">
-          units with <Tex className="normal-case">{`\\hbar = m = 1`}</Tex>
+          {t("unitsWith")} <Tex className="normal-case">{`\\hbar = m = 1`}</Tex>
         </span>
       </div>
 
       <div className="relative" style={{ minHeight: ENERGY_HEIGHT + 2 * PSI_HEIGHT + 80 }}>
         {!states && !error && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
-            {loading ? "Solving Schrödinger equation…" : null}
+            {loading ? t("doubleWell.solving") : null}
           </div>
         )}
         {error && !states && (
@@ -122,7 +125,7 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
                   type: "scatter" as const,
                   mode: "lines" as const,
                   line: { color: l.color, width: 1.6 },
-                  hovertemplate: `${l.html} = ${l.E.toFixed(3)}<extra></extra>`,
+                  hovertemplate: `${l.html} = ${fx(l.E, 3)}<extra></extra>`,
                 })),
               ]}
               layout={layout(ENERGY_HEIGHT, {
@@ -158,10 +161,10 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
 
             <PanelHeader>
               <Key color={SYM_COLOR}>
-                <Tex>{`\\psi_S`}</Tex> symmetric
+                <Tex>{`\\psi_S`}</Tex> {t("doubleWell.symmetric")}
               </Key>
               <Key color={ANTI_COLOR} dashed>
-                <Tex>{`\\psi_A`}</Tex> antisymmetric
+                <Tex>{`\\psi_A`}</Tex> {t("doubleWell.antisymmetric")}
               </Key>
             </PanelHeader>
             <Plot
@@ -213,19 +216,19 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
                   <Tex>{l.tex}</Tex>
                 </span>{" "}
                 ={" "}
-                <span className="text-foreground">{l.E.toFixed(3)}</span>
+                <span className="text-foreground">{fx(l.E, 3)}</span>
               </span>
             ))}
             <span className="text-border">·</span>
             <span>
               <Tex>{`2\\Delta = E_A - E_S`}</Tex> ={" "}
               <span className="text-foreground">
-                {(states.energies[1] - states.energies[0]).toFixed(3)}
+                {fx((states.energies[1] - states.energies[0]), 3)}
               </span>
             </span>
           </>
         ) : (
-          <span>solving…</span>
+          <span>{t("solvingLower")}</span>
         )}
       </div>
 

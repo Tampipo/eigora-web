@@ -1,16 +1,31 @@
 ## Counting the Bound States
 
-The infinite well is solved by a rule: fit a half-integer number of wavelengths between the walls, and every state is bound. Give the walls a finite height $V_0$ and neither half survives. The wavefunction no longer has to vanish at the edge, so the allowed energies stop being a clean arithmetic sequence — and because a particle with enough energy simply escapes, only *finitely many* states remain bound at all.
+<Prerequisites module="well-bound-states" />
+
+<Quiz module="well-bound-states" part="entry" />
+
+<Quiz module="well-bound-states" part="trap" />
+
+The infinite well is solved by a rule: fit a whole number of half-wavelengths between the walls, and every state is bound. Give the walls a finite height $V_0$ and neither half survives. The wavefunction no longer has to vanish at the edge, so the allowed energies stop being a clean arithmetic sequence — and because a particle with enough energy simply escapes, only *finitely many* states remain bound at all.
+
+Start by looking at those states. The figure below gets them from the numerical solver, each drawn on its own energy level — solid for even, dashed for odd. The slider $R$, defined further down by $R^2 = 2mV_0a^2/\hbar^2$, is the only feature of the well that matters.
+
+<FiniteWellStates
+  radius={5}
+  caption="Every bound state of the well at once, from the numerical solver, each drawn on its own energy level. Solid curves are even, dashed odd, and the vertical lines mark the well edges — every state visibly continues past them into the forbidden region."
+/>
+
+Two features have no counterpart in the infinite well. The wavefunctions do not stop at the walls: each decays outside as $e^{-\kappa|x|}$, over a length $1/\kappa$. And that leakage is not uniform across the ladder — the *lower* a state sits, the larger its $\kappa$ and the tighter it is held, while the topmost state, barely bound, can have a substantial fraction of its probability outside the well entirely. Push $R$ down toward a threshold and watch the highest state spread out and let go.
 
 There is no closed-form formula for those energies. What there is instead is a construction that turns the problem into a picture, and the picture answers "how many states?" at a glance.
 
-### Two families, not one
+<Theory title="Two families: the matching conditions">
 
 Take the well to be $V(x) = -V_0$ for $|x| < a$ and $0$ outside, and look for a bound state, $-V_0 < E < 0$. Inside, the particle has kinetic energy to spare and oscillates; outside, it is in the classically forbidden region and decays:
 
 $$
 k = \frac{\sqrt{2m(E + V_0)}}{\hbar} \quad (\text{inside}), \qquad
-\beta = \frac{\sqrt{-2mE}}{\hbar} \quad (\text{outside})
+\kappa = \frac{\sqrt{-2mE}}{\hbar} \quad (\text{outside})
 $$
 
 The well is symmetric about the origin, so $V(-x) = V(x)$ and the Hamiltonian commutes with the parity operator. The two can be diagonalized together, which means every bound state can be chosen either **even** or **odd** — there is no third possibility, and no state that mixes the two. Inside the well that fixes the form completely: $\cos kx$ for the even states, $\sin kx$ for the odd ones.
@@ -18,12 +33,14 @@ The well is symmetric about the origin, so $V(-x) = V(x)$ and the Hamiltonian co
 Requiring $\psi$ and $\psi'$ to join smoothly at $x = a$ — equivalently, requiring $\psi'/\psi$ to match, which drops the unknown amplitudes — gives one condition per family:
 
 $$
-\beta = k\tan(ka) \quad (\text{even}), \qquad \beta = -k\cot(ka) \quad (\text{odd})
+\kappa = k\tan(ka) \quad (\text{even}), \qquad \kappa = -k\cot(ka) \quad (\text{odd})
 $$
+
+</Theory>
 
 ### One circle to hold them all
 
-Those are transcendental: no rearrangement solves them for $E$. But writing $X = ka$ and $Y = \beta a$ makes them plottable, and adds one more relation for free. The definitions of $k$ and $\beta$ above give $k^2 + \beta^2 = 2mV_0/\hbar^2$ regardless of $E$, so
+The matching conditions (unfolded above) read $\kappa = k\tan(ka)$ for even states and $\kappa = -k\cot(ka)$ for odd ones, with $k$ the wavenumber inside and $\kappa$ the decay constant outside. They are transcendental: no rearrangement solves them for $E$. But writing $X = ka$ and $Y = \kappa a$ makes them plottable, and adds one more relation for free. The definitions of $k$ and $\kappa$ above give $k^2 + \kappa^2 = 2mV_0/\hbar^2$ regardless of $E$, so
 
 $$
 X^2 + Y^2 = R^2, \qquad R^2 = \frac{2mV_0a^2}{\hbar^2}
@@ -44,7 +61,7 @@ A bound state is an intersection. Drag $R$ below and watch the circle grow throu
       The matching conditions (solid curves) against the circle{" "}
       <Tex>{`X^2 + Y^2 = R^2`}</Tex>. The curves are the prediction; the dots
       are states returned by the numerical eigensolver, placed at{" "}
-      <Tex>{`X = ka`}</Tex> and <Tex>{`Y = \\beta a`}</Tex> from their solved
+      <Tex>{`X = ka`}</Tex> and <Tex>{`Y = \\kappa a`}</Tex> from their solved
       energies. Blue branches are even, orange odd — they alternate, each
       leaving the axis at <Tex>{`X = n\\pi/2`}</Tex>.
     </>
@@ -65,20 +82,9 @@ Two consequences are worth stating plainly.
 
 **The first odd state needs $R > \pi/2$.** Odd states are not born alongside even ones. An odd wavefunction must pass through zero at the centre, which costs curvature and therefore energy, and a weak well cannot pay. This is why parity strictly alternates as states appear: even, odd, even, odd.
 
-Nudge $R$ to just above a threshold and the figure will sometimes report one state fewer than $N$. That is not a rounding slip. A state born at a threshold has $Y \to 0$, so its decay length $1/\beta = a/Y$ diverges: it is bound, but spread over hundreds of well widths. The numerical solver works in a finite box, and once the tail is longer than the box the state no longer fits inside it. The construction and the solver disagree exactly where "bound" stops being a practical description.
+Nudge $R$ to just above a threshold and the figure will sometimes report one state fewer than $N$. That is not a rounding slip. A state born at a threshold has $Y \to 0$, so its decay length $1/\kappa = a/Y$ diverges: it is bound, but spread over hundreds of well widths. The numerical solver works in a finite box, and once the tail is longer than the box the state no longer fits inside it. The construction and the solver disagree exactly where "bound" stops being a practical description.
 
-### The states themselves
-
-The construction gives the energies; the wavefunctions follow from them. Each state is drawn on its own energy level below — solid for even, dashed for odd.
-
-<FiniteWellStates
-  radius={5}
-  caption="Every bound state of the well at once, from the numerical solver, each drawn on its own energy level. Solid curves are even, dashed odd, and the vertical lines mark the well edges — every state visibly continues past them into the forbidden region."
-/>
-
-Two features have no counterpart in the infinite well. The wavefunctions do not stop at the walls: each decays outside as $e^{-\beta|x|}$, over a length $1/\beta = a/Y$. And that leakage is not uniform across the ladder — the *lower* a state sits, the larger its $Y$ and the tighter it is held, while the topmost state, barely bound, can have a substantial fraction of its probability outside the well entirely. Push $R$ down toward a threshold and watch the highest state spread out and let go.
-
-### Recovering the infinite well
+<Theory title="Recovering the infinite well (limit $R \to \infty$)">
 
 Let $R \to \infty$. The circle becomes enormous, and it meets each branch far up where the curve is nearly vertical — that is, close to the asymptote $X \to (n+1)\pi/2$. Then $ka \to (n+1)\pi/2$, and with $L = 2a$,
 
@@ -87,6 +93,8 @@ E_n + V_0 = \frac{\hbar^2k^2}{2m} \longrightarrow \frac{\hbar^2\pi^2(n+1)^2}{2mL
 $$
 
 the infinite-well spectrum, measured from the bottom of the well. The finite well's states are the infinite well's, pulled down and pushed out by the finite wall — and $R$ measures how much of that idealization survives.
+
+</Theory>
 
 ### A wall on the left
 
@@ -114,3 +122,19 @@ $$
 />
 
 Drag $R$ below $\pi/2$ and the figure empties out — the well holds nothing. The vertical line at $x = a$ marks the one open edge: that is the only side the states can leak from, and the only side they do.
+
+<Quiz module="well-bound-states" part="check" />
+
+<Quiz module="well-bound-states" part="exercises" />
+
+<Pitfall>
+
+Imposing $\psi = 0$ at the edges of a finite well, as for the infinite well. That condition only holds for an infinite wall. For a finite wall, $\psi$ and $\psi'$ are matched, and the wave function spills into the classically forbidden region.
+
+</Pitfall>
+
+<Bridge module="well-bound-states">
+
+We looked at energies $E < 0$, where the particle stays trapped. The next page crosses to the other side of the spectrum, $E > 0$: no more quantisation, scattering states, and a particle getting through a barrier higher than its energy.
+
+</Bridge>

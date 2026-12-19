@@ -5,6 +5,8 @@
 
 import { useId, type ReactNode } from "react";
 
+import { useFixed } from "@/lib/use-fixed";
+
 export interface SliderProps {
   label: ReactNode;
   hint?: ReactNode;
@@ -32,7 +34,8 @@ export function Slider({
 }: SliderProps) {
   const id = useId();
   const pct = ((value - min) / (max - min)) * 100;
-  const display = format ? format(value) : value.toFixed(step >= 1 ? 0 : 2);
+  const fx = useFixed();
+  const display = format ? format(value) : fx(value, step >= 1 ? 0 : 2);
 
   return (
     <div className="space-y-1">

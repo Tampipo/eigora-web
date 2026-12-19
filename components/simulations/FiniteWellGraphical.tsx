@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -18,8 +17,10 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useTranslations } from "next-intl";
+import { useFixed, type Fixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 const EVEN_COLOR = "rgb(124,160,255)";
 const ODD_COLOR = "rgb(255,170,110)";
@@ -45,6 +46,8 @@ export function FiniteWellGraphical({
   height = 460,
   caption,
 }: FiniteWellGraphicalProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => wellForRadius(R), [R]);
@@ -90,7 +93,7 @@ export function FiniteWellGraphical({
                 type: "scatter",
                 mode: "lines",
                 line: { color: EVEN_COLOR, width: 1.6 },
-                hovertemplate: "even branch<extra></extra>",
+                hovertemplate: `${t("well.evenBranch")}<extra></extra>`,
               },
               {
                 x: odd.x,
@@ -98,7 +101,7 @@ export function FiniteWellGraphical({
                 type: "scatter",
                 mode: "lines",
                 line: { color: ODD_COLOR, width: 1.6 },
-                hovertemplate: "odd branch<extra></extra>",
+                hovertemplate: `${t("well.oddBranch")}<extra></extra>`,
               },
               {
                 x: circle.x,
@@ -108,8 +111,8 @@ export function FiniteWellGraphical({
                 line: { color: CIRCLE_COLOR, width: 1.5, dash: "dot" },
                 hoverinfo: "skip",
               },
-              markerTrace(evenStates, EVEN_COLOR),
-              markerTrace(oddStates, ODD_COLOR),
+              markerTrace(evenStates, EVEN_COLOR, fx, t),
+              markerTrace(oddStates, ODD_COLOR, fx, t),
             ]}
             layout={{
               paper_bgcolor: "rgba(0,0,0,0)",
@@ -140,7 +143,7 @@ export function FiniteWellGraphical({
               // lifts it off the y axis.
               xaxis: { ...axis("X = ka", M), constrain: "domain" as const },
               yaxis: {
-                ...axis("Y = βa", M),
+                ...axis("Y = κa", M),
                 scaleanchor: "x" as const,
                 scaleratio: 1,
                 constrain: "domain" as const,
@@ -168,11 +171,11 @@ export function FiniteWellGraphical({
           />
 
           <div className="mt-4 space-y-1.5 border-t border-border pt-3 text-[11px] text-muted">
-            <LegendRow color={EVEN_COLOR} label={<Tex>{`Y = X\\tan X`}</Tex>} note="even" />
-            <LegendRow color={ODD_COLOR} label={<Tex>{`Y = -X\\cot X`}</Tex>} note="odd" />
+            <LegendRow color={EVEN_COLOR} label={<Tex>{`Y = X\\tan X`}</Tex>} note={t("well.even")} />
+            <LegendRow color={ODD_COLOR} label={<Tex>{`Y = -X\\cot X`}</Tex>} note={t("well.odd")} />
             <LegendRow color={CIRCLE_COLOR} label={<Tex>{`X^2 + Y^2 = R^2`}</Tex>} dashed />
             <div className="pt-1 text-[10.5px] leading-relaxed">
-              Curves are the matching condition; dots are the solved states.
+              {t("well.curvesNote")}
             </div>
           </div>
         </div>
@@ -181,11 +184,11 @@ export function FiniteWellGraphical({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border bg-surface/40 px-4 py-2.5 text-xs text-muted">
         <span>
           {loading && states.length === 0 ? (
-            "solving…"
+            t("solvingLower")
           ) : (
             <>
-              {states.length} bound state{states.length === 1 ? "" : "s"} —{" "}
-              {states.map((s) => s.parity).join(", ")}
+              {t("well.boundStates", { count: states.length })} —{" "}
+              {states.map((s) => t(`well.${s.parity}`)).join(", ")}
             </>
           )}
         </span>
@@ -195,13 +198,13 @@ export function FiniteWellGraphical({
             quietly disagreeing with the formula on screen. */}
         {missing > 0 && (
           <span className="shrink-0">
-            {missing} more predicted, too diffuse for the solver box
+            {t("well.missing", { count: missing })}
           </span>
         )}
         <span className="ml-auto shrink-0">
-          next branch at R ={" "}
+          {t("well.nextBranch")} R ={" "}
           <span className="font-mono text-foreground">
-            {threshold(predictedCount(R)).toFixed(2)}
+            {fx(threshold(predictedCount(R)), 2)}
           </span>
         </span>
       </div>
@@ -243,7 +246,12 @@ function LegendRow({
   );
 }
 
-function markerTrace(states: WellState[], color: string) {
+function markerTrace(
+  states: WellState[],
+  color: string,
+  fx: Fixed,
+  t: (key: string) => string,
+) {
   return {
     x: states.map((s) => s.X),
     y: states.map((s) => s.Y),
@@ -254,7 +262,7 @@ function markerTrace(states: WellState[], color: string) {
       color,
       line: { color: "rgb(16 19 27)", width: 1.5 },
     },
-    text: states.map((s) => `n=${s.n} ${s.parity}, E/V₀=${s.energy.toFixed(3)}`),
+    text: states.map((s) => `n=${s.n} ${t(`well.${s.parity}`)}, E/V₀=${fx(s.energy, 3)}`),
     hovertemplate: "%{text}<br>X=%{x:.3f}, Y=%{y:.3f}<extra></extra>",
   };
 }

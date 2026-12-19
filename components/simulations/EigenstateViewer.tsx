@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Annotations } from "plotly.js";
 
@@ -17,8 +16,10 @@ import type {
 import { useEigenstates } from "@/lib/use-eigenstates";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useTranslations } from "next-intl";
+import { useFixed, type Fixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 export interface EigenstateViewerProps {
   potential: PotentialType;
@@ -39,6 +40,8 @@ export function EigenstateViewer({
   height = 420,
   caption,
 }: EigenstateViewerProps) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   const [params, setParams] = useState<PotentialSchemaParams>(
     initialParams ?? defaultParamsFor(potential),
   );
@@ -84,8 +87,8 @@ export function EigenstateViewer({
   const view = useMemo(() => (data ? computeView(data) : null), [data]);
 
   const traces = useMemo(
-    () => (data && view ? buildTraces(data, view, mode, xShift) : []),
-    [data, view, mode, xShift],
+    () => (data && view ? buildTraces(data, view, mode, fx, xShift) : []),
+    [data, view, mode, fx, xShift],
   );
 
   const annotations = useMemo<Partial<Annotations>[]>(() => {
@@ -112,7 +115,7 @@ export function EigenstateViewer({
           {loading && !data && (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Solving Schrödinger equation…
+                <Spinner /> {t("doubleWell.solving")}
               </span>
             </div>
           )}
@@ -176,7 +179,7 @@ export function EigenstateViewer({
                 },
                 yaxis: {
                   title: {
-                    text: "Energy",
+                    text: t("eig.energy"),
                     standoff: 20,
                     font: {
                       family: "var(--font-serif), Georgia, serif",
@@ -217,7 +220,7 @@ export function EigenstateViewer({
           )}
           {loading && data && (
             <div className="absolute right-3 top-3 text-[10px] uppercase tracking-wider text-muted">
-              <Spinner /> updating
+              <Spinner /> {t("updating")}
             </div>
           )}
         </div>
@@ -272,6 +275,7 @@ function ParamSliders({
   params: PotentialSchemaParams;
   onChange: (p: PotentialSchemaParams) => void;
 }) {
+  const t = useTranslations("sims");
   const set = (key: string, value: number) => {
     onChange({ ...(params ?? {}), [key]: value } as PotentialSchemaParams);
   };
@@ -288,7 +292,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`\\omega`}</Tex>}
-            hint="frequency"
+            hint={t("eig.frequency")}
             value={p.omega ?? 1}
             onChange={(v) => set("omega", v)}
             min={0.2}
@@ -302,7 +306,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="height"
+            hint={t("eig.height")}
             value={p.height ?? 2}
             onChange={(v) => set("height", v)}
             min={0.5}
@@ -311,7 +315,7 @@ function ParamSliders({
           />
           <Slider
             label={<Tex>{`a`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 1}
             onChange={(v) => set("width", v)}
             min={0.1}
@@ -333,7 +337,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="depth"
+            hint={t("eig.depth")}
             value={p.depth ?? 5}
             onChange={(v) => set("depth", v)}
             min={0.5}
@@ -342,7 +346,7 @@ function ParamSliders({
           />
           <Slider
             label={<Tex>{`L`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 4}
             onChange={(v) => set("width", v)}
             min={0.5}
@@ -364,7 +368,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`L`}</Tex>}
-            hint="width"
+            hint={t("eig.width")}
             value={p.width ?? 4}
             onChange={(v) => set("width", v)}
             min={0.5}
@@ -386,7 +390,7 @@ function ParamSliders({
         <div className="space-y-3.5">
           <Slider
             label={<Tex>{`V_0`}</Tex>}
-            hint="height"
+            hint={t("eig.height")}
             value={p.height ?? 1}
             onChange={(v) => set("height", v)}
             min={-5}
@@ -427,7 +431,7 @@ function ParamSliders({
     default:
       return (
         <p className="text-xs text-muted">
-          No tunable parameters for this potential.
+          {t("eig.noParams")}
         </p>
       );
   }
@@ -472,10 +476,12 @@ function ModeToggle({
 }
 
 function EnergyList({ energies }: { energies: number[] }) {
+  const fx = useFixed();
+  const t = useTranslations("sims");
   return (
     <div className="mt-4">
       <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-        Levels
+        {t("eig.levels")}
       </p>
       <ul className="space-y-1 font-mono text-[11px] tabular-nums">
         {energies.map((E, n) => (
@@ -486,7 +492,7 @@ function EnergyList({ energies }: { energies: number[] }) {
               style={{ backgroundColor: stateColor(n, energies.length) }}
             />
             <Tex className="text-muted">{`E_{${n}}`}</Tex>
-            <span className="ml-auto text-foreground">{E.toFixed(3)}</span>
+            <span className="ml-auto text-foreground">{fx(E, 3)}</span>
           </li>
         ))}
       </ul>
@@ -523,6 +529,7 @@ function Spinner() {
 }
 
 function Legend({ mode }: { mode: DisplayMode }) {
+  const t = useTranslations("sims");
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <LegendKey color="rgb(190 197 210)" label={<Tex>{`V(x)`}</Tex>} dashed />
@@ -530,8 +537,10 @@ function Legend({ mode }: { mode: DisplayMode }) {
         gradient
         label={
           <>
-            <Tex>{mode === "psi" ? `\\psi_n(x)` : `|\\psi_n(x)|^2`}</Tex>,
-            drawn on its level <Tex>{`E_n`}</Tex>
+            {t.rich("eig.drawnOn", {
+              psi: () => <Tex>{mode === "psi" ? `\\psi_n(x)` : `|\\psi_n(x)|^2`}</Tex>,
+              e: () => <Tex>{`E_n`}</Tex>,
+            })}
           </>
         }
       />
@@ -625,6 +634,7 @@ function buildTraces(
   res: EigenstatesResponse,
   view: View,
   mode: DisplayMode,
+  fx: Fixed,
   xShift = 0,
 ) {
   const traces: Array<Record<string, unknown>> = [];
@@ -681,10 +691,10 @@ function buildTraces(
       line: { color, width: 1.75 },
       fill: "tonexty",
       fillcolor: hexAlpha(color, 0.12),
-      name: `${label}${subscript(n)}, E${subscript(n)} = ${E.toFixed(3)}`,
+      name: `${label}${subscript(n)}, E${subscript(n)} = ${fx(E, 3)}`,
       hovertemplate: `${label}${subscript(n)}(x=%{x:.2f}) on E${subscript(
         n,
-      )} = ${E.toFixed(3)}<extra></extra>`,
+      )} = ${fx(E, 3)}<extra></extra>`,
     });
   });
 
