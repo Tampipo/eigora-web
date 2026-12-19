@@ -13,7 +13,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "api:generate": "orval --config orval.config.ts",
-    "test:cells": "node scripts/test-cells.mjs"
+    "test:cells": "node scripts/test-cells.mjs",
+    "check:course": "node scripts/check-course-pages.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.1",
