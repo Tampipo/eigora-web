@@ -14,67 +14,56 @@ import { choiceOrder, type McqQuestion, type QuizPart } from "@/lib/quiz";
 type Locale = "en" | "fr";
 
 // One block of questions from content/quizzes/qm.ts, placed in the MDX by
-// <Quiz module="barrier" part="entry" />. Answers live in component state
-// only: nothing is stored or sent anywhere.
+// <Quiz module="barrier" part="entry" />. The entry test and the exercises
+// are folded and stepped through; the prediction stays open on the page, since
+// it has to be answered before the simulation below it. Answers live in
+// component state only: nothing is stored or sent anywhere.
 export function Quiz({ module, part }: { module: QmQuizModule; part: QuizPart }) {
-  const t = useTranslations("quiz");
   const locale = (useLocale() === "fr" ? "fr" : "en") as Locale;
   const quiz = QM_QUIZZES[module];
-  const questions: McqQuestion[] =
-    part === "trap" ? (quiz.trap ? [quiz.trap] : []) : quiz[part];
+  if (part !== "trap") {
+    return quiz[part].length > 0 ? (
+      <SteppedQuiz part={part} questions={quiz[part]} locale={locale} />
+    ) : null;
+  }
+  return quiz.trap ? <Prediction question={quiz.trap} locale={locale} /> : null;
+}
 
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  if (questions.length === 0) return null;
-  if (part === "exercises") return <SteppedQuiz questions={questions} locale={locale} />;
-
-  const answered = questions.filter((q) => q.id in answers).length;
-  const right = questions.filter(
-    (q) => q.id in answers && q.choices[answers[q.id]].correct,
-  ).length;
-
+function Prediction({ question, locale }: { question: McqQuestion; locale: Locale }) {
+  const t = useTranslations("quiz");
+  const [chosen, setChosen] = useState<number | undefined>(undefined);
   return (
     <section
       className="not-prose my-10 rounded-xl border border-border bg-surface/40 px-5 py-4 shadow-card"
-      aria-label={t(`${part}.title`)}
+      aria-label={t("trap.title")}
     >
-      <h3 className="text-base font-semibold text-foreground">{t(`${part}.title`)}</h3>
-      <p className="mt-1 text-sm text-muted">{t(`${part}.intro`)}</p>
-
-      <ol className="mt-4 space-y-6">
-        {questions.map((q, i) => (
-          <QuestionItem
-            key={q.id}
-            question={q}
-            index={questions.length > 1 ? i + 1 : null}
-            locale={locale}
-            chosen={answers[q.id]}
-            onChoose={(c) => setAnswers((a) => ({ ...a, [q.id]: c }))}
-            followUp={part === "trap" ? t("trap.followUp") : null}
-          />
-        ))}
+      <h3 className="text-base font-semibold text-foreground">{t("trap.title")}</h3>
+      <p className="mt-1 text-sm text-muted">{t("trap.intro")}</p>
+      <ol className="mt-4">
+        <QuestionItem
+          question={question}
+          index={null}
+          locale={locale}
+          chosen={chosen}
+          onChoose={setChosen}
+          followUp={t("trap.followUp")}
+        />
       </ol>
-
-      {part !== "trap" && answered > 0 && (
-        <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border pt-3 text-sm">
-          <span className="font-mono tabular-nums text-muted" aria-live="polite">
-            {t("score", { right, answered, total: questions.length })}
-          </span>
-          <button
-            type="button"
-            onClick={() => setAnswers({})}
-            className="ml-auto rounded px-2 py-1 text-muted transition-colors hover:bg-surface hover:text-foreground"
-          >
-            ↻ {t("retry")}
-          </button>
-        </div>
-      )}
     </section>
   );
 }
 
-// The end-of-page exercises: folded behind a start button, then one question
-// at a time, with the score at the end. Keeps a long page readable.
-function SteppedQuiz({ questions, locale }: { questions: McqQuestion[]; locale: Locale }) {
+// The entry test and the exercises: folded behind a start button, then one
+// question at a time, with the score at the end. Keeps a long page readable.
+function SteppedQuiz({
+  part,
+  questions,
+  locale,
+}: {
+  part: "entry" | "exercises";
+  questions: McqQuestion[];
+  locale: Locale;
+}) {
   const t = useTranslations("quiz");
   // null: not started; questions.length: finished.
   const [step, setStep] = useState<number | null>(null);
@@ -103,10 +92,10 @@ function SteppedQuiz({ questions, locale }: { questions: McqQuestion[]; locale: 
   return (
     <section
       className="not-prose my-10 rounded-xl border border-border bg-surface/40 px-5 py-4 shadow-card"
-      aria-label={t("exercises.title")}
+      aria-label={t(`${part}.title`)}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-base font-semibold text-foreground">{t("exercises.title")}</h3>
+        <h3 className="text-base font-semibold text-foreground">{t(`${part}.title`)}</h3>
         {q && (
           <span className="font-mono text-xs tabular-nums text-muted">
             {t("progress", { n: step! + 1, total })}
@@ -116,7 +105,7 @@ function SteppedQuiz({ questions, locale }: { questions: McqQuestion[]; locale: 
 
       {step === null && (
         <>
-          <p className="mt-1 text-sm text-muted">{t("exercises.intro")}</p>
+          <p className="mt-1 text-sm text-muted">{t(`${part}.intro`)}</p>
           <button type="button" onClick={() => setStep(0)} className={cn(btn, "mt-4")}>
             {t("start", { total })}
           </button>

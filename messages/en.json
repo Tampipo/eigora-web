@@ -227,7 +227,7 @@
   "quiz": {
     "entry": {
       "title": "Before you start",
-      "intro": "A few questions to check the prerequisites. Nothing is recorded."
+      "intro": "A few questions on the prerequisites, one at a time, with a score at the end. Nothing is recorded."
     },
     "trap": {
       "title": "Your prediction",
@@ -245,7 +245,6 @@
     "showSolution": "Show the solution",
     "hideSolution": "Hide the solution",
     "retry": "Start again",
-    "score": "{right} right out of {answered} answered ({total} questions)",
     "start": "Start ({total} questions)",
     "next": "Next question",
     "finish": "See my score",

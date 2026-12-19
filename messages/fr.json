@@ -227,7 +227,7 @@
   "quiz": {
     "entry": {
       "title": "Avant de commencer",
-      "intro": "Quelques questions pour vérifier les prérequis. Rien n'est enregistré."
+      "intro": "Quelques questions sur les prérequis, une à la fois, avec un score à la fin. Rien n'est enregistré."
     },
     "trap": {
       "title": "Votre pronostic",
@@ -245,7 +245,6 @@
     "showSolution": "Voir le corrigé",
     "hideSolution": "Masquer le corrigé",
     "retry": "Recommencer",
-    "score": "{right} juste(s) sur {answered} répondue(s) ({total} questions)",
     "start": "Commencer ({total} questions)",
     "next": "Question suivante",
     "finish": "Voir mon score",
