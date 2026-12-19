@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -18,8 +17,8 @@ import {
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
 import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 const STATE_COLOR = "rgb(255,170,110)";
 const WALL_COLOR = "rgb(200,205,215)";

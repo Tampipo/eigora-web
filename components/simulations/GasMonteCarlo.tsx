@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -15,8 +14,8 @@ import type { GasSweepResponse } from "@/lib/api/schemas";
 import type { GasStreamRequest } from "@/lib/statphys-ws";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
 import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // A gas of identical particles in a cubic box, sampled by Metropolis. The only
 // quantum input is the move: a fermion may not enter an occupied orbital, and a

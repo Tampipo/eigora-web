@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Annotations } from "plotly.js";
 
@@ -18,8 +17,8 @@ import { useEigenstates } from "@/lib/use-eigenstates";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
 import { useFixed, type Fixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 export interface EigenstateViewerProps {
   potential: PotentialType;

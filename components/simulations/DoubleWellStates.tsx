@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, type ReactNode } from "react";
 import type { Config, Layout } from "plotly.js";
 
@@ -11,8 +10,8 @@ import { Tex } from "@/components/ui/Tex";
 import type { GridSchema, PotentialSchema } from "@/lib/api/schemas";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // V(x) = x^4 - 4x^2: minima at x = +-sqrt(2), barrier of height 4 at x = 0.
 // One tunneling doublet fits under the barrier and the third level lands just

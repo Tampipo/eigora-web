@@ -3,7 +3,6 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
@@ -12,8 +11,8 @@ import { useThermodynamics } from "@/lib/use-statphys";
 import type { SystemType, ThermodynamicsRequest } from "@/lib/api/schemas";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
 import { useFixed } from "@/lib/use-fixed";
+import { Plot } from "@/components/ui/Plot";
 
-const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
 // Everything on this figure comes out of one sum. The API is handed a spectrum
 // and a temperature grid; it returns log Z differentiated into U, C, S and F.
