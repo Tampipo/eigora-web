@@ -75,6 +75,9 @@ export interface PageQuiz {
   entry: McqQuestion[];
   /** Asked before the simulation, to commit to a prediction. */
   trap: McqQuestion | null;
+  /** Asked right after the simulation, on the same idea in a neighbouring
+   *  situation: did the simulation teach what it was meant to? */
+  check: McqQuestion | null;
   exercises: Exercise[];
 }
 

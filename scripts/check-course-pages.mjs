@@ -4,7 +4,8 @@
 // Checks the pages that follow the lesson template (any MDX page using
 // <Prerequisites>) against it:
 //   1. the template parts appear in order: prerequisites, entry test,
-//      prediction, then the first simulation, ..., exercises, pitfall, bridge;
+//      prediction, then the first simulation, the check after it, ...,
+//      exercises, pitfall, bridge;
 //   2. the en and fr versions use the same components in the same order.
 // Run with `npm run check:course`. Exits non-zero on any problem.
 
@@ -47,13 +48,22 @@ function checkOrder(page, list) {
   const problems = [];
   const at = (m) => list.indexOf(m);
   const firstSim = list.findIndex((m) => !NOT_SIMULATIONS.has(m.split(":")[0]));
-  const required = ["Prerequisites", "Quiz:entry", "Quiz:trap", "Quiz:exercises", "Pitfall", "Bridge"];
+  const required = [
+    "Prerequisites",
+    "Quiz:entry",
+    "Quiz:trap",
+    "Quiz:check",
+    "Quiz:exercises",
+    "Pitfall",
+    "Bridge",
+  ];
   for (const m of required) {
     if (at(m) < 0) problems.push(`${page}: missing <${m.replace(":", ' part="')}${m.includes(":") ? '"' : ""}>`);
   }
   const chain = [
     ["Prerequisites", "Quiz:entry"],
     ["Quiz:entry", "Quiz:trap"],
+    ["Quiz:check", "Quiz:exercises"],
     ["Quiz:exercises", "Pitfall"],
     ["Pitfall", "Bridge"],
   ];
@@ -62,6 +72,9 @@ function checkOrder(page, list) {
   }
   if (firstSim >= 0 && at("Quiz:trap") > firstSim) {
     problems.push(`${page}: the prediction must come before the first simulation (${list[firstSim]})`);
+  }
+  if (firstSim >= 0 && at("Quiz:check") >= 0 && at("Quiz:check") < firstSim) {
+    problems.push(`${page}: the check must come after the simulation`);
   }
   if (firstSim >= 0 && at("Quiz:exercises") >= 0 && at("Quiz:exercises") < firstSim) {
     problems.push(`${page}: the exercises must come after the simulation`);

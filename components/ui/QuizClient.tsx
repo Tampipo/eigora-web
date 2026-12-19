@@ -15,6 +15,7 @@ import {
   sameKnobs,
 } from "@/lib/barrier-results";
 import { cn } from "@/lib/cn";
+import { reportAnswer } from "@/lib/quiz-report";
 import {
   choiceOrder,
   isMcq,
@@ -46,6 +47,27 @@ export function Prediction({ question }: { question: McqQuestion }) {
       <p className="mt-1 text-sm text-muted">{t("trap.intro")}</p>
       <div className="mt-4">
         <ExerciseItem exercise={question} followUp={t("trap.followUp")} onResult={() => {}} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The question right after the simulation. Its answer goes to reportAnswer,
+ * which records nothing unless a collection option is chosen (lib/quiz-report.ts).
+ */
+export function CheckQuestion({ module, question }: { module: string; question: McqQuestion }) {
+  const t = useTranslations("quiz");
+  return (
+    <section className={BOX} aria-label={t("check.title")}>
+      <h3 className="text-base font-semibold text-foreground">{t("check.title")}</h3>
+      <p className="mt-1 text-sm text-muted">{t("check.intro")}</p>
+      <div className="mt-4">
+        <ExerciseItem
+          exercise={question}
+          followUp={null}
+          onResult={(correct) => reportAnswer({ module, part: "check", question: question.id, correct })}
+        />
       </div>
     </section>
   );

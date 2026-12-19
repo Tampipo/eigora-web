@@ -253,6 +253,10 @@
     "hint": "Indice {n}/{total} :",
     "showHint": "Indice {n}/{total}",
     "yourAnswer": "Votre réponse",
+    "check": {
+      "title": "Vérification",
+      "intro": "La même idée dans une situation voisine. Si la simulation a fait son travail, ce devrait être rapide."
+    },
     "invalidNumber": "Entrez un nombre, par exemple 0,25.",
     "expected": "Réponse attendue : {value} (à ±{tolerance} près).",
     "toSimulation": "Aller à la simulation",

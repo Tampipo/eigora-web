@@ -212,6 +212,45 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "fr": "Les poids des états propres d'énergie sont conservés en évolution libre : seules les phases relatives changent. La dépendance en $T$ est fausse : elle concerne les observables ne commutant pas avec $H$. La condition de périodicité est fausse : elle concerne le retour de l'état entier, pas les poids. La tendance vers 0,5 est fausse : il n'y a pas d'équilibrage sans interaction."
       }
     },
+    "check": {
+      "id": "qm-551",
+      "source": "mnemo#551",
+      "statement": {
+        "en": "A state $\\ket{\\psi(0)}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}+\\ket{\\phi_1})$ evolves under a time-independent Hamiltonian, with $E_0\\neq E_1$. One measures the observable $A$ whose eigenstates are $\\ket{\\pm}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}\\pm\\ket{\\phi_1})$. What can be said about the probability of measuring the eigenvalue associated with $\\ket{+}$?",
+        "fr": "Un état $\\ket{\\psi(0)}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}+\\ket{\\phi_1})$ évolue sous un Hamiltonien indépendant du temps, avec $E_0\\neq E_1$. On mesure l'observable $A$ dont les états propres sont $\\ket{\\pm}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}\\pm\\ket{\\phi_1})$. Que dire de la probabilité de mesurer la valeur propre associée à $\\ket{+}$ ?"
+      },
+      "choices": [
+        {
+          "text": {
+            "en": "It varies in time, because the relative phase between $\\ket{\\phi_0}$ and $\\ket{\\phi_1}$ evolves.",
+            "fr": "Elle varie avec le temps, car la phase relative entre $\\ket{\\phi_0}$ et $\\ket{\\phi_1}$ évolue."
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "It stays equal to 1, because the initial state is $\\ket{+}$ and phases change nothing.",
+            "fr": "Elle reste égale à 1, car l'état initial est $\\ket{+}$ et les phases ne changent rien."
+          }
+        },
+        {
+          "text": {
+            "en": "It stays constant because the weights $|c_n|^2$ are conserved.",
+            "fr": "Elle reste constante car les poids $|c_n|^2$ sont conservés."
+          }
+        },
+        {
+          "text": {
+            "en": "It varies only if $E_0$ and $E_1$ are degenerate.",
+            "fr": "Elle varie seulement si $E_0$ et $E_1$ sont dégénérées."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "The amplitude is $\\frac12(1+e^{-i(E_1-E_0)t/\\hbar})$, so the probability oscillates, since $A$ does not commute with $H$. A constant probability of 1 is wrong: $\\ket{+}$ is not an eigenstate of $H$, so the state leaves it. Conservation of the weights holds for the eigenstates of $H$, not for those of $A$. The degeneracy idea is wrong: it is precisely non-degeneracy that produces the oscillation.",
+        "fr": "L'amplitude vaut $\\frac12(1+e^{-i(E_1-E_0)t/\\hbar})$, donc la probabilité oscille puisque $A$ ne commute pas avec $H$. La probabilité constante égale à 1 est fausse : $\\ket{+}$ n'est pas propre de $H$, donc l'état en sort. La conservation des poids vaut pour les états propres de $H$, pas pour ceux de $A$. L'idée de la dégénérescence est fausse : c'est précisément la non-dégénérescence qui produit l'oscillation."
+      }
+    },
     "exercises": [
       {
         "id": "qm-547",
@@ -250,45 +289,6 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "explanation": {
           "en": "Each eigencomponent picks up a phase $e^{-iE_nt/\\hbar}$; since $E_0\\neq E_1$, the relative phase evolves and the state changes. The unchanged state is wrong: only a common global phase would have no effect. Exponential decay is wrong: the factors have modulus 1. Reduction to the ground state is wrong: without measurement or dissipation, nothing projects the state.",
           "fr": "Chaque composante propre acquiert une phase $e^{-iE_nt/\\hbar}$ ; comme $E_0\\neq E_1$, la phase relative évolue et l'état change. L'état identique est faux : seule une phase globale commune serait sans effet. La décroissance exponentielle est fausse : les facteurs sont de module 1. La réduction à l'état fondamental est fausse : sans mesure ni dissipation, rien ne projette l'état."
-        }
-      },
-      {
-        "id": "qm-551",
-        "source": "mnemo#551",
-        "statement": {
-          "en": "A state $\\ket{\\psi(0)}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}+\\ket{\\phi_1})$ evolves under a time-independent Hamiltonian, with $E_0\\neq E_1$. One measures the observable $A$ whose eigenstates are $\\ket{\\pm}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}\\pm\\ket{\\phi_1})$. What can be said about the probability of measuring the eigenvalue associated with $\\ket{+}$?",
-          "fr": "Un état $\\ket{\\psi(0)}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}+\\ket{\\phi_1})$ évolue sous un Hamiltonien indépendant du temps, avec $E_0\\neq E_1$. On mesure l'observable $A$ dont les états propres sont $\\ket{\\pm}=\\frac{1}{\\sqrt2}(\\ket{\\phi_0}\\pm\\ket{\\phi_1})$. Que dire de la probabilité de mesurer la valeur propre associée à $\\ket{+}$ ?"
-        },
-        "choices": [
-          {
-            "text": {
-              "en": "It varies in time, because the relative phase between $\\ket{\\phi_0}$ and $\\ket{\\phi_1}$ evolves.",
-              "fr": "Elle varie avec le temps, car la phase relative entre $\\ket{\\phi_0}$ et $\\ket{\\phi_1}$ évolue."
-            },
-            "correct": true
-          },
-          {
-            "text": {
-              "en": "It stays equal to 1, because the initial state is $\\ket{+}$ and phases change nothing.",
-              "fr": "Elle reste égale à 1, car l'état initial est $\\ket{+}$ et les phases ne changent rien."
-            }
-          },
-          {
-            "text": {
-              "en": "It stays constant because the weights $|c_n|^2$ are conserved.",
-              "fr": "Elle reste constante car les poids $|c_n|^2$ sont conservés."
-            }
-          },
-          {
-            "text": {
-              "en": "It varies only if $E_0$ and $E_1$ are degenerate.",
-              "fr": "Elle varie seulement si $E_0$ et $E_1$ sont dégénérées."
-            }
-          }
-        ],
-        "explanation": {
-          "en": "The amplitude is $\\frac12(1+e^{-i(E_1-E_0)t/\\hbar})$, so the probability oscillates, since $A$ does not commute with $H$. A constant probability of 1 is wrong: $\\ket{+}$ is not an eigenstate of $H$, so the state leaves it. Conservation of the weights holds for the eigenstates of $H$, not for those of $A$. The degeneracy idea is wrong: it is precisely non-degeneracy that produces the oscillation.",
-          "fr": "L'amplitude vaut $\\frac12(1+e^{-i(E_1-E_0)t/\\hbar})$, donc la probabilité oscille puisque $A$ ne commute pas avec $H$. La probabilité constante égale à 1 est fausse : $\\ket{+}$ n'est pas propre de $H$, donc l'état en sort. La conservation des poids vaut pour les états propres de $H$, pas pour ceux de $A$. L'idée de la dégénérescence est fausse : c'est précisément la non-dégénérescence qui produit l'oscillation."
         }
       },
       {
@@ -569,6 +569,45 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "fr": "La branche de $X\\tan X=Y$ part de l'origine avec $Y\\approx X^2$ croissant, donc coupe le cercle même de rayon minuscule, et cet état est pair. Le seuil $\\pi^2/4$ concerne le puits semi-infini, où seuls les états impairs subsistent. Le fondamental n'est pas impair : il n'a pas de nœud. Il n'y a pas de seuil pour la famille paire."
       }
     },
+    "check": {
+      "id": "qm-663",
+      "source": "mnemo#663",
+      "statement": {
+        "en": "A well is infinite for $x<0$, zero for $0<x<a$ and equal to $V_0$ for $x>a$. Let $R^2=2mV_0a^2/\\hbar^2$. $V_0$ is gradually decreased at fixed $a$. What happens to the bound states?",
+        "fr": "Un puits est infini pour $x<0$, nul pour $0<x<a$ et égal à $V_0$ pour $x>a$. On pose $R^2=2mV_0a^2/\\hbar^2$. On diminue progressivement $V_0$ à $a$ fixé. Que se passe-t-il pour les états liés ?"
+      },
+      "choices": [
+        {
+          "text": {
+            "en": "The last bound state disappears when $R^2$ drops below a non-zero threshold; after that there is no bound state at all.",
+            "fr": "Le dernier état lié disparaît quand $R^2$ passe sous un seuil non nul, puis il n'y a plus aucun état lié."
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "There is always one bound state left, more and more spread out in the region $x>a$.",
+            "fr": "Il reste toujours un état lié, de plus en plus étalé dans la région $x>a$."
+          }
+        },
+        {
+          "text": {
+            "en": "The last bound state disappears only in the limit $V_0\\to0$.",
+            "fr": "Le dernier état lié disparaît seulement à la limite $V_0\\to0$."
+          }
+        },
+        {
+          "text": {
+            "en": "The last bound state becomes even when $R^2$ drops below a non-zero threshold.",
+            "fr": "Le dernier état lié devient pair quand $R^2$ passe sous un seuil non nul."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Only the odd family survives, and its first branch crosses the circle only if $R^2>\\pi^2/4$, so the last state disappears at a finite threshold. Unlike the symmetric well, no state is guaranteed, so the state does not survive down to $V_0=0$. Parity is meaningless here: even states are excluded by the condition at $x=0$.",
+        "fr": "Seule la famille impaire subsiste et sa première branche ne coupe le cercle que si $R^2>\\pi^2/4$, donc le dernier état disparaît à un seuil fini. Contrairement au puits symétrique, il n'y a pas d'état garanti, donc l'état ne persiste pas jusqu'à $V_0=0$. La parité n'a pas de sens ici : les états pairs sont exclus par la condition en $x=0$."
+      }
+    },
     "exercises": [
       {
         "id": "qm-687",
@@ -685,45 +724,6 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "explanation": {
           "en": "The two conditions $\\kappa=q\\tan(qa)$ and $\\kappa=-q\\cot(qa)$ would require $\\tan^2(qa)=-1$, which is absurd; only one block is active. Wrong: 1D bound states are not degenerate. Wrong: depth adds levels at distinct energies, not coincidences. Wrong: the impossibility holds for every bound energy.",
           "fr": "Les deux conditions $\\kappa=q\\tan(qa)$ et $\\kappa=-q\\cot(qa)$ exigeraient $\\tan^2(qa)=-1$, absurde ; un seul bloc est actif. Fausse : les états liés 1D ne sont pas dégénérés. Fausse : la profondeur ajoute des niveaux d'énergies distinctes, pas de coïncidence. Fausse : l'impossibilité vaut pour toute énergie liée."
-        }
-      },
-      {
-        "id": "qm-663",
-        "source": "mnemo#663",
-        "statement": {
-          "en": "A well is infinite for $x<0$, zero for $0<x<a$ and equal to $V_0$ for $x>a$. Let $R^2=2mV_0a^2/\\hbar^2$. $V_0$ is gradually decreased at fixed $a$. What happens to the bound states?",
-          "fr": "Un puits est infini pour $x<0$, nul pour $0<x<a$ et égal à $V_0$ pour $x>a$. On pose $R^2=2mV_0a^2/\\hbar^2$. On diminue progressivement $V_0$ à $a$ fixé. Que se passe-t-il pour les états liés ?"
-        },
-        "choices": [
-          {
-            "text": {
-              "en": "The last bound state disappears when $R^2$ drops below a non-zero threshold; after that there is no bound state at all.",
-              "fr": "Le dernier état lié disparaît quand $R^2$ passe sous un seuil non nul, puis il n'y a plus aucun état lié."
-            },
-            "correct": true
-          },
-          {
-            "text": {
-              "en": "There is always one bound state left, more and more spread out in the region $x>a$.",
-              "fr": "Il reste toujours un état lié, de plus en plus étalé dans la région $x>a$."
-            }
-          },
-          {
-            "text": {
-              "en": "The last bound state disappears only in the limit $V_0\\to0$.",
-              "fr": "Le dernier état lié disparaît seulement à la limite $V_0\\to0$."
-            }
-          },
-          {
-            "text": {
-              "en": "The last bound state becomes even when $R^2$ drops below a non-zero threshold.",
-              "fr": "Le dernier état lié devient pair quand $R^2$ passe sous un seuil non nul."
-            }
-          }
-        ],
-        "explanation": {
-          "en": "Only the odd family survives, and its first branch crosses the circle only if $R^2>\\pi^2/4$, so the last state disappears at a finite threshold. Unlike the symmetric well, no state is guaranteed, so the state does not survive down to $V_0=0$. Parity is meaningless here: even states are excluded by the condition at $x=0$.",
-          "fr": "Seule la famille impaire subsiste et sa première branche ne coupe le cercle que si $R^2>\\pi^2/4$, donc le dernier état disparaît à un seuil fini. Contrairement au puits symétrique, il n'y a pas d'état garanti, donc l'état ne persiste pas jusqu'à $V_0=0$. La parité n'a pas de sens ici : les états pairs sont exclus par la condition en $x=0$."
         }
       }
     ]
@@ -888,6 +888,7 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
       }
     ],
     "trap": null,
+    "check": null,
     "exercises": [
       {
         "id": "qm-691",

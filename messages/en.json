@@ -253,6 +253,10 @@
     "hint": "Hint {n}/{total}:",
     "showHint": "Hint {n}/{total}",
     "yourAnswer": "Your answer",
+    "check": {
+      "title": "Check",
+      "intro": "The same idea in a slightly different situation. If the simulation did its job, this should be quick."
+    },
     "invalidNumber": "Enter a number, e.g. 0.25.",
     "expected": "Expected answer: {value} (within ±{tolerance}).",
     "toSimulation": "Go to the simulation",
