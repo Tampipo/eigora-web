@@ -343,7 +343,8 @@
       "stateCanvas": "Les deux amplitudes complexes de l'état, en flèches dans le plan complexe",
       "probCanvas": "Probabilités de trouver la molécule dans chaque configuration, et de mesurer chaque énergie",
       "gap": "écart",
-      "flipPeriod": "période de bascule"
+      "flipPeriod": "période de bascule",
+      "configurations": "La molécule d'ammoniac dans ses deux configurations : l'azote à gauche du plan des trois hydrogènes, et à droite"
     },
     "packet": {
       "wellCanvas": "Densité de probabilité du paquet d'onde dans le puits de potentiel, tracée à son niveau d'énergie",
@@ -477,6 +478,24 @@
       "vary": "faire varier",
       "exact": "exact",
       "fitted": "ajusté"
+    },
+    "doubleWell": {
+      "solving": "Résolution de l'équation de Schrödinger…",
+      "symmetric": "symétrique",
+      "antisymmetric": "antisymétrique"
+    },
+    "separable": {
+      "nodes": "nœuds selon <axis></axis>",
+      "ratio": "rapport des largeurs <r></r>",
+      "degeneracy": "{count, plural, one {non dégénéré} other {dégénéré # fois}}"
+    },
+    "degeneracy": {
+      "onEllipse": "sur l'ellipse",
+      "units": "en unités de <u></u>",
+      "none": "Aucun état sur cette ellipse — réglez E jusqu'à toucher un point.",
+      "alone": "{list} seul sur cette ellipse — non dégénéré.",
+      "square": "dégénérés par la symétrie du carré",
+      "accidental": "une dégénérescence accidentelle, aucune symétrie ne les relie"
     }
   }
 }

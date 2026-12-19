@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
 import { customFetch } from "@/lib/http";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -53,6 +54,7 @@ export function SeparableStateViewer({
   caption,
 }: SeparableStateViewerProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [n1, setN1] = useState(initialN1);
   const [n2, setN2] = useState(initialN2);
   const [ratio, setRatio] = useState(initialRatio);
@@ -165,7 +167,7 @@ export function SeparableStateViewer({
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`n_1`}</Tex>}
-              hint={<Tex>{`\\text{nodes across } x`}</Tex>}
+              hint={t.rich("separable.nodes", { axis: () => <Tex>{`x`}</Tex> })}
               value={n1}
               onChange={(v) => setN1(Math.round(v))}
               min={1}
@@ -175,7 +177,7 @@ export function SeparableStateViewer({
             />
             <Slider
               label={<Tex>{`n_2`}</Tex>}
-              hint={<Tex>{`\\text{nodes across } y`}</Tex>}
+              hint={t.rich("separable.nodes", { axis: () => <Tex>{`y`}</Tex> })}
               value={n2}
               onChange={(v) => setN2(Math.round(v))}
               min={1}
@@ -185,7 +187,7 @@ export function SeparableStateViewer({
             />
             <Slider
               label={<Tex>{`r`}</Tex>}
-              hint={<Tex>{`\\text{width ratio } L_x/L_y`}</Tex>}
+              hint={t.rich("separable.ratio", { r: () => <Tex>{`L_x/L_y`}</Tex> })}
               value={ratio}
               onChange={setRatio}
               min={0.5}
@@ -207,9 +209,7 @@ export function SeparableStateViewer({
                 </span>
               ))}
               <span>
-                {data.degeneracy > 1
-                  ? `· ${data.degeneracy}-fold degenerate`
-                  : "· non-degenerate"}
+                · {t("separable.degeneracy", { count: data.degeneracy })}
               </span>
             </>
           ) : (

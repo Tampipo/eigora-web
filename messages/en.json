@@ -343,7 +343,8 @@
       "stateCanvas": "The two complex amplitudes of the state, as arrows in the complex plane",
       "probCanvas": "Probabilities of finding the molecule in each configuration, and of measuring each energy",
       "gap": "gap",
-      "flipPeriod": "flip period"
+      "flipPeriod": "flip period",
+      "configurations": "The ammonia molecule in its two configurations: the nitrogen to the left of the plane of the three hydrogens, and to the right"
     },
     "packet": {
       "wellCanvas": "Probability density of the wavepacket inside the potential well, drawn on its energy level",
@@ -477,6 +478,24 @@
       "vary": "vary",
       "exact": "exact",
       "fitted": "fitted"
+    },
+    "doubleWell": {
+      "solving": "Solving Schrödinger equation…",
+      "symmetric": "symmetric",
+      "antisymmetric": "antisymmetric"
+    },
+    "separable": {
+      "nodes": "nodes across <axis></axis>",
+      "ratio": "width ratio <r></r>",
+      "degeneracy": "{count, plural, one {non-degenerate} other {#-fold degenerate}}"
+    },
+    "degeneracy": {
+      "onEllipse": "on the ellipse",
+      "units": "in units of <u></u>",
+      "none": "No state on this ellipse — tune E until it meets a point.",
+      "alone": "{list} alone on this ellipse — not degenerate.",
+      "square": "degenerate by the symmetry of the square",
+      "accidental": "an accidental degeneracy, no symmetry relates them"
     }
   }
 }

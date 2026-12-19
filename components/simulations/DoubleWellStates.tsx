@@ -9,6 +9,7 @@ import type { Config, Layout } from "plotly.js";
 import { Tex } from "@/components/ui/Tex";
 import type { GridSchema, PotentialSchema } from "@/lib/api/schemas";
 import { useEigenstates } from "@/lib/use-eigenstates";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -50,6 +51,7 @@ export interface DoubleWellStatesProps {
 
 export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const { data, error, loading } = useEigenstates(POTENTIAL, 3, GRID);
 
   const states = useMemo(() => {
@@ -96,7 +98,7 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
       <div className="relative" style={{ minHeight: ENERGY_HEIGHT + 2 * PSI_HEIGHT + 80 }}>
         {!states && !error && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
-            {loading ? "Solving Schrödinger equation…" : null}
+            {loading ? t("doubleWell.solving") : null}
           </div>
         )}
         {error && !states && (
@@ -159,10 +161,10 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
 
             <PanelHeader>
               <Key color={SYM_COLOR}>
-                <Tex>{`\\psi_S`}</Tex> symmetric
+                <Tex>{`\\psi_S`}</Tex> {t("doubleWell.symmetric")}
               </Key>
               <Key color={ANTI_COLOR} dashed>
-                <Tex>{`\\psi_A`}</Tex> antisymmetric
+                <Tex>{`\\psi_A`}</Tex> {t("doubleWell.antisymmetric")}
               </Key>
             </PanelHeader>
             <Plot
@@ -226,7 +228,7 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
             </span>
           </>
         ) : (
-          <span>solving…</span>
+          <span>{t("solvingLower")}</span>
         )}
       </div>
 
