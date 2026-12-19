@@ -253,7 +253,6 @@
     "hint": "Indice {n}/{total} :",
     "showHint": "Indice {n}/{total}",
     "yourAnswer": "Votre réponse",
-    "check": "Vérifier",
     "invalidNumber": "Entrez un nombre, par exemple 0,25.",
     "expected": "Réponse attendue : {value} (à ±{tolerance} près).",
     "toSimulation": "Aller à la simulation",
@@ -304,6 +303,12 @@
       "intro": "Deux parcours, selon ce que vous savez déjà. Chaque module indique aussi ses propres prérequis, et le plan de chaque chapitre les montre tous.",
       "assumes": "Suppose connus :",
       "fullPlans": "Plans complets des chapitres :"
+    },
+    "summary": {
+      "title": "{chapter} : fiche résumé",
+      "intro": "Le chapitre sur une page, dans l'ordre de lecture : le sujet de chaque module et ses équations clés, reprises du module lui-même. À imprimer (une page A4).",
+      "back": "Retour au plan du chapitre",
+      "link": "Fiche résumé"
     }
   }
 }

@@ -317,3 +317,30 @@
     transform: none;
   }
 }
+
+/* Printing: black on white, no navigation chrome. Used by the chapter
+   summary sheets (/qm/summary, /statphys/summary), and harmless elsewhere. */
+@media print {
+  :root {
+    --background: 255 255 255;
+    --surface: 255 255 255;
+    --surface-2: 245 245 245;
+    --surface-3: 235 235 235;
+    --foreground: 0 0 0;
+    --muted: 60 60 60;
+    --faint: 100 100 100;
+    --border: 200 200 200;
+    --border-strong: 150 150 150;
+    --accent: 0 0 0;
+  }
+  html {
+    color-scheme: light;
+  }
+  .page-glow {
+    display: none;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}

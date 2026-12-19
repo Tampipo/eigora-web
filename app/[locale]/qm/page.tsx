@@ -29,9 +29,12 @@ export default async function QmIndexPage({
         <p className="text-sm leading-relaxed text-faint">
           {t("index.readingOrder")}
         </p>
-        <p className="text-sm">
+        <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <Link href="/start" className="font-medium text-accent hover:underline">
             {tc("start.link")} →
+          </Link>
+          <Link href="/qm/summary" className="font-medium text-accent hover:underline">
+            {tc("summary.link")} →
           </Link>
         </p>
       </header>

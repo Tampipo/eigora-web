@@ -253,7 +253,6 @@
     "hint": "Hint {n}/{total}:",
     "showHint": "Hint {n}/{total}",
     "yourAnswer": "Your answer",
-    "check": "Check",
     "invalidNumber": "Enter a number, e.g. 0.25.",
     "expected": "Expected answer: {value} (within ±{tolerance}).",
     "toSimulation": "Go to the simulation",
@@ -304,6 +303,12 @@
       "intro": "Two reading paths, depending on what you already know. Every module also lists its own prerequisites, and each chapter's plan shows them all.",
       "assumes": "Assumes you know:",
       "fullPlans": "Full chapter plans:"
+    },
+    "summary": {
+      "title": "{chapter}: summary sheet",
+      "intro": "The chapter on one page, in reading order: what each module is about and its key equations, taken from the module itself. Print it (one A4 page).",
+      "back": "Back to the chapter plan",
+      "link": "Summary sheet"
     }
   }
 }

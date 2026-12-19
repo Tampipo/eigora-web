@@ -12,7 +12,7 @@ export async function MobileHeader() {
   const t = await getTranslations("nav");
 
   return (
-    <header className="glass sticky top-0 z-30 lg:hidden">
+    <header className="print:hidden glass sticky top-0 z-30 lg:hidden">
       <div className="flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="group flex items-center">
           <Wordmark size={24} />

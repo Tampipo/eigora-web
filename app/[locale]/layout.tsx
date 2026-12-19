@@ -105,11 +105,11 @@ export default async function LocaleLayout({
               empty: t("empty"),
             }}
           />
-          <main className="relative z-10 lg:pl-64">
-            <div className="mx-auto max-w-5xl px-6 py-12 sm:px-8 lg:px-14 lg:py-20">
+          <main className="relative z-10 lg:pl-64 print:pl-0">
+            <div className="mx-auto max-w-5xl px-6 py-12 sm:px-8 lg:px-14 lg:py-20 print:max-w-none print:p-0">
               {children}
             </div>
-            <footer className="mx-auto max-w-5xl px-6 pb-12 sm:px-8 lg:px-14">
+            <footer className="print:hidden mx-auto max-w-5xl px-6 pb-12 sm:px-8 lg:px-14">
               <div className="flex flex-col gap-3 border-t border-border pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
                 <span>© {new Date().getFullYear()} Eigora · AGPL-3.0</span>
                 <nav className="flex flex-wrap items-center gap-x-4 gap-y-1">

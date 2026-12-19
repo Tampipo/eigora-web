@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/statphys",
     ...STATPHYS_MODULES.map((slug) => `/statphys/${slug}`),
     "/start",
+    "/qm/summary",
+    "/statphys/summary",
     "/tutorials",
     ...TUTORIALS.map((slug) => `/tutorials/${slug}`),
     ...LEGAL_PAGES.map((slug) => `/legal/${slug}`),
