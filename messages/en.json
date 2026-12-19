@@ -314,5 +314,58 @@
       "back": "Back to the chapter plan",
       "link": "Summary sheet"
     }
+  },
+  "sims": {
+    "play": "Play",
+    "pause": "Pause",
+    "bins": {
+      "canvas": "Wavefunction approximated by {n} position intervals",
+      "intervals": "intervals"
+    },
+    "reset": "reset",
+    "solving": "Solving…",
+    "seekFrames": "Seek through the run, one frame per arrow key",
+    "jumpStart": "Jump to t = 0",
+    "loopAt": "loop at",
+    "phases": {
+      "canvas": "Real and imaginary part of each coefficient of the superposition, of their sum, and of the survival amplitude",
+      "empty": "Give at least one level a non-zero amplitude.",
+      "legend": "<sigma></sigma> adds the arrows up; <amp></amp> compares the state to its own start — so turning an initial phase moves <sigma></sigma> and never <a></a>."
+    },
+    "seek": "Seek through the run",
+    "ammonia": {
+      "left": "left well",
+      "right": "right well",
+      "configuration": "configuration, where the nitrogen is",
+      "energy": "energy, what a measurement returns",
+      "constant": "constant in time",
+      "units": "<t></t> in units of <unit></unit>",
+      "stateCanvas": "The two complex amplitudes of the state, as arrows in the complex plane",
+      "probCanvas": "Probabilities of finding the molecule in each configuration, and of measuring each energy",
+      "gap": "gap",
+      "flipPeriod": "flip period"
+    },
+    "packet": {
+      "wellCanvas": "Probability density of the wavepacket inside the potential well, drawn on its energy level",
+      "failed": "Evolution failed",
+      "positionCanvas": "Mean position over time, compared with the classical trajectory",
+      "momentumCanvas": "Mean momentum over time, compared with the classical trajectory",
+      "jumpEnd": "Jump to buffered end",
+      "loop": "loop",
+      "potential": "Potential",
+      "wavepacket": "Wavepacket",
+      "simulation": "Simulation",
+      "start": "start",
+      "momentum": "momentum",
+      "width": "width",
+      "frequency": "frequency",
+      "noParams": "No tunable parameters.",
+      "isCoherent": "<b>Coherent state.</b> Shape is preserved; <product></product> sits on <bound></bound>.",
+      "setCoherent": "Set <sigma></sigma> = {value} for the <b>coherent state</b>",
+      "leaking": "The packet is reaching the edge of the solver grid ({pct} % of <density></density>). The propagator is periodic, so these numbers are no longer reliable — reduce <tmax></tmax> or the starting energy.",
+      "grid": "solved on {solved} pts · drawn {drawn}",
+      "densityKey": "<density></density>, drawn on <e></e>",
+      "classical": "classical"
+    }
   }
 }

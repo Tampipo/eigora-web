@@ -4,10 +4,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 import { Tex } from "@/components/ui/Tex";
 import type { DiscreteEvolutionRequest } from "@/lib/api/schemas";
 import { useDiscreteEvolution } from "@/lib/discrete-evolution";
+import { useDecimal, useFixed, type Fixed } from "@/lib/use-fixed";
 
 // Two states, one coupling. H = [[0, -Delta], [-Delta, 0]] in the {|L>, |R>}
 // basis, index 0 being L. E_0 is set to zero, since a common diagonal shifts
@@ -86,6 +88,19 @@ export function AmmoniaInversion({
     [base],
   );
 
+  const t = useTranslations("sims");
+  const fx = useFixed();
+  const labels = useMemo<CanvasLabels>(
+    () => ({
+      left: t("ammonia.left"),
+      right: t("ammonia.right"),
+      configuration: t("ammonia.configuration"),
+      energy: t("ammonia.energy"),
+      constant: t("ammonia.constant"),
+      fx,
+    }),
+    [t, fx],
+  );
   const { data, dataKey, error, loading } = useDiscreteEvolution(reqL);
   const { data: data2, dataKey: dataKey2, error: error2 } =
     useDiscreteEvolution(reqR);
@@ -181,14 +196,14 @@ export function AmmoniaInversion({
   const stateRef = useRef<HTMLCanvasElement | null>(null);
   const probRef = useRef<HTMLCanvasElement | null>(null);
 
-  const latest = useRef({ series, frame });
-  latest.current = { series, frame };
+  const latest = useRef({ series, frame, labels });
+  latest.current = { series, frame, labels };
 
   useEffect(() => {
     if (!series) return;
-    drawState(stateRef.current, series, frame);
-    drawProbabilities(probRef.current, series, frame);
-  }, [series, frame]);
+    drawState(stateRef.current, series, frame, labels);
+    drawProbabilities(probRef.current, series, frame, labels);
+  }, [series, frame, labels]);
 
   useEffect(() => {
     const s = stateRef.current;
@@ -199,8 +214,8 @@ export function AmmoniaInversion({
       sizeCanvas(p);
       const cur = latest.current;
       if (cur.series) {
-        drawState(s, cur.series, cur.frame);
-        drawProbabilities(p, cur.series, cur.frame);
+        drawState(s, cur.series, cur.frame, cur.labels);
+        drawProbabilities(p, cur.series, cur.frame, cur.labels);
       }
     });
     observer.observe(s);
@@ -231,8 +246,10 @@ export function AmmoniaInversion({
         <Tex className="normal-case">{`\\psi(0) = |R\\rangle`}</Tex>
         <span className="text-border">·</span>
         <span className="text-faint">
-          <Tex className="normal-case">{`t`}</Tex> in units of{" "}
-          <Tex className="normal-case">{`\\hbar/\\Delta`}</Tex>
+          {t.rich("ammonia.units", {
+            t: () => <Tex className="normal-case">{`t`}</Tex>,
+            unit: () => <Tex className="normal-case">{`\\hbar/\\Delta`}</Tex>,
+          })}
         </span>
       </div>
 
@@ -240,12 +257,12 @@ export function AmmoniaInversion({
         <canvas
           ref={stateRef}
           className="block h-full w-full"
-          aria-label="The two complex amplitudes of the state, as arrows in the complex plane"
+          aria-label={t("ammonia.stateCanvas")}
         />
         {!series && !failure && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
             <span className="inline-flex items-center gap-2">
-              <Spinner /> Solving…
+              <Spinner /> {t("solving")}
             </span>
           </div>
         )}
@@ -260,7 +277,7 @@ export function AmmoniaInversion({
         <canvas
           ref={probRef}
           className="block h-full w-full"
-          aria-label="Probabilities of finding the molecule in each configuration, and of measuring each energy"
+          aria-label={t("ammonia.probCanvas")}
         />
       </div>
 
@@ -277,20 +294,20 @@ export function AmmoniaInversion({
             setFrameIdx(Number(e.target.value));
           }}
           className="ui-slider block w-full"
-          aria-label="Seek through the run"
-          aria-valuetext={`t = ${tNow.toFixed(2)}`}
+          aria-label={t("seek")}
+          aria-valuetext={`t = ${fx(tNow, 2)}`}
         />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface/40 px-4 py-2 text-xs text-muted">
         <div className="flex items-center gap-0.5">
-          <IconButton onClick={() => setFrameIdx(0)} disabled={!series} label="Jump to t = 0">
+          <IconButton onClick={() => setFrameIdx(0)} disabled={!series} label={t("jumpStart")}>
             ⏮
           </IconButton>
           <IconButton
             onClick={() => setPlaying((p) => !p)}
             disabled={!series}
-            label={playing ? "Pause" : "Play"}
+            label={playing ? t("pause") : t("play")}
             primary
           >
             {playing ? "⏸" : "▶"}
@@ -299,16 +316,16 @@ export function AmmoniaInversion({
 
         <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
           <span>
-            t = <span className="text-foreground">{tNow.toFixed(2)}</span>
+            t = <span className="text-foreground">{fx(tNow, 2)}</span>
           </span>
           <span className="text-border">·</span>
           <span>
-            gap <span className="text-foreground">{gap.toFixed(2)}</span>
+            {t("ammonia.gap")} <span className="text-foreground">{fx(gap, 2)}</span>
           </span>
           <span className="text-border">·</span>
           <span>
-            flip period{" "}
-            <span className="text-foreground">{flipPeriod.toFixed(2)}</span>
+            {t("ammonia.flipPeriod")}{" "}
+            <span className="text-foreground">{fx(flipPeriod, 2)}</span>
           </span>
           {loading && <Spinner />}
         </div>
@@ -343,6 +360,16 @@ interface Series {
 
 // ── Canvas ──────────────────────────────────────────────────────────────────
 
+/** Text drawn on the canvases, in the reader's language. */
+interface CanvasLabels {
+  left: string;
+  right: string;
+  configuration: string;
+  energy: string;
+  constant: string;
+  fx: Fixed;
+}
+
 function sizeCanvas(canvas: HTMLCanvasElement) {
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
@@ -365,6 +392,7 @@ function drawState(
   canvas: HTMLCanvasElement | null,
   s: Series,
   frame: number,
+  labels: CanvasLabels,
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -380,7 +408,7 @@ function drawState(
       im: s.aLim[frame],
       p: s.pL[frame],
       label: "⟨L|ψ(t)⟩",
-      sub: "left well",
+      sub: labels.left,
       color: LEFT_COLOR,
     },
     {
@@ -388,7 +416,7 @@ function drawState(
       im: s.aRim[frame],
       p: s.pR[frame],
       label: "⟨R|ψ(t)⟩",
-      sub: "right well",
+      sub: labels.right,
       color: RIGHT_COLOR,
     },
   ];
@@ -442,7 +470,7 @@ function drawState(
     ctx.font = `600 11px ${MONO}`;
     ctx.textAlign = "center";
     ctx.fillStyle = MUTED_COLOR;
-    ctx.fillText(`|·|² = ${cell.p.toFixed(3)}`, cx, h - 8);
+    ctx.fillText(`|·|² = ${labels.fx(cell.p, 3)}`, cx, h - 8);
   });
 
   ctx.strokeStyle = AXIS_COLOR;
@@ -470,6 +498,7 @@ function drawProbabilities(
   canvas: HTMLCanvasElement | null,
   s: Series,
   frame: number,
+  labels: CanvasLabels,
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -486,7 +515,8 @@ function drawProbabilities(
     y: 0,
     height: traceH,
     width: w,
-    title: "configuration, where the nitrogen is",
+    title: labels.configuration,
+    fx: labels.fx,
     frame,
     times: s.times,
     curves: [
@@ -508,6 +538,7 @@ function drawProbabilities(
     pS: s.pS[frame],
     pA: s.pA[frame],
     energies: s.energies,
+    labels,
   });
 }
 
@@ -526,32 +557,33 @@ function drawEnergyStrip(
     pS: number;
     pA: number;
     energies: number[];
+    labels: CanvasLabels;
   },
 ) {
-  const { y, width, energies } = spec;
+  const { y, width, energies, labels } = spec;
   const padL = 10;
 
   ctx.font = `600 10px ${MONO}`;
   ctx.textAlign = "left";
   ctx.fillStyle = MUTED_COLOR;
-  ctx.fillText("energy, what a measurement returns", padL, y + 14);
+  ctx.fillText(labels.energy, padL, y + 14);
   ctx.font = `9px ${MONO}`;
   ctx.fillStyle = FAINT_COLOR;
   ctx.textAlign = "right";
-  ctx.fillText("constant in time", width - padL, y + 14);
+  ctx.fillText(labels.constant, width - padL, y + 14);
 
   const rows = [
     {
       p: spec.pS,
       color: SYM_COLOR,
       name: { base: "|c", sub: "S", tail: "|²" },
-      energy: `E = ${(energies[0] ?? 0).toFixed(2)}`,
+      energy: `E = ${labels.fx(energies[0] ?? 0, 2)}`,
     },
     {
       p: spec.pA,
       color: ANTI_COLOR,
       name: { base: "|c", sub: "A", tail: "|²" },
-      energy: `E = ${(energies[1] ?? 0).toFixed(2)}`,
+      energy: `E = ${labels.fx(energies[1] ?? 0, 2)}`,
     },
   ];
 
@@ -581,7 +613,7 @@ function drawEnergyStrip(
     ctx.font = `10px ${MONO}`;
     ctx.textAlign = "left";
     ctx.fillStyle = MUTED_COLOR;
-    ctx.fillText(row.p.toFixed(2), trackX + trackW + 6, ry + 11);
+    ctx.fillText(labels.fx(row.p, 2), trackX + trackW + 6, ry + 11);
 
     ctx.textAlign = "right";
     ctx.fillStyle = FAINT_COLOR;
@@ -597,6 +629,7 @@ interface PanelSpec {
   frame: number;
   times: number[];
   curves: { values: Float64Array; color: string; name: Subscripted }[];
+  fx: Fixed;
 }
 
 function drawProbPanel(ctx: CanvasRenderingContext2D, spec: PanelSpec) {
@@ -628,7 +661,7 @@ function drawProbPanel(ctx: CanvasRenderingContext2D, spec: PanelSpec) {
     ctx.font = `9px ${MONO}`;
     ctx.textAlign = "center";
     ctx.fillStyle = FAINT_COLOR;
-    ctx.fillText(v.toFixed(2), x + bw / 2, plotTop + plotH + 12);
+    ctx.fillText(spec.fx(v, 2), x + bw / 2, plotTop + plotH + 12);
   });
 
   // Frame for the bars: full height is probability 1.
@@ -809,6 +842,7 @@ function SpeedControl({
   value: number;
   onChange: (v: number) => void;
 }) {
+  const dec = useDecimal();
   return (
     <div className="flex items-center gap-0.5">
       {SPEED_STOPS.map((stop) => (
@@ -824,7 +858,7 @@ function SpeedControl({
           }
           aria-pressed={stop === value}
         >
-          {stop}×
+          {dec(stop)}×
         </button>
       ))}
     </div>

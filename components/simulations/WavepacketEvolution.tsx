@@ -4,6 +4,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+
+import { useDecimal, useFixed, type Fixed } from "@/lib/use-fixed";
 
 import type {
   GridSchema,
@@ -55,6 +58,8 @@ export function WavepacketEvolution({
   height = 340,
   caption,
 }: WavepacketEvolutionProps) {
+  const t = useTranslations("sims");
+  const fx = useFixed();
   const [potParams, setPotParams] = useState<PotentialSchemaParams>(
     initialParams ?? defaultParamsFor(potential),
   );
@@ -173,8 +178,8 @@ export function WavepacketEvolution({
   }, [metadata, playing, speed, loop, bufferedCount, status]);
 
   // ── Drawing ───────────────────────────────────────────────────────────────
-  const latest = useRef({ metadata, traj, frameIdx });
-  latest.current = { metadata, traj, frameIdx };
+  const latest = useRef({ metadata, traj, frameIdx, fx });
+  latest.current = { metadata, traj, frameIdx, fx };
 
   const paint = (
     well: HTMLCanvasElement | null,
@@ -183,8 +188,9 @@ export function WavepacketEvolution({
     md: EvolveMetadataMessage,
     tr: TrajectoryResponse,
     idx: number,
+    fmt: Fixed,
   ) => {
-    drawWell(well, md, framesRef.current, idx, tr);
+    drawWell(well, md, framesRef.current, idx, tr, fmt);
     drawSeries(
       track,
       tr.times,
@@ -192,6 +198,7 @@ export function WavepacketEvolution({
       tr.classical_position ?? null,
       "⟨x⟩(t)",
       idx,
+      fmt,
     );
     drawSeries(
       momentum,
@@ -200,6 +207,7 @@ export function WavepacketEvolution({
       tr.classical_momentum ?? null,
       "⟨p⟩(t)",
       idx,
+      fmt,
     );
   };
 
@@ -212,9 +220,10 @@ export function WavepacketEvolution({
       metadata,
       traj,
       frameIdx,
+      fx,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [metadata, traj, framesRef, frameIdx]);
+  }, [metadata, traj, framesRef, frameIdx, fx]);
 
   useEffect(() => {
     const well = canvasRef.current;
@@ -225,8 +234,8 @@ export function WavepacketEvolution({
       sizeCanvas(well);
       sizeCanvas(track);
       sizeCanvas(momentum);
-      const { metadata, traj, frameIdx } = latest.current;
-      if (metadata && traj) paint(well, track, momentum, metadata, traj, frameIdx);
+      const { metadata, traj, frameIdx, fx } = latest.current;
+      if (metadata && traj) paint(well, track, momentum, metadata, traj, frameIdx, fx);
     });
     observer.observe(well);
     observer.observe(track);
@@ -274,18 +283,18 @@ export function WavepacketEvolution({
             <canvas
               ref={canvasRef}
               className="block h-full w-full"
-              aria-label="Probability density of the wavepacket inside the potential well, drawn on its energy level"
+              aria-label={t("packet.wellCanvas")}
             />
             {(status === "connecting" || (!traj && !trajError)) && (
               <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
                 <span className="inline-flex items-center gap-2">
-                  <Spinner /> Solving…
+                  <Spinner /> {t("solving")}
                 </span>
               </div>
             )}
             {(status === "error" || trajError) && (
               <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-red-400">
-                {error?.message ?? trajError?.message ?? "Evolution failed"}
+                {error?.message ?? trajError?.message ?? t("packet.failed")}
               </div>
             )}
           </div>
@@ -296,14 +305,14 @@ export function WavepacketEvolution({
             <canvas
               ref={trackRef}
               className="block h-full w-full"
-              aria-label="Mean position over time, compared with the classical trajectory"
+              aria-label={t("packet.positionCanvas")}
             />
           </div>
           <div className="relative border-t border-border" style={{ height: 88 }}>
             <canvas
               ref={momentumRef}
               className="block h-full w-full"
-              aria-label="Mean momentum over time, compared with the classical trajectory"
+              aria-label={t("packet.momentumCanvas")}
             />
           </div>
 
@@ -332,19 +341,19 @@ export function WavepacketEvolution({
                   seekMax ? (Math.min(frameIdx, seekMax) / seekMax) * 100 : 0
                 }%`,
               }}
-              aria-label="Seek frame"
+              aria-label={t("seek")}
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface/40 px-4 py-2 text-xs text-muted">
             <div className="flex items-center gap-0.5">
-              <IconButton onClick={() => seek(0)} disabled={!metadata} label="Jump to start">
+              <IconButton onClick={() => seek(0)} disabled={!metadata} label={t("jumpStart")}>
                 ⏮
               </IconButton>
               <IconButton
                 onClick={() => setPlaying((p) => !p)}
                 disabled={!metadata || bufferedCount === 0}
-                label={playing ? "Pause" : "Play"}
+                label={playing ? t("pause") : t("play")}
                 primary
               >
                 {playing ? "⏸" : "▶"}
@@ -352,7 +361,7 @@ export function WavepacketEvolution({
               <IconButton
                 onClick={() => seek(seekMax)}
                 disabled={!metadata}
-                label="Jump to buffered end"
+                label={t("packet.jumpEnd")}
               >
                 ⏭
               </IconButton>
@@ -360,14 +369,14 @@ export function WavepacketEvolution({
 
             <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
               <span className="inline-flex items-baseline gap-1">
-                <Tex>{`t`}</Tex> = <span className="text-foreground">{tNow.toFixed(2)}</span>
+                <Tex>{`t`}</Tex> = <span className="text-foreground">{fx(tNow, 2)}</span>
               </span>
               {traj && (
                 <>
                   <span className="text-border">·</span>
                   <span className="inline-flex items-baseline gap-1">
                     <Tex>{`E`}</Tex> ={" "}
-                    <span className="text-foreground">{traj.energy.toFixed(3)}</span>
+                    <span className="text-foreground">{fx(traj.energy, 3)}</span>
                   </span>
                 </>
               )}
@@ -376,7 +385,7 @@ export function WavepacketEvolution({
                   <span className="text-border">·</span>
                   <span className="inline-flex items-baseline gap-1">
                     <Tex>{`\\Delta x`}</Tex> ={" "}
-                    <span className="text-foreground">{spread.toFixed(3)}</span>
+                    <span className="text-foreground">{fx(spread, 3)}</span>
                   </span>
                 </>
               )}
@@ -385,7 +394,7 @@ export function WavepacketEvolution({
                   <span className="text-border">·</span>
                   <span className="inline-flex items-baseline gap-1">
                     <Tex>{`\\Delta p`}</Tex> ={" "}
-                    <span className="text-foreground">{spreadP.toFixed(3)}</span>
+                    <span className="text-foreground">{fx(spreadP, 3)}</span>
                   </span>
                 </>
               )}
@@ -395,7 +404,7 @@ export function WavepacketEvolution({
                   <span className="inline-flex items-baseline gap-1">
                     <Tex>{`\\Delta x\\,\\Delta p`}</Tex> ={" "}
                     <span className={product < 0.505 ? "text-accent" : "text-foreground"}>
-                      {product.toFixed(3)}
+                      {fx(product, 3)}
                     </span>
                   </span>
                 </>
@@ -410,7 +419,7 @@ export function WavepacketEvolution({
                   onChange={(e) => setLoop(e.target.checked)}
                   className="accent-accent"
                 />
-                <span>loop</span>
+                <span>{t("packet.loop")}</span>
               </label>
               <SpeedControl value={speed} onChange={setSpeed} />
             </div>
@@ -418,7 +427,7 @@ export function WavepacketEvolution({
         </div>
 
         <div className="space-y-5 border-t border-border p-4 lg:border-l lg:border-t-0">
-          <Section title="Potential">
+          <Section title={t("packet.potential")}>
             <PotentialSliders
               potential={potential}
               params={potParams}
@@ -426,10 +435,10 @@ export function WavepacketEvolution({
             />
           </Section>
 
-          <Section title="Wavepacket">
+          <Section title={t("packet.wavepacket")}>
             <Slider
               label={<Tex>{`x_0`}</Tex>}
-              hint="start"
+              hint={t("packet.start")}
               value={wavepacket.x0}
               onChange={(v) => setWavepacket({ ...wavepacket, x0: v })}
               min={-4}
@@ -438,7 +447,7 @@ export function WavepacketEvolution({
             />
             <Slider
               label={<Tex>{`k_0`}</Tex>}
-              hint="momentum"
+              hint={t("packet.momentum")}
               value={wavepacket.k0}
               onChange={(v) => setWavepacket({ ...wavepacket, k0: v })}
               min={-3}
@@ -447,7 +456,7 @@ export function WavepacketEvolution({
             />
             <Slider
               label={<Tex>{`\\sigma`}</Tex>}
-              hint="width"
+              hint={t("packet.width")}
               value={wavepacket.sigma}
               onChange={(v) => setWavepacket({ ...wavepacket, sigma: v })}
               min={0.3}
@@ -467,21 +476,26 @@ export function WavepacketEvolution({
               >
                 {isCoherent ? (
                   <>
-                    <span className="font-medium">Coherent state.</span> Shape is
-                    preserved; <Tex>{`\\Delta x\\,\\Delta p`}</Tex> sits on{" "}
-                    <Tex>{`\\hbar/2`}</Tex>.
+                    {t.rich("packet.isCoherent", {
+                      b: (c) => <span className="font-medium">{c}</span>,
+                      product: () => <Tex>{`\\Delta x\\,\\Delta p`}</Tex>,
+                      bound: () => <Tex>{`\\hbar/2`}</Tex>,
+                    })}
                   </>
                 ) : (
                   <>
-                    Set <Tex>{`\\sigma`}</Tex> = {coherent.toFixed(3)} for the{" "}
-                    <span className="font-medium">coherent state</span>
+                    {t.rich("packet.setCoherent", {
+                      sigma: () => <Tex>{`\\sigma`}</Tex>,
+                      value: fx(coherent, 3),
+                      b: (c) => <span className="font-medium">{c}</span>,
+                    })}
                   </>
                 )}
               </button>
             )}
           </Section>
 
-          <Section title="Simulation">
+          <Section title={t("packet.simulation")}>
             <Slider
               label={<Tex>{`t_{\\max}`}</Tex>}
               value={tMax}
@@ -504,10 +518,11 @@ export function WavepacketEvolution({
 
       {leaking && (
         <p className="border-t border-border bg-red-500/5 px-4 py-2 text-xs text-red-400">
-          The packet is reaching the edge of the solver grid ({(traj!.boundary_leakage * 100).toFixed(1)}
-          % of <Tex>{`|\\psi|^2`}</Tex>). The propagator is periodic, so these
-          numbers are no longer reliable — reduce <Tex>{`t_{\\max}`}</Tex> or
-          the starting energy.
+          {t.rich("packet.leaking", {
+            pct: fx(traj!.boundary_leakage * 100, 1),
+            density: () => <Tex>{`|\\psi|^2`}</Tex>,
+            tmax: () => <Tex>{`t_{\\max}`}</Tex>,
+          })}
         </p>
       )}
 
@@ -515,7 +530,7 @@ export function WavepacketEvolution({
         <Legend />
         {metadata && (
           <span className="font-mono tabular-nums">
-            solved on {solverGrid.n_points} pts · drawn {metadata.x.length}
+            {t("packet.grid", { solved: solverGrid.n_points ?? "–", drawn: metadata.x.length })}
           </span>
         )}
       </div>
@@ -530,6 +545,7 @@ export function WavepacketEvolution({
 }
 
 function Legend() {
+  const t = useTranslations("sims");
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <Key color="rgb(190 197 210)" label={<Tex>{`V(x)`}</Tex>} dashed />
@@ -537,12 +553,15 @@ function Legend() {
         color="rgb(124 160 255)"
         label={
           <>
-            <Tex>{`|\\psi(x,t)|^2`}</Tex>, drawn on <Tex>{`E`}</Tex>
+            {t.rich("packet.densityKey", {
+              density: () => <Tex>{`|\\psi(x,t)|^2`}</Tex>,
+              e: () => <Tex>{`E`}</Tex>,
+            })}
           </>
         }
       />
       <Key color="rgb(255 200 120)" label={<Tex>{`\\langle x\\rangle(t)`}</Tex>} />
-      <Key color="rgb(143 152 169)" label="classical" dashed />
+      <Key color="rgb(143 152 169)" label={t("packet.classical")} dashed />
     </div>
   );
 }
@@ -592,6 +611,7 @@ function PotentialSliders({
   params: PotentialSchemaParams;
   onChange: (p: PotentialSchemaParams) => void;
 }) {
+  const t = useTranslations("sims");
   const set = (key: string, value: number) => {
     onChange({ ...(params ?? {}), [key]: value } as PotentialSchemaParams);
   };
@@ -604,7 +624,7 @@ function PotentialSliders({
       return (
         <Slider
           label={<Tex>{`\\omega`}</Tex>}
-          hint="frequency"
+          hint={t("packet.frequency")}
           value={p.omega ?? 1}
           onChange={(v) => set("omega", v)}
           min={0.5}
@@ -634,7 +654,7 @@ function PotentialSliders({
         </>
       );
     default:
-      return <p className="text-xs text-muted">No tunable parameters.</p>;
+      return <p className="text-xs text-muted">{t("packet.noParams")}</p>;
   }
 }
 
@@ -701,6 +721,7 @@ function SpeedControl({
   value: number;
   onChange: (v: number) => void;
 }) {
+  const dec = useDecimal();
   return (
     <div className="flex items-center gap-0.5">
       {SPEED_STOPS.map((s) => (
@@ -714,7 +735,7 @@ function SpeedControl({
           }
           aria-pressed={s === value}
         >
-          {s}×
+          {dec(s)}×
         </button>
       ))}
     </div>
@@ -748,6 +769,7 @@ function drawWell(
   frames: EvolveFrameMessage[],
   i: number,
   traj: TrajectoryResponse,
+  fx: Fixed,
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -798,7 +820,7 @@ function drawWell(
   ctx.textAlign = "center";
   for (const tick of niceTicks(xMin, xMax, 7)) {
     const px = xToPx(tick);
-    ctx.fillText(formatTick(tick), px, padTop + plotH + 15);
+    ctx.fillText(formatTick(tick, fx), px, padTop + plotH + 15);
   }
 
   // Energy level, spanning the classically allowed region. The crossings are
@@ -889,7 +911,7 @@ function drawWell(
   ctx.fillStyle = "rgba(143,152,169,0.9)";
   ctx.font = `600 10.5px ${MONO}`;
   ctx.textAlign = "left";
-  ctx.fillText(`E = ${E.toFixed(2)}`, padL + 2, eY - 6);
+  ctx.fillText(`E = ${fx(E, 2)}`, padL + 2, eY - 6);
 }
 
 /**
@@ -905,6 +927,7 @@ function drawSeries(
   cl: number[] | null,
   label: string,
   i: number,
+  fx: Fixed,
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -1003,7 +1026,7 @@ function drawSeries(
   // Current value, so the panel is readable while paused.
   ctx.textAlign = "right";
   ctx.fillStyle = "rgba(232,235,242,0.85)";
-  ctx.fillText(q[idx].toFixed(2), w - padR - 2, 11);
+  ctx.fillText(fx(q[idx], 2), w - padR - 2, 11);
 }
 
 /**
@@ -1041,9 +1064,9 @@ function niceTicks(min: number, max: number, target: number): number[] {
   return out;
 }
 
-function formatTick(v: number): string {
+function formatTick(v: number, fx: Fixed): string {
   const r = Math.abs(v) < 1e-9 ? 0 : v;
-  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  return Number.isInteger(r) ? String(r) : fx(r, 1);
 }
 
 // Running pMax so the curve is not renormalised on every animation tick.

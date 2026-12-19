@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
@@ -13,6 +14,7 @@ import type {
 } from "@/lib/api/schemas";
 import { useDiscreteEvolution } from "@/lib/discrete-evolution";
 import { useDebouncedValue } from "@/lib/use-debounced";
+import { useDecimal, useFixed, type Fixed } from "@/lib/use-fixed";
 
 // A harmonic ladder, E_n = n + 1/2. Every energy is an odd multiple of 1/2,
 // so every phase closes after 2*pi/(1/2) = 4*pi and the run loops seamlessly
@@ -150,6 +152,8 @@ export function SuperpositionPhases({
     [base],
   );
 
+  const t = useTranslations("sims");
+  const fx = useFixed();
   const { data, error, loading } = useDiscreteEvolution(survivalRequest);
   const { data: sumData, error: sumError } = useDiscreteEvolution(sumRequest);
 
@@ -187,12 +191,12 @@ export function SuperpositionPhases({
 
   // Kept in a ref so the ResizeObserver can repaint without being torn down
   // and rebuilt on every frame.
-  const latest = useRef({ data, series, frame });
-  latest.current = { data, series, frame };
+  const latest = useRef({ data, series, frame, fx });
+  latest.current = { data, series, frame, fx };
 
   useEffect(() => {
-    if (data && series) draw(canvasRef.current, data, series, frame);
-  }, [data, series, frame]);
+    if (data && series) draw(canvasRef.current, data, series, frame, fx);
+  }, [data, series, frame, fx]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -201,7 +205,7 @@ export function SuperpositionPhases({
       sizeCanvas(canvas);
       const current = latest.current;
       if (current.data && current.series) {
-        draw(canvas, current.data, current.series, current.frame);
+        draw(canvas, current.data, current.series, current.frame, current.fx);
       }
     });
     observer.observe(canvas);
@@ -241,7 +245,7 @@ export function SuperpositionPhases({
             disabled={pristine}
             className="rounded px-1.5 py-0.5 text-[10px] text-muted transition-colors hover:text-foreground disabled:opacity-30"
           >
-            reset
+            {t("reset")}
           </button>
         </div>
 
@@ -251,7 +255,7 @@ export function SuperpositionPhases({
               <div className="flex items-baseline justify-between font-mono text-[10px]">
                 <span className="text-foreground">n = {n + 1}</span>
                 <span className="tabular-nums text-muted">
-                  E = {energy.toFixed(2)}
+                  E = {fx(energy, 2)}
                 </span>
               </div>
               <Slider
@@ -270,7 +274,7 @@ export function SuperpositionPhases({
                 max={180}
                 step={5}
                 unit="°"
-                format={(v) => v.toFixed(0)}
+                format={(v) => fx(v, 0)}
               />
             </div>
           ))}
@@ -281,16 +285,16 @@ export function SuperpositionPhases({
         <canvas
           ref={canvasRef}
           className="block h-full w-full"
-          aria-label="Real and imaginary part of each coefficient of the superposition, of their sum, and of the survival amplitude"
+          aria-label={t("phases.canvas")}
         />
         {!data && !failure && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
             {hasAmplitude ? (
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Solving…
+                <Spinner /> {t("solving")}
               </span>
             ) : (
-              <span>Give at least one level a non-zero amplitude.</span>
+              <span>{t("phases.empty")}</span>
             )}
           </div>
         )}
@@ -321,8 +325,8 @@ export function SuperpositionPhases({
           style={{
             ["--pct" as string]: `${lastFrame ? (frame / lastFrame) * 100 : 0}%`,
           }}
-          aria-label="Seek through the run, one frame per arrow key"
-          aria-valuetext={`t = ${tNow.toFixed(2)}`}
+          aria-label={t("seekFrames")}
+          aria-valuetext={`t = ${fx(tNow, 2)}`}
         />
       </div>
 
@@ -331,14 +335,14 @@ export function SuperpositionPhases({
           <IconButton
             onClick={() => setFrameIdx(0)}
             disabled={!data}
-            label="Jump to t = 0"
+            label={t("jumpStart")}
           >
             ⏮
           </IconButton>
           <IconButton
             onClick={() => setPlaying((p) => !p)}
             disabled={!data}
-            label={playing ? "Pause" : "Play"}
+            label={playing ? t("pause") : t("play")}
             primary
           >
             {playing ? "⏸" : "▶"}
@@ -347,11 +351,11 @@ export function SuperpositionPhases({
 
         <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
           <span>
-            t = <span className="text-foreground">{tNow.toFixed(2)}</span>
+            t = <span className="text-foreground">{fx(tNow, 2)}</span>
           </span>
           <span className="text-border">·</span>
           <span>
-            loop at <span className="text-foreground">{tMax.toFixed(2)}</span>
+            {t("loopAt")} <span className="text-foreground">{fx(tMax, 2)}</span>
           </span>
           {loading && <Spinner />}
         </div>
@@ -363,10 +367,11 @@ export function SuperpositionPhases({
         <Key color={RE_COLOR} label="Re" />
         <Key color={IM_COLOR} label="Im" dashed />
         <span className="text-faint">
-          <Tex>{`\\Sigma`}</Tex> adds the arrows up;{" "}
-          <Tex>{`A(t) = \\langle\\psi(0)|\\psi(t)\\rangle`}</Tex> compares the
-          state to its own start — so turning an initial phase moves{" "}
-          <Tex>{`\\Sigma`}</Tex> and never <Tex>{`A`}</Tex>.
+          {t.rich("phases.legend", {
+            sigma: () => <Tex>{`\\Sigma`}</Tex>,
+            amp: () => <Tex>{`A(t) = \\langle\\psi(0)|\\psi(t)\\rangle`}</Tex>,
+            a: () => <Tex>{`A`}</Tex>,
+          })}
         </span>
       </div>
 
@@ -513,6 +518,7 @@ function draw(
   data: DiscreteEvolutionResponse,
   series: Reshaped,
   frame: number,
+  fx: Fixed,
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -535,7 +541,7 @@ function draw(
       scale: series.scale,
       frame,
       label: `n = ${n + 1}`,
-      sublabel: `E = ${data.energies[n].toFixed(2)}`,
+      sublabel: `E = ${fx(data.energies[n], 2)}`,
     });
     y += ROW_H;
   });
@@ -560,10 +566,7 @@ function draw(
       scale: series.sumScale,
       frame,
       label: "Σ cₙ(t)",
-      sublabel: `|Σ| = ${Math.hypot(
-        series.sum.re[frame],
-        series.sum.im[frame],
-      ).toFixed(2)}`,
+      sublabel: `|Σ| = ${fx(Math.hypot(series.sum.re[frame], series.sum.im[frame]), 2)}`,
       strong: true,
     });
   }
@@ -591,7 +594,7 @@ function draw(
       scale: series.survivalScale,
       frame,
       label: "A(t)",
-      sublabel: `|A|² = ${probability.toFixed(2)}`,
+      sublabel: `|A|² = ${fx(probability, 2)}`,
       strong: true,
     });
   }
@@ -859,6 +862,7 @@ function SpeedControl({
   value: number;
   onChange: (v: number) => void;
 }) {
+  const dec = useDecimal();
   return (
     <div className="flex items-center gap-0.5">
       {SPEED_STOPS.map((stop) => (
@@ -874,7 +878,7 @@ function SpeedControl({
           }
           aria-pressed={stop === value}
         >
-          {stop}×
+          {dec(stop)}×
         </button>
       ))}
     </div>

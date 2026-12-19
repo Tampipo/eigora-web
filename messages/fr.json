@@ -314,5 +314,58 @@
       "back": "Retour au plan du chapitre",
       "link": "Fiche résumé"
     }
+  },
+  "sims": {
+    "play": "Lecture",
+    "pause": "Pause",
+    "bins": {
+      "canvas": "Fonction d'onde approchée par {n} intervalles de position",
+      "intervals": "intervalles"
+    },
+    "reset": "réinitialiser",
+    "solving": "Calcul…",
+    "seekFrames": "Parcourir la simulation, une image par flèche du clavier",
+    "jumpStart": "Revenir à t = 0",
+    "loopAt": "boucle à",
+    "phases": {
+      "canvas": "Parties réelle et imaginaire de chaque coefficient de la superposition, de leur somme, et de l'amplitude de survie",
+      "empty": "Donnez une amplitude non nulle à au moins un niveau.",
+      "legend": "<sigma></sigma> additionne les flèches ; <amp></amp> compare l'état à son propre départ — tourner une phase initiale déplace donc <sigma></sigma>, jamais <a></a>."
+    },
+    "seek": "Parcourir la simulation",
+    "ammonia": {
+      "left": "puits gauche",
+      "right": "puits droit",
+      "configuration": "configuration : où est l'azote",
+      "energy": "énergie : ce que renvoie une mesure",
+      "constant": "constante dans le temps",
+      "units": "<t></t> en unités de <unit></unit>",
+      "stateCanvas": "Les deux amplitudes complexes de l'état, en flèches dans le plan complexe",
+      "probCanvas": "Probabilités de trouver la molécule dans chaque configuration, et de mesurer chaque énergie",
+      "gap": "écart",
+      "flipPeriod": "période de bascule"
+    },
+    "packet": {
+      "wellCanvas": "Densité de probabilité du paquet d'onde dans le puits de potentiel, tracée à son niveau d'énergie",
+      "failed": "L'évolution a échoué",
+      "positionCanvas": "Position moyenne au cours du temps, comparée à la trajectoire classique",
+      "momentumCanvas": "Impulsion moyenne au cours du temps, comparée à la trajectoire classique",
+      "jumpEnd": "Aller à la fin du calcul reçu",
+      "loop": "boucle",
+      "potential": "Potentiel",
+      "wavepacket": "Paquet d'onde",
+      "simulation": "Simulation",
+      "start": "départ",
+      "momentum": "impulsion",
+      "width": "largeur",
+      "frequency": "fréquence",
+      "noParams": "Aucun paramètre réglable.",
+      "isCoherent": "<b>État cohérent.</b> La forme est conservée ; <product></product> reste à <bound></bound>.",
+      "setCoherent": "Prendre <sigma></sigma> = {value} pour l'<b>état cohérent</b>",
+      "leaking": "Le paquet atteint le bord de la grille de calcul ({pct} % de <density></density>). Le propagateur est périodique : ces valeurs ne sont plus fiables. Réduisez <tmax></tmax> ou l'énergie de départ.",
+      "grid": "calculé sur {solved} points · {drawn} tracés",
+      "densityKey": "<density></density>, tracée au niveau <e></e>",
+      "classical": "classique"
+    }
   }
 }
