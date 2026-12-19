@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ModuleExplorer } from "@/components/ui/ModuleExplorer";
-import { STATPHYS_MODULES } from "@/lib/statphys-modules";
+import { CoursePlan } from "@/components/ui/CoursePlan";
+import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/metadata";
 
 export default async function StatphysIndexPage({
@@ -15,23 +15,7 @@ export default async function StatphysIndexPage({
   setRequestLocale(locale);
   const t = await getTranslations("statphys");
 
-  // Tags are authored per module as one comma-separated string in
-  // messages/{locale}.json, so they translate alongside title and summary.
-  // Localizing here keeps the whole catalogue out of the client bundle.
-  const modules = STATPHYS_MODULES.map((slug, i) => ({
-    slug,
-    index: i + 1,
-    title: t(`modules.${slug}.title`),
-    summary: t(`modules.${slug}.summary`),
-    tags: t(`modules.${slug}.tags`)
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter(Boolean),
-  }));
-
-  const tags = [...new Set(modules.flatMap((m) => m.tags))].sort((a, b) =>
-    a.localeCompare(b, locale),
-  );
+  const tc = await getTranslations("course");
 
   return (
     <section className="animate-rise space-y-10">
@@ -46,21 +30,14 @@ export default async function StatphysIndexPage({
         <p className="text-sm leading-relaxed text-faint">
           {t("index.readingOrder")}
         </p>
+        <p className="text-sm">
+          <Link href="/start" className="font-medium text-accent hover:underline">
+            {tc("start.link")} →
+          </Link>
+        </p>
       </header>
 
-      <ModuleExplorer
-        domain="statphys"
-        modules={modules}
-        tags={tags}
-        labels={{
-          search: t("index.searchPlaceholder"),
-          filter: t("index.filterLabel"),
-          clear: t("index.clearFilters"),
-          shown: t("index.shownLabel"),
-          empty: t("index.noResults"),
-          matchIn: t("index.matchIn"),
-        }}
-      />
+      <CoursePlan chapter="statphys" />
     </section>
   );
 }

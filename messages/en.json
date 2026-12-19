@@ -48,7 +48,7 @@
     "index": {
       "heading": "Quantum mechanics",
       "intro": "Eigenstates, wavepackets, and the geometry of solutions to the Schrödinger equation.",
-      "readingOrder": "The modules are numbered in a suggested reading order, but each one stands on its own — select tags to narrow the list.",
+      "readingOrder": "Modules are grouped in steps: each one only builds on modules from earlier steps, which are named under its card.",
       "searchPlaceholder": "Search modules…",
       "filterLabel": "Filter by tag",
       "clearFilters": "Clear",
@@ -113,7 +113,7 @@
     "index": {
       "heading": "Statistical physics",
       "intro": "Partition functions summed exactly where that is possible, and sampled where it is not.",
-      "readingOrder": "The modules are numbered in a suggested reading order — the first two sum the states exactly, the last two sample them. Select tags to narrow the list.",
+      "readingOrder": "Modules are grouped in steps: each one only builds on modules from earlier steps. The first two sum the states exactly, the last two sample them.",
       "searchPlaceholder": "Search modules…",
       "filterLabel": "Filter by tag",
       "clearFilters": "Clear",
@@ -291,6 +291,19 @@
     "theoryHide": "hide",
     "pitfall": "Common mistake",
     "bridge": "What this page prepares",
-    "next": "Next page: {title}"
+    "next": "Next page: {title}",
+    "plan": {
+      "label": "Chapter plan",
+      "step": "Step {n}",
+      "startHere": "start here",
+      "after": "After:"
+    },
+    "start": {
+      "link": "Where to start?",
+      "title": "Where to start",
+      "intro": "Two reading paths, depending on what you already know. Every module also lists its own prerequisites, and each chapter's plan shows them all.",
+      "assumes": "Assumes you know:",
+      "fullPlans": "Full chapter plans:"
+    }
   }
 }

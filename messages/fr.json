@@ -48,7 +48,7 @@
     "index": {
       "heading": "Mécanique quantique",
       "intro": "États propres, paquets d'ondes et géométrie des solutions de l'équation de Schrödinger.",
-      "readingOrder": "Les modules sont numérotés dans un ordre de lecture conseillé, mais chacun se suffit à lui-même — sélectionnez des tags pour filtrer la liste.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes, indiqués sous sa carte.",
       "searchPlaceholder": "Rechercher un module…",
       "filterLabel": "Filtrer par tag",
       "clearFilters": "Réinitialiser",
@@ -113,7 +113,7 @@
     "index": {
       "heading": "Physique statistique",
       "intro": "Des fonctions de partition sommées exactement quand c'est possible, échantillonnées quand ça ne l'est pas.",
-      "readingOrder": "Les modules sont numérotés dans un ordre de lecture conseillé — les deux premiers somment les états exactement, les deux derniers les échantillonnent. Sélectionnez des tags pour filtrer la liste.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes. Les deux premiers somment les états exactement, les deux derniers les échantillonnent.",
       "searchPlaceholder": "Rechercher un module…",
       "filterLabel": "Filtrer par tag",
       "clearFilters": "Réinitialiser",
@@ -291,6 +291,19 @@
     "theoryHide": "replier",
     "pitfall": "Erreur classique",
     "bridge": "Ce que cette page prépare",
-    "next": "Page suivante : {title}"
+    "next": "Page suivante : {title}",
+    "plan": {
+      "label": "Plan du chapitre",
+      "step": "Étape {n}",
+      "startHere": "point de départ",
+      "after": "Après :"
+    },
+    "start": {
+      "link": "Par où commencer ?",
+      "title": "Par où commencer",
+      "intro": "Deux parcours, selon ce que vous savez déjà. Chaque module indique aussi ses propres prérequis, et le plan de chaque chapitre les montre tous.",
+      "assumes": "Suppose connus :",
+      "fullPlans": "Plans complets des chapitres :"
+    }
   }
 }

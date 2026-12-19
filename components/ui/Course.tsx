@@ -14,15 +14,36 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { RichText } from "@/components/ui/RichText";
-import { coursePage } from "@/lib/course";
+import {
+  REQUIRES,
+  TEMPLATE_PAGES,
+  chapterOf,
+  slugOf,
+  type ModuleId,
+} from "@/lib/course";
 
 type Locale = "en" | "fr";
+
+/** A link to a module, titled in the reader's language. */
+export function ModuleLink({ id, className }: { id: ModuleId; className?: string }) {
+  const t = useTranslations();
+  return (
+    <Link
+      href={`/${chapterOf(id)}/${slugOf(id)}` as never}
+      className={className ?? "text-accent hover:underline"}
+    >
+      {t(`${chapterOf(id)}.modules.${slugOf(id)}.title`)}
+    </Link>
+  );
+}
 
 export function Prerequisites({ module }: { module: string }) {
   const t = useTranslations();
   const locale = (useLocale() === "fr" ? "fr" : "en") as Locale;
-  const page = coursePage(module);
-  if (!page || (page.requires.length === 0 && page.background.length === 0)) return null;
+  const id = `qm/${module}` as ModuleId;
+  const requires = REQUIRES[id] ?? [];
+  const background = TEMPLATE_PAGES[id]?.background ?? [];
+  if (requires.length === 0 && background.length === 0) return null;
 
   return (
     <aside
@@ -31,14 +52,12 @@ export function Prerequisites({ module }: { module: string }) {
     >
       <h3 className="text-base font-semibold text-foreground">{t("course.prerequisites")}</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-muted marker:text-muted">
-        {page.requires.map((slug) => (
-          <li key={slug}>
-            <Link href={`/qm/${slug}`} className="text-accent hover:underline">
-              {t(`qm.modules.${slug}.title`)}
-            </Link>
+        {requires.map((r) => (
+          <li key={r}>
+            <ModuleLink id={r} />
           </li>
         ))}
-        {page.background.map((item, i) => (
+        {background.map((item, i) => (
           <li key={i}>
             <RichText>{item[locale]}</RichText>
           </li>
@@ -85,7 +104,7 @@ export function Pitfall({ children }: { children: ReactNode }) {
 
 export function Bridge({ module, children }: { module: string; children: ReactNode }) {
   const t = useTranslations();
-  const next = coursePage(module)?.next ?? null;
+  const next = TEMPLATE_PAGES[`qm/${module}` as ModuleId]?.next ?? null;
   return (
     <aside
       aria-label={t("course.bridge")}
@@ -95,8 +114,11 @@ export function Bridge({ module, children }: { module: string; children: ReactNo
       {children}
       {next && (
         <p className="not-prose mb-3 text-sm">
-          <Link href={`/qm/${next}`} className="font-semibold text-accent hover:underline">
-            {t("course.next", { title: t(`qm.modules.${next}.title`) })} →
+          <Link
+            href={`/${chapterOf(next)}/${slugOf(next)}` as never}
+            className="font-semibold text-accent hover:underline"
+          >
+            {t("course.next", { title: t(`${chapterOf(next)}.modules.${slugOf(next)}.title`) })} →
           </Link>
         </p>
       )}
