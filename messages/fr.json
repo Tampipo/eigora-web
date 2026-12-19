@@ -249,7 +249,17 @@
     "next": "Question suivante",
     "finish": "Voir mon score",
     "progress": "Question {n} sur {total}",
-    "final": "Score : {right} / {total}"
+    "final": "Score : {right} / {total}",
+    "hint": "Indice {n}/{total} :",
+    "showHint": "Indice {n}/{total}",
+    "yourAnswer": "Votre réponse",
+    "check": "Vérifier",
+    "invalidNumber": "Entrez un nombre, par exemple 0,25.",
+    "expected": "Réponse attendue : {value} (à ±{tolerance} près).",
+    "toSimulation": "Aller à la simulation",
+    "checkSettings": "Vérifier mes réglages",
+    "giveUp": "Voir la solution",
+    "needRun": "Ces réglages n'ont pas encore tourné : attendez la fin de la simulation, puis vérifiez."
   },
   "barrierSim": {
     "reflected": "réfléchi",
@@ -274,5 +284,13 @@
     "canvasLabel": "Densité de probabilité d'un paquet d'ondes diffusé par une barrière rectangulaire",
     "running": "simulation en cours",
     "description": "Un paquet d'ondes gaussien d'énergie centrale E(k0) = {E} et de largeur sigma = {sigma} arrive sur une barrière de hauteur V0 = {V0} et de largeur a = {a}. Sa densité de probabilité se sépare en un lobe réfléchi à gauche et un lobe transmis à droite. Transmission de l'onde plane à E(k0) : {plane}. Transmission moyennée sur le paquet : {packet}. Fraction transmise mesurée : {measured}."
+  },
+  "course": {
+    "prerequisites": "Prérequis",
+    "theoryShow": "déplier",
+    "theoryHide": "replier",
+    "pitfall": "Erreur classique",
+    "bridge": "Ce que cette page prépare",
+    "next": "Page suivante : {title}"
   }
 }

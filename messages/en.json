@@ -249,7 +249,17 @@
     "next": "Next question",
     "finish": "See my score",
     "progress": "Question {n} of {total}",
-    "final": "Score: {right} / {total}"
+    "final": "Score: {right} / {total}",
+    "hint": "Hint {n}/{total}:",
+    "showHint": "Hint {n}/{total}",
+    "yourAnswer": "Your answer",
+    "check": "Check",
+    "invalidNumber": "Enter a number, e.g. 0.25.",
+    "expected": "Expected answer: {value} (within ±{tolerance}).",
+    "toSimulation": "Go to the simulation",
+    "checkSettings": "Check my settings",
+    "giveUp": "Show the solution",
+    "needRun": "These settings have not run yet: wait for the simulation to finish, then check."
   },
   "barrierSim": {
     "reflected": "reflected",
@@ -274,5 +284,13 @@
     "canvasLabel": "Probability density of a wavepacket scattering off a rectangular barrier",
     "running": "still running",
     "description": "A Gaussian wavepacket with centre energy E(k0) = {E} and width sigma = {sigma} hits a barrier of height V0 = {V0} and width a = {a}. Its probability density splits into a reflected lobe on the left and a transmitted lobe on the right. Plane-wave transmission at E(k0): {plane}. Transmission averaged over the packet: {packet}. Measured transmitted fraction: {measured}."
+  },
+  "course": {
+    "prerequisites": "Prerequisites",
+    "theoryShow": "show",
+    "theoryHide": "hide",
+    "pitfall": "Common mistake",
+    "bridge": "What this page prepares",
+    "next": "Next page: {title}"
   }
 }

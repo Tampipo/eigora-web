@@ -15,6 +15,7 @@ import {
   sanitizeKnob,
   type BarrierKnobs,
 } from "@/lib/barrier-run";
+import { publishBarrierResult } from "@/lib/barrier-results";
 import { useDebouncedValue } from "@/lib/use-debounced";
 import { useEvolveRun } from "@/lib/use-evolve-run";
 
@@ -108,7 +109,10 @@ export function BarrierScattering({
   };
 
   return (
-    <figure className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card">
+    <figure
+      id="barrier-simulation"
+      className="not-prose my-10 scroll-mt-20 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card"
+    >
       <BarrierScatteringRun
         key={`${replays}:${JSON.stringify(debounced)}`}
         knobs={debounced}
@@ -308,6 +312,13 @@ function BarrierScatteringRun({
   // The API names this field mean_energy_transmission, but it is T at the
   // single energy E(k0) = k0^2/2 -- not T(<E>), and not an average.
   const planeT = metadata?.mean_energy_transmission ?? null;
+
+  // Hand the finished run to the slider tasks on the page (once per run).
+  const measuredT = isFinished && fractions ? fractions.transmitted : null;
+  useEffect(() => {
+    if (measuredT === null) return;
+    publishBarrierResult({ knobs, planeT, packetT, measuredT });
+  }, [measuredT, knobs, planeT, packetT]);
 
   const description = t("description", {
     E: knobs.E,

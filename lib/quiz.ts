@@ -12,16 +12,62 @@ export interface McqChoice {
   correct?: true;
 }
 
-export interface McqQuestion {
+interface ExerciseBase {
   /** Stable id: seeds the shuffle, so changing it reorders the choices. */
   id: string;
   /** Where the question comes from, e.g. "mnemo#549". Never displayed. */
   source?: string;
   statement: Localized;
-  /** Exactly one choice carries `correct`. */
-  choices: McqChoice[];
   /** Worked answer, hidden until the reader asks for it. */
   explanation: Localized;
+  /** Up to three hints, revealed one at a time before answering. */
+  hints?: Localized[];
+}
+
+export interface McqQuestion extends ExerciseBase {
+  kind?: "mcq";
+  /** Exactly one choice carries `correct`. */
+  choices: McqChoice[];
+}
+
+export interface NumericQuestion extends ExerciseBase {
+  kind: "numeric";
+  answer: number;
+  /** Accepted absolute deviation from `answer`. */
+  tolerance: number;
+}
+
+/** What a slider task can test: the knobs, and the figures of the last run. */
+export type SliderQuantity =
+  | "E"
+  | "V0"
+  | "a"
+  | "sigma"
+  | "ratio" // E(k0) / V0
+  | "planeT" // T(E(k0)), plane wave
+  | "packetT"; // <T(E)>, averaged over the packet
+
+export interface SliderCondition {
+  quantity: SliderQuantity;
+  op: "<" | ">";
+  value: number;
+}
+
+/**
+ * "Set the sliders to get X": checked against the settings in the page URL
+ * (which the barrier simulation keeps up to date) and, for computed
+ * quantities, against the simulation's last finished run with those settings.
+ */
+export interface SliderTask extends ExerciseBase {
+  kind: "slider";
+  sim: "barrier";
+  conditions: SliderCondition[];
+}
+
+export type Exercise = McqQuestion | NumericQuestion | SliderTask;
+
+export function isMcq(e: Exercise): e is McqQuestion {
+  return e.kind === undefined || e.kind === "mcq";
 }
 
 export interface PageQuiz {
@@ -29,7 +75,7 @@ export interface PageQuiz {
   entry: McqQuestion[];
   /** Asked before the simulation, to commit to a prediction. */
   trap: McqQuestion | null;
-  exercises: McqQuestion[];
+  exercises: Exercise[];
 }
 
 export type QuizPart = keyof PageQuiz;
