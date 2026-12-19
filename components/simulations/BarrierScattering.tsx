@@ -186,7 +186,7 @@ function BarrierScatteringRun({
           )}
           {predicted !== null && (
             <span className="inline-flex items-baseline gap-1">
-              <Tex>{`\\langle T\\rangle`}</Tex> (energy-averaged) ={" "}
+              <Tex>{`\\langle T(E)\\rangle`}</Tex> (packet-averaged) ={" "}
               <span className="font-mono text-foreground">{predicted.toFixed(3)}</span>
             </span>
           )}

@@ -59,8 +59,14 @@ $$
       <Tex>{`\\Delta k \\approx 0.5`}</Tex> scattering off the barrier above.
       Both sides share one vertical scale, so the transmitted lobe really is
       about a quarter of the incident packet. The measured fraction converges
-      to the energy-averaged prediction, well above{" "}
-      <Tex>{`T(E(k_0)) \\approx 0.192`}</Tex>.
+      to the transmission averaged over the packet,{" "}
+      <Tex>{`\\langle T(E)\\rangle`}</Tex>, well above{" "}
+      <Tex>{`T(E(k_0)) \\approx 0.192`}</Tex>. Nor is it{" "}
+      <Tex>{`T(\\langle E\\rangle)`}</Tex>: since{" "}
+      <Tex>{`E \\propto k^2`}</Tex>,{" "}
+      <Tex>{`\\langle E\\rangle \\neq E(\\langle k\\rangle)`}</Tex>, and
+      averaging T over the energies is not the same as evaluating T at one
+      averaged energy.
     </>
   }
 />
