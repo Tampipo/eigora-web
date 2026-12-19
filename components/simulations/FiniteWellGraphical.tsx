@@ -140,7 +140,7 @@ export function FiniteWellGraphical({
               // lifts it off the y axis.
               xaxis: { ...axis("X = ka", M), constrain: "domain" as const },
               yaxis: {
-                ...axis("Y = βa", M),
+                ...axis("Y = κa", M),
                 scaleanchor: "x" as const,
                 scaleratio: 1,
                 constrain: "domain" as const,

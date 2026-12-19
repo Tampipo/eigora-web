@@ -16,7 +16,7 @@ Prenons le puits $V(x) = -V_0$ pour $|x| < a$ et $0$ ailleurs, et cherchons un �
 
 $$
 k = \frac{\sqrt{2m(E + V_0)}}{\hbar} \quad (\text{intérieur}), \qquad
-\beta = \frac{\sqrt{-2mE}}{\hbar} \quad (\text{extérieur})
+\kappa = \frac{\sqrt{-2mE}}{\hbar} \quad (\text{extérieur})
 $$
 
 Le puits est symétrique par rapport à l'origine, donc $V(-x) = V(x)$ et le hamiltonien commute avec l'opérateur de parité. On peut les diagonaliser simultanément : tout état lié peut donc être choisi **pair** ou **impair** — il n'y a pas de troisième possibilité, ni d'état mélangeant les deux. À l'intérieur du puits, cela fixe entièrement la forme : $\cos kx$ pour les états pairs, $\sin kx$ pour les impairs.
@@ -24,12 +24,12 @@ Le puits est symétrique par rapport à l'origine, donc $V(-x) = V(x)$ et le ham
 Imposer que $\psi$ et $\psi'$ se raccordent en $x = a$ — de façon équivalente, que $\psi'/\psi$ se raccorde, ce qui élimine les amplitudes inconnues — donne une condition par famille :
 
 $$
-\beta = k\tan(ka) \quad (\text{pair}), \qquad \beta = -k\cot(ka) \quad (\text{impair})
+\kappa = k\tan(ka) \quad (\text{pair}), \qquad \kappa = -k\cot(ka) \quad (\text{impair})
 $$
 
 ### Un cercle pour les contenir tous
 
-Ces équations sont transcendantes : aucune manipulation ne les résout en $E$. Mais poser $X = ka$ et $Y = \beta a$ les rend traçables, et fournit une relation supplémentaire gratuitement. Les définitions de $k$ et $\beta$ ci-dessus donnent $k^2 + \beta^2 = 2mV_0/\hbar^2$ indépendamment de $E$, donc
+Ces équations sont transcendantes : aucune manipulation ne les résout en $E$. Mais poser $X = ka$ et $Y = \kappa a$ les rend traçables, et fournit une relation supplémentaire gratuitement. Les définitions de $k$ et $\kappa$ ci-dessus donnent $k^2 + \kappa^2 = 2mV_0/\hbar^2$ indépendamment de $E$, donc
 
 $$
 X^2 + Y^2 = R^2, \qquad R^2 = \frac{2mV_0a^2}{\hbar^2}
@@ -50,7 +50,7 @@ Un état lié est une intersection. Faites varier $R$ ci-dessous et regardez le 
       Les conditions de raccordement (courbes pleines) face au cercle{" "}
       <Tex>{`X^2 + Y^2 = R^2`}</Tex>. Les courbes sont la prédiction ; les
       points sont les états renvoyés par le solveur numérique, placés en{" "}
-      <Tex>{`X = ka`}</Tex> et <Tex>{`Y = \\beta a`}</Tex> à partir de leurs
+      <Tex>{`X = ka`}</Tex> et <Tex>{`Y = \\kappa a`}</Tex> à partir de leurs
       énergies résolues. Les branches bleues sont paires, les oranges
       impaires — elles alternent, chacune quittant l'axe en{" "}
       <Tex>{`X = n\\pi/2`}</Tex>.
@@ -72,7 +72,7 @@ Deux conséquences méritent d'être énoncées clairement.
 
 **Le premier état impair exige $R > \pi/2$.** Les états impairs ne naissent pas en même temps que les pairs. Une fonction d'onde impaire doit s'annuler au centre, ce qui coûte de la courbure donc de l'énergie, et un puits trop faible ne peut pas payer. C'est pourquoi la parité alterne strictement à mesure que les états apparaissent : pair, impair, pair, impair.
 
-Placez $R$ juste au-dessus d'un seuil et la figure annoncera parfois un état de moins que $N$. Ce n'est pas une erreur d'arrondi. Un état qui naît à un seuil a $Y \to 0$, donc sa longueur de décroissance $1/\beta = a/Y$ diverge : il est lié, mais étalé sur des centaines de largeurs de puits. Le solveur numérique travaille dans une boîte finie, et dès que la queue dépasse la boîte, l'état n'y tient plus. La construction et le solveur divergent précisément là où « lié » cesse d'être une description utile.
+Placez $R$ juste au-dessus d'un seuil et la figure annoncera parfois un état de moins que $N$. Ce n'est pas une erreur d'arrondi. Un état qui naît à un seuil a $Y \to 0$, donc sa longueur de décroissance $1/\kappa = a/Y$ diverge : il est lié, mais étalé sur des centaines de largeurs de puits. Le solveur numérique travaille dans une boîte finie, et dès que la queue dépasse la boîte, l'état n'y tient plus. La construction et le solveur divergent précisément là où « lié » cesse d'être une description utile.
 
 ### Les états eux-mêmes
 
@@ -83,7 +83,7 @@ La construction donne les énergies ; les fonctions d'onde en découlent. Chaque
   caption="Tous les états liés du puits à la fois, issus du solveur numérique, chacun tracé sur son propre niveau d'énergie. Les courbes pleines sont paires, les tiretées impaires, et les traits verticaux marquent les bords du puits — chaque état se prolonge visiblement au-delà, dans la région interdite."
 />
 
-Deux traits n'ont aucun équivalent dans le puits infini. Les fonctions d'onde ne s'arrêtent pas aux parois : chacune décroît à l'extérieur en $e^{-\beta|x|}$, sur une longueur $1/\beta = a/Y$. Et cette fuite n'est pas uniforme le long de l'échelle — plus un état est *bas*, plus son $Y$ est grand et plus il est retenu, tandis que l'état le plus haut, à peine lié, peut avoir une fraction substantielle de sa probabilité entièrement hors du puits. Abaissez $R$ vers un seuil et regardez l'état le plus haut s'étaler puis se détacher.
+Deux traits n'ont aucun équivalent dans le puits infini. Les fonctions d'onde ne s'arrêtent pas aux parois : chacune décroît à l'extérieur en $e^{-\kappa|x|}$, sur une longueur $1/\kappa = a/Y$. Et cette fuite n'est pas uniforme le long de l'échelle — plus un état est *bas*, plus son $Y$ est grand et plus il est retenu, tandis que l'état le plus haut, à peine lié, peut avoir une fraction substantielle de sa probabilité entièrement hors du puits. Abaissez $R$ vers un seuil et regardez l'état le plus haut s'étaler puis se détacher.
 
 <Theory title="Retrouver le puits infini (limite $R \to \infty$)">
 
