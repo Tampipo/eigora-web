@@ -401,7 +401,8 @@
       "freshChain": "Tout changement relance une chaîne neuve : une chaîne de Markov porte sa température dans chaque échantillon déjà tiré, il n'y a rien à réutiliser.",
       "ordered": "ordonné — un domaine l'emporte",
       "disordered": "désordonné — aucun domaine ne survit",
-      "critical": "critique — des domaines à toutes les échelles"
+      "critical": "critique — des domaines à toutes les échelles",
+      "sweeps": "balayages"
     },
     "ensemble": {
       "hint": {
@@ -436,6 +437,46 @@
       "microstates": "{count, number} micro-états",
       "peak": "pic",
       "at": "à"
+    },
+    "coex": {
+      "pressure": "pression de sublimation",
+      "line": "droite",
+      "clapeyron": "Clausius–Clapeyron : la pente est la chaleur latente",
+      "einstein": "température d'Einstein",
+      "cohesion": "énergie de cohésion",
+      "mass": "masse atomique",
+      "note": "Valeurs par défaut : l'argon. La masse ne change que le préfacteur — elle entre par la longueur d'onde thermique, jamais dans l'exponentielle — la courbe monte ou descend donc sans changer de pente.",
+      "exact": "exact",
+      "fitted": "pente ajustée",
+      "vs": "contre",
+      "measured": "{value} mesurés",
+      "solid": "solide",
+      "gas": "gaz",
+      "models": "solide : cristal d'Einstein · gaz : parfait"
+    },
+    "gas": {
+      "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitales",
+      "live": "une chaîne, en direct",
+      "sweepMode": "balayage convergé",
+      "fdExact": "Fermi–Dirac, μ exact",
+      "beExact": "Bose–Einstein, μ exact",
+      "sampled": "échantillonné",
+      "occupation": "occupation moyenne par orbitale — {samples} échantillons",
+      "burning": "Thermalisation…",
+      "fittedChain": "ajusté sur la chaîne",
+      "exactSolve": "résolution exacte",
+      "muVsT": "potentiel chimique en fonction de la température",
+      "muVsN": "potentiel chimique en fonction du nombre de particules",
+      "sweepNote": "{count} chaînes indépendantes, chacune menée à convergence dans son propre processus. Compter quelques secondes ; la vue en direct, elle, répond immédiatement.",
+      "running": "Calcul…",
+      "runSweep": "Lancer le balayage",
+      "spinNote": "Un spin demi-entier donne des fermions, un spin entier des bosons — c'est le théorème spin-statistique qui tranche — et <states></states> états par orbitale.",
+      "spin": "spin",
+      "particles": "particules",
+      "box": "côté de la boîte",
+      "vary": "faire varier",
+      "exact": "exact",
+      "fitted": "ajusté"
     }
   }
 }

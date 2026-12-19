@@ -10,6 +10,7 @@ import { Tex } from "@/components/ui/Tex";
 import { useCoexistence } from "@/lib/use-statphys";
 import type { CoexistenceRequest } from "@/lib/api/schemas";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -41,6 +42,7 @@ export function PhaseCoexistence({
   caption,
 }: PhaseCoexistenceProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [omega, setOmega] = useState(90);
   const [cohesion, setCohesion] = useState(1066);
   const [mass, setMass] = useState(39.948);
@@ -95,9 +97,9 @@ export function PhaseCoexistence({
   return (
     <figure className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-border px-4 py-2.5 text-[11px] text-muted">
-        <Tex className="normal-case">{`\\mu_{\\text{solid}}(T) = \\mu_{\\text{gas}}(T, P)`}</Tex>
+        <Tex className="normal-case">{`\\mu_{\\text{${t("coex.solid")}}}(T) = \\mu_{\\text{${t("coex.gas")}}}(T, P)`}</Tex>
         <span className="text-border">·</span>
-        <span className="text-faint">solid: Einstein crystal · gas: ideal</span>
+        <span className="text-faint">{t("coex.models")}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_268px]">
@@ -120,7 +122,7 @@ export function PhaseCoexistence({
                   ]}
                   layout={baseLayout("coexistence-p", height, {
                     title: {
-                      text: "sublimation pressure",
+                      text: t("coex.pressure"),
                       font: { size: 10, color: COLORS.faint },
                       x: 0,
                       xanchor: "left",
@@ -155,14 +157,14 @@ export function PhaseCoexistence({
                       y: fit.line,
                       type: "scatter" as const,
                       mode: "lines" as const,
-                      name: "straight line",
+                      name: t("coex.line"),
                       line: { color: COLORS.reference, width: 1.2, dash: "dot" },
                       hoverinfo: "skip" as const,
                     },
                   ]}
                   layout={baseLayout("coexistence-log", height, {
                     title: {
-                      text: "Clausius–Clapeyron: the slope is the latent heat",
+                      text: t("coex.clapeyron"),
                       font: { size: 10, color: COLORS.faint },
                       x: 0,
                       xanchor: "left",
@@ -182,7 +184,7 @@ export function PhaseCoexistence({
           {!data && !error && (
             <div className="flex h-full min-h-[240px] items-center justify-center text-sm text-muted">
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Solving…
+                <Spinner /> {t("solving")}
               </span>
             </div>
           )}
@@ -197,7 +199,7 @@ export function PhaseCoexistence({
           <div className="space-y-3.5">
             <Slider
               label={<Tex>{`\\hbar\\omega/k_B`}</Tex>}
-              hint={<Tex>{`\\text{Einstein temperature}`}</Tex>}
+              hint={t("coex.einstein")}
               value={omega}
               onChange={setOmega}
               min={30}
@@ -208,7 +210,7 @@ export function PhaseCoexistence({
             />
             <Slider
               label={<Tex>{`\\varepsilon_c/k_B`}</Tex>}
-              hint={<Tex>{`\\text{cohesion energy}`}</Tex>}
+              hint={t("coex.cohesion")}
               value={cohesion}
               onChange={setCohesion}
               min={400}
@@ -219,7 +221,7 @@ export function PhaseCoexistence({
             />
             <Slider
               label={<Tex>{`m`}</Tex>}
-              hint={<Tex>{`\\text{atomic mass}`}</Tex>}
+              hint={t("coex.mass")}
               value={mass}
               onChange={setMass}
               min={4}
@@ -229,9 +231,7 @@ export function PhaseCoexistence({
               format={(v) => fx(v, 1)}
             />
             <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-faint">
-              Defaults are argon. The mass moves the prefactor only — it enters
-              through the thermal wavelength, never through the exponent — so
-              the curve shifts up or down without changing its slope.
+              {t("coex.note")}
             </p>
           </div>
         </div>
@@ -239,12 +239,12 @@ export function PhaseCoexistence({
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border bg-surface/40 px-4 py-2 text-xs text-muted">
         <span className="font-mono tabular-nums">
-          exact{" "}
+          {t("coex.exact")}{" "}
           <span className="text-foreground">
             {data ? `${fx(data.latent_heat, 1)} K` : "—"}
           </span>
           <span className="mx-2 text-border">·</span>
-          fitted slope{" "}
+          {t("coex.fitted")}{" "}
           <span className="text-foreground">
             {fit ? `${fx(fit.measured, 1)} K` : "—"}
           </span>
@@ -253,8 +253,8 @@ export function PhaseCoexistence({
           {perMole !== null && (
             <>
               <span className="text-foreground">{fx(perMole, 2)} kJ/mol</span>
-              <span className="text-border">vs</span>
-              <span>{ARGON_REFERENCE} measured</span>
+              <span className="text-border">{t("coex.vs")}</span>
+              <span>{t("coex.measured", { value: fx(ARGON_REFERENCE, 2) })}</span>
             </>
           )}
           {loading && <Spinner />}

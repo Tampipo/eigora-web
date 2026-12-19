@@ -401,7 +401,8 @@
       "freshChain": "Changing anything starts a fresh chain — a Markov chain carries its temperature in every sample it has already taken, so there is nothing to reuse.",
       "ordered": "ordered — one domain wins",
       "disordered": "disordered — no domain survives",
-      "critical": "critical — domains on every scale"
+      "critical": "critical — domains on every scale",
+      "sweeps": "sweeps"
     },
     "ensemble": {
       "hint": {
@@ -436,6 +437,46 @@
       "microstates": "{count, number} microstates",
       "peak": "peak",
       "at": "at"
+    },
+    "coex": {
+      "pressure": "sublimation pressure",
+      "line": "straight line",
+      "clapeyron": "Clausius–Clapeyron: the slope is the latent heat",
+      "einstein": "Einstein temperature",
+      "cohesion": "cohesion energy",
+      "mass": "atomic mass",
+      "note": "Defaults are argon. The mass moves the prefactor only — it enters through the thermal wavelength, never through the exponent — so the curve shifts up or down without changing its slope.",
+      "exact": "exact",
+      "fitted": "fitted slope",
+      "vs": "vs",
+      "measured": "{value} measured",
+      "solid": "solid",
+      "gas": "gas",
+      "models": "solid: Einstein crystal · gas: ideal"
+    },
+    "gas": {
+      "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitals",
+      "live": "one chain, live",
+      "sweepMode": "converged sweep",
+      "fdExact": "Fermi–Dirac, exact μ",
+      "beExact": "Bose–Einstein, exact μ",
+      "sampled": "sampled",
+      "occupation": "mean occupation per orbital — {samples} samples",
+      "burning": "Burning in…",
+      "fittedChain": "fitted from the chain",
+      "exactSolve": "exact solve",
+      "muVsT": "chemical potential against temperature",
+      "muVsN": "chemical potential against particle number",
+      "sweepNote": "{count} independent chains, each run to convergence and each in its own process. Takes a few seconds — the streamed view is the one that responds instantly.",
+      "running": "Running…",
+      "runSweep": "Run the sweep",
+      "spinNote": "Half-integer gives fermions, integer bosons — the spin–statistics theorem doing the dispatch, and <states></states> states per orbital.",
+      "spin": "spin",
+      "particles": "particles",
+      "box": "box edge",
+      "vary": "vary",
+      "exact": "exact",
+      "fitted": "fitted"
     }
   }
 }

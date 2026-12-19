@@ -170,7 +170,7 @@ export function IsingLattice({
                   xanchor: "left",
                 },
                 margin: { t: 34, r: 46, b: 44, l: 50 },
-                xaxis: axis("sweeps"),
+                xaxis: axis(t("ising.sweeps")),
                 // |m| is bounded by construction, so pinning it says whether
                 // the lattice ordered rather than merely that it moved.
                 yaxis: axis("|m|", { range: [0, 1.02] }),
