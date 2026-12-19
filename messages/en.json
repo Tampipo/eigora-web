@@ -250,5 +250,29 @@
     "finish": "See my score",
     "progress": "Question {n} of {total}",
     "final": "Score: {right} / {total}"
+  },
+  "barrierSim": {
+    "reflected": "reflected",
+    "transmitted": "transmitted",
+    "replay": "Replay",
+    "connecting": "Connecting…",
+    "failed": "Evolution failed",
+    "planeWave": "plane wave",
+    "packetAveraged": "averaged over the packet",
+    "measured": "measured",
+    "hint": {
+      "E": "energy at the packet centre",
+      "V0": "barrier height",
+      "a": "barrier width",
+      "sigma": "packet width"
+    },
+    "below": "below the barrier",
+    "above": "above the barrier",
+    "reset": "Reset",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "canvasLabel": "Probability density of a wavepacket scattering off a rectangular barrier",
+    "running": "still running",
+    "description": "A Gaussian wavepacket with centre energy E(k0) = {E} and width sigma = {sigma} hits a barrier of height V0 = {V0} and width a = {a}. Its probability density splits into a reflected lobe on the left and a transmitted lobe on the right. Plane-wave transmission at E(k0): {plane}. Transmission averaged over the packet: {packet}. Measured transmitted fraction: {measured}."
   }
 }

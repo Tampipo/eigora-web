@@ -3,60 +3,218 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
-import type { GridSchema } from "@/lib/api/schemas";
-import type { Wavepacket } from "@/lib/ws";
 import { Tex } from "@/components/ui/Tex";
+import { Slider } from "@/components/ui/Slider";
+import {
+  BARRIER_DEFAULTS,
+  BARRIER_RANGES,
+  barrierRun,
+  sanitizeKnob,
+  type BarrierKnobs,
+} from "@/lib/barrier-run";
+import { useDebouncedValue } from "@/lib/use-debounced";
 import { useEvolveRun } from "@/lib/use-evolve-run";
 
 export interface BarrierScatteringProps {
-  params?: { height: number; width: number; x0?: number };
-  wavepacket?: Wavepacket;
-  tMax?: number;
-  dt?: number;
+  /** Starting knobs; anything left out comes from BARRIER_DEFAULTS. */
+  initial?: Partial<BarrierKnobs>;
+  /** Show the sliders. */
+  controls?: boolean;
+  /**
+   * Read the knobs from the page URL (?E=&V0=&a=&sigma=) and write them back
+   * as they change, so a setting can be shared as a link.
+   */
+  syncUrl?: boolean;
   nFrames?: number;
-  grid?: GridSchema;
   height?: number;
   caption?: ReactNode;
 }
 
-export function BarrierScattering(props: BarrierScatteringProps) {
-  const [runKey, setRunKey] = useState(0);
+const KEYS = ["E", "V0", "a", "sigma"] as const;
+// Playback length, whatever the simulated time: tMax now ranges from about 6
+// to 26 depending on the knobs, too wide a spread to play in real time.
+const PLAYBACK_MS = 7000;
+
+export function BarrierScattering({
+  initial,
+  controls = true,
+  syncUrl = true,
+  nFrames = 110,
+  height = 320,
+  caption,
+}: BarrierScatteringProps) {
+  const t = useTranslations("barrierSim");
+  const defaults = useMemo<BarrierKnobs>(
+    () => ({ ...BARRIER_DEFAULTS, ...initial }),
+    // The MDX passes a fresh object literal on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [JSON.stringify(initial ?? {})],
+  );
+  const [knobs, setKnobs] = useState<BarrierKnobs>(defaults);
+  const [replays, setReplays] = useState(0);
+  const [copied, setCopied] = useState(false);
+  // Only write to the URL once the reader has moved something: a plain visit
+  // keeps a clean address.
+  const touched = useRef(false);
+
+  // Read the URL once, after hydration (the static HTML has the defaults).
+  useEffect(() => {
+    if (!syncUrl) return;
+    const sp = new URLSearchParams(window.location.search);
+    const next = { ...defaults };
+    let found = false;
+    for (const key of KEYS) {
+      const raw = sp.get(key);
+      if (raw === null) continue;
+      const value = Number(raw);
+      if (!Number.isFinite(value)) continue;
+      next[key] = sanitizeKnob(key, value);
+      found = true;
+    }
+    if (found) setKnobs(next);
+  }, [syncUrl, defaults]);
+
+  const debounced = useDebouncedValue(knobs, 400);
+
+  useEffect(() => {
+    if (!syncUrl || !touched.current) return;
+    window.history.replaceState(window.history.state, "", linkFor(debounced, defaults));
+  }, [debounced, defaults, syncUrl]);
+
+  const setKnob = (key: keyof BarrierKnobs) => (value: number) => {
+    touched.current = true;
+    setKnobs((k) => ({ ...k, [key]: value }));
+  };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(linkFor(knobs, null));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard refused (insecure context, permissions): the address bar
+      // already holds the link, so there is nothing else to do.
+    }
+  };
+
+  const hints: Record<keyof BarrierKnobs, { tex: string; hint: string }> = {
+    E: { tex: "E(k_0)", hint: t("hint.E") },
+    V0: { tex: "V_0", hint: t("hint.V0") },
+    a: { tex: "a", hint: t("hint.a") },
+    sigma: { tex: "\\sigma", hint: t("hint.sigma") },
+  };
+
   return (
-    <BarrierScatteringRun
-      key={runKey}
-      {...props}
-      onReplay={() => setRunKey((k) => k + 1)}
-    />
+    <figure className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card">
+      <BarrierScatteringRun
+        key={`${replays}:${JSON.stringify(debounced)}`}
+        knobs={debounced}
+        nFrames={nFrames}
+        height={height}
+        onReplay={() => setReplays((r) => r + 1)}
+      />
+
+      {controls && (
+        <div className="border-t border-border px-4 py-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+            {KEYS.map((key) => (
+              <Slider
+                key={key}
+                label={<Tex>{hints[key].tex}</Tex>}
+                hint={hints[key].hint}
+                value={knobs[key]}
+                onChange={setKnob(key)}
+                min={BARRIER_RANGES[key].min}
+                max={BARRIER_RANGES[key].max}
+                step={BARRIER_RANGES[key].step}
+              />
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
+            <span className="inline-flex items-baseline gap-1">
+              <Tex>{`E(k_0)/V_0`}</Tex> ={" "}
+              <span className="font-mono tabular-nums text-foreground">
+                {(knobs.E / knobs.V0).toFixed(2)}
+              </span>
+              <span>({knobs.E < knobs.V0 ? t("below") : t("above")})</span>
+            </span>
+            <span className="ml-auto flex gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  touched.current = true;
+                  setKnobs(defaults);
+                }}
+                className="rounded px-2 py-1 transition-colors hover:bg-surface hover:text-foreground"
+              >
+                {t("reset")}
+              </button>
+              {syncUrl && (
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  aria-live="polite"
+                  className="rounded px-2 py-1 transition-colors hover:bg-surface hover:text-foreground"
+                >
+                  {copied ? `✓ ${t("copied")}` : t("copyLink")}
+                </button>
+              )}
+            </span>
+          </div>
+        </div>
+      )}
+
+      {caption && (
+        <figcaption className="border-t border-border px-4 py-2 text-xs text-muted">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
+/** The current page with the knobs as query parameters; defaults are left out. */
+function linkFor(knobs: BarrierKnobs, defaults: BarrierKnobs | null): string {
+  const url = new URL(window.location.href);
+  const allDefault = defaults !== null && KEYS.every((k) => knobs[k] === defaults[k]);
+  for (const key of KEYS) {
+    if (allDefault) url.searchParams.delete(key);
+    else url.searchParams.set(key, String(knobs[key]));
+  }
+  return url.toString();
+}
+
 function BarrierScatteringRun({
-  params = { height: 5.0, width: 1.0, x0: 0.0 },
-  wavepacket = { x0: -8.0, k0: 2.0, sigma: 1.0 },
-  tMax = 9.0,
-  dt = 0.005,
-  nFrames = 110,
-  grid = { x_min: -30, x_max: 30, n_points: 2048 },
-  height = 320,
-  caption,
+  knobs,
+  nFrames,
+  height,
   onReplay,
-}: BarrierScatteringProps & { onReplay: () => void }) {
+}: {
+  knobs: BarrierKnobs;
+  nFrames: number;
+  height: number;
+  onReplay: () => void;
+}) {
+  const t = useTranslations("barrierSim");
+  const descriptionId = useId();
+  const run = useMemo(() => barrierRun(knobs), [knobs]);
   const { metadata, framesRef, bufferedCount, status, error } = useEvolveRun({
-    potential: { type: "barrier", params },
-    wavepacket,
-    tMax,
-    dt,
+    potential: { type: "barrier", params: run.params },
+    wavepacket: run.wavepacket,
+    tMax: run.tMax,
+    dt: run.dt,
     nFrames,
-    grid,
+    grid: run.grid,
   });
 
-  const xLeft = (params.x0 ?? 0) - params.width / 2;
-  const xRight = (params.x0 ?? 0) + params.width / 2;
+  const xLeft = -knobs.a / 2;
+  const xRight = knobs.a / 2;
 
-  // Precompute the index split points once the grid is known, so each frame
-  // only needs two trapezoidal sums instead of filtering the array.
+  // Index split points (barrier edges) and the drawn window, once per grid,
+  // so each frame only needs two trapezoidal sums.
   const bounds = useMemo(() => {
     if (!metadata) return null;
     const x = metadata.x;
@@ -64,21 +222,23 @@ function BarrierScatteringRun({
     while (leftIdx < x.length && x[leftIdx] < xLeft) leftIdx++;
     let rightIdx = x.length - 1;
     while (rightIdx >= 0 && x[rightIdx] > xRight) rightIdx--;
-    return { leftIdx, rightIdx };
-  }, [metadata, xLeft, xRight]);
+    let viewLo = 0;
+    while (viewLo < x.length - 1 && x[viewLo] < run.view[0]) viewLo++;
+    let viewHi = x.length - 1;
+    while (viewHi > 0 && x[viewHi] > run.view[1]) viewHi--;
+    return { leftIdx, rightIdx, viewLo, viewHi };
+  }, [metadata, xLeft, xRight, run.view]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [frameIdx, setFrameIdx] = useState(0);
-
-  useEffect(() => {
-    if (!metadata) return;
-    setFrameIdx(0);
-  }, [metadata]);
+  const labels = useMemo(
+    () => ({ reflected: t("reflected"), transmitted: t("transmitted") }),
+    [t],
+  );
 
   useEffect(() => {
     if (!metadata || bufferedCount === 0) return;
-    const frameDurationMs =
-      (metadata.t_max / Math.max(1, metadata.n_frames - 1)) * 1000;
+    const frameDurationMs = PLAYBACK_MS / Math.max(1, metadata.n_frames - 1);
     let last = performance.now();
     let rafId = 0;
 
@@ -102,24 +262,24 @@ function BarrierScatteringRun({
 
   useEffect(() => {
     if (!metadata || !bounds) return;
-    draw(canvasRef.current, metadata, framesRef.current, frameIdx, bounds);
-  }, [metadata, bounds, framesRef, frameIdx]);
+    draw(canvasRef.current, metadata, framesRef.current, frameIdx, bounds, labels);
+  }, [metadata, bounds, framesRef, frameIdx, labels]);
 
   // Latest draw inputs by ref so the ResizeObserver below can be created
   // once (on mount) instead of being torn down and recreated on every
   // animation tick -- ResizeObserver.observe() fires once immediately, so
   // depending on frameIdx meant a full resize-observer churn ~60 times/sec.
-  const latestRef = useRef({ metadata, bounds, frameIdx });
-  latestRef.current = { metadata, bounds, frameIdx };
+  const latestRef = useRef({ metadata, bounds, frameIdx, labels });
+  latestRef.current = { metadata, bounds, frameIdx, labels };
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const observer = new ResizeObserver(() => {
       sizeCanvas(canvas);
-      const { metadata, bounds, frameIdx } = latestRef.current;
+      const { metadata, bounds, frameIdx, labels } = latestRef.current;
       if (metadata && bounds) {
-        draw(canvas, metadata, framesRef.current, frameIdx, bounds);
+        draw(canvas, metadata, framesRef.current, frameIdx, bounds, labels);
       }
     });
     observer.observe(canvas);
@@ -129,93 +289,110 @@ function BarrierScatteringRun({
   }, []);
 
   const frame = framesRef.current[Math.min(frameIdx, framesRef.current.length - 1)];
+  // Fractions over the whole solver grid, not just the drawn window.
   const fractions =
-    frame && bounds
+    frame && bounds && metadata
       ? {
-          reflected: trapz(frame.probability_density, metadata!.x, 0, bounds.leftIdx),
+          reflected: trapz(frame.probability_density, metadata.x, 0, bounds.leftIdx),
           transmitted: trapz(
             frame.probability_density,
-            metadata!.x,
+            metadata.x,
             bounds.rightIdx,
-            metadata!.x.length - 1,
+            metadata.x.length - 1,
           ),
         }
       : null;
 
   const isFinished = status === "ready" && frameIdx >= bufferedCount - 1;
-  const predicted = metadata?.predicted_transmission ?? null;
-  const meanEnergyT = metadata?.mean_energy_transmission ?? null;
+  const packetT = metadata?.predicted_transmission ?? null;
+  // The API names this field mean_energy_transmission, but it is T at the
+  // single energy E(k0) = k0^2/2 -- not T(<E>), and not an average.
+  const planeT = metadata?.mean_energy_transmission ?? null;
+
+  const description = t("description", {
+    E: knobs.E,
+    V0: knobs.V0,
+    a: knobs.a,
+    sigma: knobs.sigma,
+    plane: planeT !== null ? planeT.toFixed(3) : "–",
+    packet: packetT !== null ? packetT.toFixed(3) : "–",
+    measured:
+      isFinished && fractions ? fractions.transmitted.toFixed(3) : t("running"),
+  });
 
   return (
-    <figure className="not-prose my-10 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card">
+    <>
       <div className="relative" style={{ height }}>
-        <canvas ref={canvasRef} className="block h-full w-full" />
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label={t("canvasLabel")}
+          aria-describedby={descriptionId}
+          className="block h-full w-full"
+        />
+        <p id={descriptionId} className="sr-only">
+          {description}
+        </p>
         {status === "connecting" && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted">
             <span className="inline-flex items-center gap-2">
-              <Spinner /> Connecting…
+              <Spinner /> {t("connecting")}
             </span>
           </div>
         )}
         {status === "error" && (
           <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-red-400">
-            {error?.message ?? "Evolution failed"}
+            {error?.message ?? t("failed")}
           </div>
         )}
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border bg-surface/40 px-4 py-3 text-xs">
-        <Readout label="reflected" color="rgb(255,170,110)" value={fractions?.reflected} />
-        <Readout label="transmitted" color="rgb(124,160,255)" value={fractions?.transmitted} />
+        <Readout label={t("reflected")} side="←" color="rgb(255,170,110)" value={fractions?.reflected} />
+        <Readout label={t("transmitted")} side="→" color="rgb(124,160,255)" value={fractions?.transmitted} />
         <button
           type="button"
           onClick={onReplay}
           className="ml-auto rounded px-2 py-1 text-muted transition-colors hover:bg-surface hover:text-foreground"
         >
-          ↻ Replay
+          ↻ {t("replay")}
         </button>
       </div>
 
-      {(meanEnergyT !== null || predicted !== null) && (
+      {(planeT !== null || packetT !== null) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-xs text-muted">
-          {meanEnergyT !== null && (
+          {planeT !== null && (
             <span className="inline-flex items-baseline gap-1">
-              <Tex>{`T(E(k_0))`}</Tex> ={" "}
-              <span className="font-mono text-foreground">{meanEnergyT.toFixed(3)}</span>
+              <Tex>{`T(E(k_0))`}</Tex> ({t("planeWave")}) ={" "}
+              <span className="font-mono text-foreground">{planeT.toFixed(3)}</span>
             </span>
           )}
-          {predicted !== null && (
+          {packetT !== null && (
             <span className="inline-flex items-baseline gap-1">
-              <Tex>{`\\langle T(E)\\rangle`}</Tex> (packet-averaged) ={" "}
-              <span className="font-mono text-foreground">{predicted.toFixed(3)}</span>
+              <Tex>{`\\langle T(E)\\rangle`}</Tex> ({t("packetAveraged")}) ={" "}
+              <span className="font-mono text-foreground">{packetT.toFixed(3)}</span>
             </span>
           )}
-          {isFinished && fractions && (
-            <span className="inline-flex items-baseline gap-1">
-              <Tex>{`T`}</Tex> (measured) ={" "}
-              <span className="font-mono text-foreground">
-                {fractions.transmitted.toFixed(3)}
-              </span>
+          <span className="inline-flex items-baseline gap-1">
+            <Tex>{`T`}</Tex> ({t("measured")}) ={" "}
+            <span className="font-mono text-foreground">
+              {isFinished && fractions ? fractions.transmitted.toFixed(3) : "…"}
             </span>
-          )}
+          </span>
         </div>
       )}
-
-      {caption && (
-        <figcaption className="border-t border-border px-4 py-2 text-xs text-muted">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
+    </>
   );
 }
 
 function Readout({
   label,
+  side,
   color,
   value,
 }: {
   label: string;
+  side: string;
   color: string;
   value?: number;
 }) {
@@ -226,6 +403,7 @@ function Readout({
         className="inline-block h-2 w-2 rounded-full"
         style={{ backgroundColor: color }}
       />
+      <span aria-hidden>{side}</span>
       {label} = <span className="text-foreground">{value !== undefined ? value.toFixed(3) : "–"}</span>
     </span>
   );
@@ -262,7 +440,8 @@ function draw(
   metadata: { x: number[] },
   frames: { probability_density: number[] }[],
   frameIdx: number,
-  bounds: { leftIdx: number; rightIdx: number },
+  bounds: { leftIdx: number; rightIdx: number; viewLo: number; viewHi: number },
+  labels: { reflected: string; transmitted: string },
 ) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -274,8 +453,9 @@ function draw(
   ctx.clearRect(0, 0, w, h);
 
   const x = metadata.x;
-  const xMin = x[0];
-  const xMax = x[x.length - 1];
+  const { viewLo, viewHi } = bounds;
+  const xMin = x[viewLo];
+  const xMax = x[viewHi];
   const xToPx = (v: number) => ((v - xMin) / (xMax - xMin)) * w;
   const xLeftPx = xToPx(x[bounds.leftIdx]);
   const xRightPx = xToPx(x[bounds.rightIdx]);
@@ -291,9 +471,9 @@ function draw(
   ctx.fillStyle = "rgba(200,205,215,0.55)";
   ctx.font = '600 10px var(--font-geist-mono), ui-monospace, monospace';
   ctx.textAlign = "left";
-  ctx.fillText("reflected", 8, 14);
+  ctx.fillText(`← ${labels.reflected}`, 8, 14);
   ctx.textAlign = "right";
-  ctx.fillText("transmitted", w - 8, 14);
+  ctx.fillText(`${labels.transmitted} →`, w - 8, 14);
 
   const frame = frames[Math.min(frameIdx, frames.length - 1)];
   if (!frame) return;
@@ -304,8 +484,7 @@ function draw(
 
   // One shared vertical scale across the whole grid, so the two sides are
   // directly comparable: the transmitted lobe really is a fraction of the
-  // reflected one. (The barrier is chosen thin enough that this fraction is
-  // clearly visible -- scaling each side independently would be a lie.)
+  // reflected one. Scaling each side independently would be a lie.
   let pMax = 0;
   for (const p of prob) if (p > pMax) pMax = p;
   const toY = (p: number) => padTop + probArea - (p / (pMax || 1)) * probArea;
@@ -344,7 +523,7 @@ function draw(
   };
 
   drawSegment(
-    0,
+    viewLo,
     bounds.leftIdx,
     "rgba(255,170,110,0.95)",
     "rgba(255,170,110,0.45)",
@@ -352,7 +531,7 @@ function draw(
   );
   drawSegment(
     bounds.rightIdx,
-    x.length - 1,
+    viewHi,
     "rgba(124,160,255,0.98)",
     "rgba(124,160,255,0.55)",
     "rgba(124,160,255,0.03)",

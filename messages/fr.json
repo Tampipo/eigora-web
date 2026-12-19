@@ -250,5 +250,29 @@
     "finish": "Voir mon score",
     "progress": "Question {n} sur {total}",
     "final": "Score : {right} / {total}"
+  },
+  "barrierSim": {
+    "reflected": "réfléchi",
+    "transmitted": "transmis",
+    "replay": "Rejouer",
+    "connecting": "Connexion…",
+    "failed": "Échec de l'évolution",
+    "planeWave": "onde plane",
+    "packetAveraged": "moyenné sur le paquet",
+    "measured": "mesuré",
+    "hint": {
+      "E": "énergie au centre du paquet",
+      "V0": "hauteur de la barrière",
+      "a": "largeur de la barrière",
+      "sigma": "largeur du paquet"
+    },
+    "below": "sous la barrière",
+    "above": "au-dessus de la barrière",
+    "reset": "Réinitialiser",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié",
+    "canvasLabel": "Densité de probabilité d'un paquet d'ondes diffusé par une barrière rectangulaire",
+    "running": "simulation en cours",
+    "description": "Un paquet d'ondes gaussien d'énergie centrale E(k0) = {E} et de largeur sigma = {sigma} arrive sur une barrière de hauteur V0 = {V0} et de largeur a = {a}. Sa densité de probabilité se sépare en un lobe réfléchi à gauche et un lobe transmis à droite. Transmission de l'onde plane à E(k0) : {plane}. Transmission moyennée sur le paquet : {packet}. Fraction transmise mesurée : {measured}."
   }
 }
