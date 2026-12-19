@@ -6,8 +6,9 @@
 // shuffled at display time (lib/quiz.ts).
 //
 // Generated once from the Mnemo export, then edited by hand: edit this file
-// directly, there is no generator to re-run. The numeric and slider exercises
-// (no `source`) are not from Mnemo: they were written for the barrier page.
+// directly, there is no generator to re-run. The barrier prediction and the
+// numeric and slider exercises (no `source`) are not from Mnemo: they were
+// written for the barrier page and await validation.
 
 import type { PageQuiz } from "@/lib/quiz";
 
@@ -887,8 +888,83 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         }
       }
     ],
-    "trap": null,
-    "check": null,
+    "trap": {
+      "id": "barrier-trap-1",
+      "statement": {
+        "en": "Further down this page, a Gaussian packet with central energy $E(k_0) = 2$ meets a barrier with $V_0 = 3$, $a = 1$. A plane wave of energy exactly $2$ would be transmitted with $T \\approx 0.19$. Before running the simulation: what do you expect for the transmitted fraction of the packet?",
+        "fr": "Plus bas sur cette page, un paquet gaussien d'énergie centrale $E(k_0) = 2$ arrive sur une barrière $V_0 = 3$, $a = 1$. Une onde plane d'énergie exactement $2$ serait transmise avec $T \\approx 0{,}19$. Avant de lancer la simulation : que prévoyez-vous pour la fraction transmise du paquet ?"
+      },
+      "choices": [
+        {
+          "text": {
+            "en": "More than $0.19$: the packet also holds energies above $E(k_0)$, which get through much more easily",
+            "fr": "Plus de $0{,}19$ : le paquet contient aussi des énergies au-dessus de $E(k_0)$, beaucoup mieux transmises"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "Exactly $0.19$: only the central energy matters",
+            "fr": "Exactement $0{,}19$ : seule l'énergie centrale compte"
+          }
+        },
+        {
+          "text": {
+            "en": "Less than $0.19$: the packet spreads out and loses some of its energy inside the barrier",
+            "fr": "Moins de $0{,}19$ : le paquet s'étale et perd une partie de son énergie dans la barrière"
+          }
+        },
+        {
+          "text": {
+            "en": "About $0.10$: half of the packet lies below the central energy, so only half gets the plane-wave transmission",
+            "fr": "Environ $0{,}10$ : la moitié du paquet est sous l'énergie centrale, donc seule la moitié est transmise comme l'onde plane"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "The transmitted fraction is $\\langle T(E)\\rangle = \\int |\\varphi(k)|^2\\, T(E(k))\\, dk \\approx 0.25$ here. Below the barrier $T(E)$ grows almost exponentially with $E$, so the components above $E(k_0)$ gain more than those below lose, and the average exceeds the value at the centre. A plane wave has one energy; a packet has a spread of them.",
+        "fr": "La fraction transmise vaut $\\langle T(E)\\rangle = \\int |\\varphi(k)|^2\\, T(E(k))\\, dk \\approx 0{,}25$ ici. Sous la barrière, $T(E)$ croît presque exponentiellement avec $E$ : les composantes au-dessus de $E(k_0)$ gagnent plus que ce que perdent celles d'en dessous, et la moyenne dépasse la valeur au centre. Une onde plane n'a qu'une énergie ; un paquet en a toute une distribution."
+      }
+    },
+    "check": {
+      "id": "qm-396",
+      "source": "mnemo#396",
+      "statement": {
+        "en": "A free particle of mass $m$ and energy $E(p)=p^2/2m$ is described by a wavepacket with normalised coefficients $a(p)$. How is the mean energy $\\langle H\\rangle$ obtained?",
+        "fr": "Une particule libre, de masse $m$ et d'énergie $E(p)=p^2/2m$, est décrite par un paquet d'ondes de coefficients $a(p)$ normalisés. Comment s'obtient l'énergie moyenne $\\langle H\\rangle$ ?"
+      },
+      "choices": [
+        {
+          "text": {
+            "en": "By averaging $E(p)$ with weight $|a(p)|^2$ over all momenta",
+            "fr": "En moyennant $E(p)$ avec le poids $|a(p)|^2$ sur toutes les impulsions"
+          },
+          "correct": true
+        },
+        {
+          "text": {
+            "en": "By evaluating $E$ at the mean momentum only, $\\langle p\\rangle^2/2m$",
+            "fr": "En évaluant $E$ à l'impulsion moyenne seulement, $\\langle p\\rangle^2/2m$"
+          }
+        },
+        {
+          "text": {
+            "en": "By integrating $E(p)\\,a(p)$ without the squared modulus",
+            "fr": "En intégrant $E(p)\\,a(p)$ sans le module carré"
+          }
+        },
+        {
+          "text": {
+            "en": "By integrating $E(p)$ with weight $|a(p)|^2$ over positive momenta only",
+            "fr": "En intégrant $E(p)$ avec le poids $|a(p)|^2$ sur les seules impulsions positives"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "$H$ is diagonal in momentum, so $\\langle H\\rangle=\\int E(p)|a(p)|^2\\,\\mathrm{d}p$. Evaluating at the mean momentum ignores the spread, because $E$ is not linear. Without the squared modulus it is not a probability-weighted average. Restricting to $p>0$ leaves out possible momenta.",
+        "fr": "$H$ est diagonal en impulsion, donc $\\langle H\\rangle=\\int E(p)|a(p)|^2\\,\\mathrm{d}p$. Évaluer à l'impulsion moyenne ignore la dispersion, car $E$ n'est pas linéaire. Sans module carré, ce n'est pas une moyenne pondérée par une probabilité. Restreindre aux $p>0$ omet des impulsions possibles."
+      }
+    },
     "exercises": [
       {
         "id": "qm-691",
