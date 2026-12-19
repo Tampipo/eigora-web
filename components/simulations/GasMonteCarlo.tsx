@@ -14,6 +14,7 @@ import { gasSweepV1StatphysGasSweepPost } from "@/lib/api/statistical-physics/st
 import type { GasSweepResponse } from "@/lib/api/schemas";
 import type { GasStreamRequest } from "@/lib/statphys-ws";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -45,6 +46,7 @@ export interface GasMonteCarloProps {
 }
 
 export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
+  const fx = useFixed();
   const [mode, setMode] = useState<Mode>("live");
   const [box, setBox] = useState(5);
   const [particles, setParticles] = useState(30);
@@ -346,7 +348,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               min={0}
               max={2}
               step={0.5}
-              format={(v) => (Number.isInteger(v) ? v.toFixed(0) : `${v * 2}/2`)}
+              format={(v) => (Number.isInteger(v) ? fx(v, 0) : `${v * 2}/2`)}
             />
             <p className="-mt-2 text-[10px] leading-relaxed text-faint">
               Half-integer gives fermions, integer bosons — the spin–statistics
@@ -361,7 +363,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               min={4}
               max={120}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`T`}</Tex>}
@@ -371,7 +373,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               max={6000}
               step={10}
               unit=" K"
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`L`}</Tex>}
@@ -382,7 +384,7 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               max={12}
               step={0.5}
               unit=" nm"
-              format={(v) => v.toFixed(1)}
+              format={(v) => fx(v, 1)}
             />
 
             {mode === "sweep" && (
@@ -428,17 +430,17 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
             <>
               T<sub>F</sub> ={" "}
               <span className="text-foreground">
-                {metadata.fermi_temperature.toFixed(0)} K
+                {fx(metadata.fermi_temperature, 0)} K
               </span>
               <span className="mx-2 text-border">·</span>
               T/T<sub>F</sub> ={" "}
               <span className="text-foreground">
-                {(temperature / metadata.fermi_temperature).toFixed(2)}
+                {fx((temperature / metadata.fermi_temperature), 2)}
               </span>
               <span className="mx-2 text-border">·</span>
               μ exact{" "}
               <span className="text-foreground">
-                {metadata.chemical_potential_exact.toFixed(0)} K
+                {fx(metadata.chemical_potential_exact, 0)} K
               </span>
             </>
           )}
@@ -450,17 +452,17 @@ export function GasMonteCarlo({ height = 330, caption }: GasMonteCarloProps) {
               <span className="text-foreground">
                 {frame.chemical_potential_fitted === null
                   ? "—"
-                  : `${frame.chemical_potential_fitted.toFixed(0)} K`}
+                  : `${fx(frame.chemical_potential_fitted, 0)} K`}
               </span>
               {frame.chemical_potential_error !== null && (
                 <span className="text-faint">
-                  ± {frame.chemical_potential_error.toFixed(0)}
+                  ± {fx(frame.chemical_potential_error, 0)}
                 </span>
               )}
               <span className="text-border">·</span>
               accept{" "}
               <span className="text-foreground">
-                {(frame.acceptance * 100).toFixed(0)}%
+                {fx((frame.acceptance * 100), 0)}%
               </span>
             </>
           )}

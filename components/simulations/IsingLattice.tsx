@@ -12,6 +12,7 @@ import { useDebouncedValue } from "@/lib/use-debounced";
 import { useIsingRun } from "@/lib/use-statphys-stream";
 import type { IsingRequest } from "@/lib/statphys-ws";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -42,6 +43,7 @@ export function IsingLattice({
   height = 300,
   caption,
 }: IsingLatticeProps) {
+  const fx = useFixed();
   const [size, setSize] = useState(initialSize);
   const [temperature, setTemperature] = useState(initialTemperature);
   const [sweepsPerFrame, setSweepsPerFrame] = useState(2);
@@ -203,7 +205,7 @@ export function IsingLattice({
               min={8}
               max={128}
               step={4}
-              format={(v) => `${v.toFixed(0)}²`}
+              format={(v) => `${fx(v, 0)}²`}
             />
             <Slider
               label={<Tex>{`\\text{sweeps/frame}`}</Tex>}
@@ -212,14 +214,14 @@ export function IsingLattice({
               min={1}
               max={20}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <button
               type="button"
               onClick={() => setTemperature(critical)}
               className="w-full rounded border border-border px-2 py-1.5 text-[11px] text-muted transition-colors hover:text-foreground"
             >
-              Jump to T<sub>c</sub> = {critical.toFixed(4)}
+              Jump to T<sub>c</sub> = {fx(critical, 4)}
             </button>
             <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-faint">
               Changing anything starts a fresh chain — a Markov chain carries
@@ -234,7 +236,7 @@ export function IsingLattice({
         <span className="font-mono tabular-nums">
           T/T<sub>c</sub> ={" "}
           <span className={reduced < 1 ? "text-foreground" : "text-muted"}>
-            {reduced.toFixed(3)}
+            {fx(reduced, 3)}
           </span>
           <span className="mx-2 text-border">·</span>
           {reduced < 0.97
@@ -250,12 +252,12 @@ export function IsingLattice({
               <span className="text-border">·</span>
               |m| ={" "}
               <span className="text-foreground">
-                {Math.abs(frame.magnetisation_per_site).toFixed(3)}
+                {fx(Math.abs(frame.magnetisation_per_site), 3)}
               </span>
               <span className="text-border">·</span>
               accept{" "}
               <span className="text-foreground">
-                {(frame.acceptance * 100).toFixed(0)}%
+                {fx((frame.acceptance * 100), 0)}%
               </span>
             </>
           )}

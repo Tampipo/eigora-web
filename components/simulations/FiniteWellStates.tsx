@@ -17,6 +17,7 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -45,6 +46,7 @@ export function FiniteWellStates({
   height = 480,
   caption,
 }: FiniteWellStatesProps) {
+  const fx = useFixed();
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => wellForRadius(R), [R]);
@@ -119,9 +121,9 @@ export function FiniteWellStates({
                   width: 1.9,
                   dash: s.parity === "odd" ? ("dash" as const) : ("solid" as const),
                 },
-                text: `n=${s.n} ${s.parity}, E/V₀=${s.energy.toFixed(3)}, ${(
+                text: `n=${s.n} ${s.parity}, E/V₀=${fx(s.energy, 3)}, ${fx((
                   s.outsideFraction * 100
-                ).toFixed(1)}% outside`,
+                ), 1)}% outside`,
                 hovertemplate: "%{text}<extra></extra>",
               })),
             ]}
@@ -207,9 +209,9 @@ export function FiniteWellStates({
                     style={{ color: s.parity === "odd" ? ODD_COLOR : EVEN_COLOR }}
                   >
                     <td className="py-0.5">{s.n}</td>
-                    <td className="py-0.5 text-right">{s.energy.toFixed(3)}</td>
+                    <td className="py-0.5 text-right">{fx(s.energy, 3)}</td>
                     <td className="py-0.5 text-right">
-                      {(s.outsideFraction * 100).toFixed(1)}%
+                      {fx((s.outsideFraction * 100), 1)}%
                     </td>
                   </tr>
                 ))}
@@ -239,7 +241,7 @@ export function FiniteWellStates({
           <span className="ml-auto shrink-0">
             highest state leaks{" "}
             <span className="font-mono text-foreground">
-              {(states[states.length - 1].outsideFraction * 100).toFixed(1)}%
+              {fx((states[states.length - 1].outsideFraction * 100), 1)}%
             </span>{" "}
             outside
           </span>

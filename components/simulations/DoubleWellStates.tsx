@@ -10,6 +10,7 @@ import type { Config, Layout } from "plotly.js";
 import { Tex } from "@/components/ui/Tex";
 import type { GridSchema, PotentialSchema } from "@/lib/api/schemas";
 import { useEigenstates } from "@/lib/use-eigenstates";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -49,6 +50,7 @@ export interface DoubleWellStatesProps {
 }
 
 export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
+  const fx = useFixed();
   const { data, error, loading } = useEigenstates(POTENTIAL, 3, GRID);
 
   const states = useMemo(() => {
@@ -122,7 +124,7 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
                   type: "scatter" as const,
                   mode: "lines" as const,
                   line: { color: l.color, width: 1.6 },
-                  hovertemplate: `${l.html} = ${l.E.toFixed(3)}<extra></extra>`,
+                  hovertemplate: `${l.html} = ${fx(l.E, 3)}<extra></extra>`,
                 })),
               ]}
               layout={layout(ENERGY_HEIGHT, {
@@ -213,14 +215,14 @@ export function DoubleWellStates({ caption }: DoubleWellStatesProps) {
                   <Tex>{l.tex}</Tex>
                 </span>{" "}
                 ={" "}
-                <span className="text-foreground">{l.E.toFixed(3)}</span>
+                <span className="text-foreground">{fx(l.E, 3)}</span>
               </span>
             ))}
             <span className="text-border">·</span>
             <span>
               <Tex>{`2\\Delta = E_A - E_S`}</Tex> ={" "}
               <span className="text-foreground">
-                {(states.energies[1] - states.energies[0]).toFixed(3)}
+                {fx((states.energies[1] - states.energies[0]), 3)}
               </span>
             </span>
           </>

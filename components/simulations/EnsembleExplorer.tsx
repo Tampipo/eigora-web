@@ -11,6 +11,7 @@ import { Tex } from "@/components/ui/Tex";
 import { useThermodynamics } from "@/lib/use-statphys";
 import type { SystemType, ThermodynamicsRequest } from "@/lib/api/schemas";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -106,6 +107,7 @@ export function EnsembleExplorer({
   height = 250,
   caption,
 }: EnsembleExplorerProps) {
+  const fx = useFixed();
   const [kind, setKind] = useState<Kind>(initialKind);
   const [scale, setScale] = useState(PRESETS[initialKind].initial);
   const [copies, setCopies] = useState(initialCopies);
@@ -306,7 +308,7 @@ export function EnsembleExplorer({
               min={1}
               max={200}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
 
             <div className="space-y-1.5 border-t border-border pt-3">
@@ -353,9 +355,9 @@ export function EnsembleExplorer({
         <span className="flex items-center gap-2 font-mono tabular-nums">
           {peak && (
             <>
-              peak <span className="text-foreground">C/N = {peak.c.toFixed(3)}</span>
+              peak <span className="text-foreground">C/N = {fx(peak.c, 3)}</span>
               <span className="text-border">at</span>
-              <span className="text-foreground">T = {peak.t.toFixed(3)}</span>
+              <span className="text-foreground">T = {fx(peak.t, 3)}</span>
             </>
           )}
           {loading && <Spinner />}

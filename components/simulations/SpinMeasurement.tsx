@@ -7,6 +7,7 @@ import { useCallback, useId, useRef, useState, type ReactNode } from "react";
 
 import { Tex } from "@/components/ui/Tex";
 import { useSpinMeasurement } from "@/lib/use-spin-measurement";
+import { useFixed } from "@/lib/use-fixed";
 
 // The figure is the x–z great circle of the Bloch sphere, drawn face on: +z up,
 // +x right, and theta swept from +z so that the arrow sits where the algebra
@@ -272,6 +273,7 @@ function OutcomeRow({
   count: number;
   total: number;
 }) {
+  const fx = useFixed();
   const fraction = total > 0 ? count / total : 0;
 
   return (
@@ -279,7 +281,7 @@ function OutcomeRow({
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[11px] text-foreground">{label}</span>
         <span className="font-mono text-[11px] tabular-nums text-muted">
-          {theory === undefined ? "—" : theory.toFixed(3)}
+          {theory === undefined ? "—" : fx(theory, 3)}
         </span>
       </div>
       <div className="relative h-2 overflow-hidden rounded-sm bg-surface-2">
@@ -296,7 +298,7 @@ function OutcomeRow({
       </div>
       <div className="flex justify-between font-mono text-[10px] tabular-nums text-faint">
         <span>{count} shots</span>
-        <span>{total > 0 ? fraction.toFixed(3) : "—"}</span>
+        <span>{total > 0 ? fx(fraction, 3) : "—"}</span>
       </div>
     </div>
   );
@@ -317,6 +319,7 @@ function Statistics({
   tally: { plus: number; minus: number };
   total: number;
 }) {
+  const fx = useFixed();
   if (total === 0) {
     return (
       <p className="text-[11px] leading-relaxed text-muted">
@@ -337,9 +340,9 @@ function Statistics({
             <Tex>{`\\langle\\sigma_z\\rangle`}</Tex> measured
           </>
         }
-        value={mean.toFixed(3)}
+        value={fx(mean, 3)}
       />
-      <Stat label={<Tex>{`\\cos\\theta`}</Tex>} value={expected.toFixed(3)} />
+      <Stat label={<Tex>{`\\cos\\theta`}</Tex>} value={fx(expected, 3)} />
     </dl>
   );
 }

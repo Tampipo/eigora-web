@@ -17,6 +17,7 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -59,6 +60,7 @@ export function InfiniteLeftWellStates({
   height = 480,
   caption,
 }: InfiniteLeftWellStatesProps) {
+  const fx = useFixed();
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => halfWellForRadius(R), [R]);
@@ -164,9 +166,9 @@ export function InfiniteLeftWellStates({
                 type: "scatter" as const,
                 mode: "lines" as const,
                 line: { color: STATE_COLOR, width: 1.9 },
-                text: `n=${s.n} (odd branch ${s.branch}), E/V₀=${s.energy.toFixed(
+                text: `n=${s.n} (odd branch ${s.branch}), E/V₀=${fx(s.energy, 
                   3,
-                )}, ${(s.outsideFraction * 100).toFixed(1)}% outside`,
+                )}, ${fx((s.outsideFraction * 100), 1)}% outside`,
                 hovertemplate: "%{text}<extra></extra>",
               })),
             ]}
@@ -261,9 +263,9 @@ export function InfiniteLeftWellStates({
                 {states.map((s) => (
                   <tr key={s.n} style={{ color: STATE_COLOR }}>
                     <td className="py-0.5">{s.n}</td>
-                    <td className="py-0.5 text-right">{s.energy.toFixed(3)}</td>
+                    <td className="py-0.5 text-right">{fx(s.energy, 3)}</td>
                     <td className="py-0.5 text-right">
-                      {(s.outsideFraction * 100).toFixed(1)}%
+                      {fx((s.outsideFraction * 100), 1)}%
                     </td>
                   </tr>
                 ))}
@@ -297,7 +299,7 @@ export function InfiniteLeftWellStates({
           <span className="ml-auto shrink-0">
             highest state leaks{" "}
             <span className="font-mono text-foreground">
-              {(states[states.length - 1].outsideFraction * 100).toFixed(1)}%
+              {fx((states[states.length - 1].outsideFraction * 100), 1)}%
             </span>{" "}
             outside
           </span>

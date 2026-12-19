@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
 import { customFetch } from "@/lib/http";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -52,6 +53,7 @@ export function SeparableStateViewer({
   height = 420,
   caption,
 }: SeparableStateViewerProps) {
+  const fx = useFixed();
   const [n1, setN1] = useState(initialN1);
   const [n2, setN2] = useState(initialN2);
   const [ratio, setRatio] = useState(initialRatio);
@@ -170,7 +172,7 @@ export function SeparableStateViewer({
               min={1}
               max={8}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`n_2`}</Tex>}
@@ -180,7 +182,7 @@ export function SeparableStateViewer({
               min={1}
               max={8}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`r`}</Tex>}
@@ -217,7 +219,7 @@ export function SeparableStateViewer({
         </span>
         {data && (
           <span className="shrink-0 font-mono tabular-nums">
-            E = {data.energy.toFixed(3)}
+            E = {fx(data.energy, 3)}
           </span>
         )}
       </div>

@@ -18,6 +18,7 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useFixed, type Fixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -45,6 +46,7 @@ export function FiniteWellGraphical({
   height = 460,
   caption,
 }: FiniteWellGraphicalProps) {
+  const fx = useFixed();
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => wellForRadius(R), [R]);
@@ -108,8 +110,8 @@ export function FiniteWellGraphical({
                 line: { color: CIRCLE_COLOR, width: 1.5, dash: "dot" },
                 hoverinfo: "skip",
               },
-              markerTrace(evenStates, EVEN_COLOR),
-              markerTrace(oddStates, ODD_COLOR),
+              markerTrace(evenStates, EVEN_COLOR, fx),
+              markerTrace(oddStates, ODD_COLOR, fx),
             ]}
             layout={{
               paper_bgcolor: "rgba(0,0,0,0)",
@@ -201,7 +203,7 @@ export function FiniteWellGraphical({
         <span className="ml-auto shrink-0">
           next branch at R ={" "}
           <span className="font-mono text-foreground">
-            {threshold(predictedCount(R)).toFixed(2)}
+            {fx(threshold(predictedCount(R)), 2)}
           </span>
         </span>
       </div>
@@ -243,7 +245,7 @@ function LegendRow({
   );
 }
 
-function markerTrace(states: WellState[], color: string) {
+function markerTrace(states: WellState[], color: string, fx: Fixed) {
   return {
     x: states.map((s) => s.X),
     y: states.map((s) => s.Y),
@@ -254,7 +256,7 @@ function markerTrace(states: WellState[], color: string) {
       color,
       line: { color: "rgb(16 19 27)", width: 1.5 },
     },
-    text: states.map((s) => `n=${s.n} ${s.parity}, E/V₀=${s.energy.toFixed(3)}`),
+    text: states.map((s) => `n=${s.n} ${s.parity}, E/V₀=${fx(s.energy, 3)}`),
     hovertemplate: "%{text}<br>X=%{x:.3f}, Y=%{y:.3f}<extra></extra>",
   };
 }

@@ -11,6 +11,7 @@ import { Tex } from "@/components/ui/Tex";
 import { useCoexistence } from "@/lib/use-statphys";
 import type { CoexistenceRequest } from "@/lib/api/schemas";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -40,6 +41,7 @@ export function PhaseCoexistence({
   height = 320,
   caption,
 }: PhaseCoexistenceProps) {
+  const fx = useFixed();
   const [omega, setOmega] = useState(90);
   const [cohesion, setCohesion] = useState(1066);
   const [mass, setMass] = useState(39.948);
@@ -203,7 +205,7 @@ export function PhaseCoexistence({
               max={200}
               step={1}
               unit=" K"
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`\\varepsilon_c/k_B`}</Tex>}
@@ -214,7 +216,7 @@ export function PhaseCoexistence({
               max={2000}
               step={5}
               unit=" K"
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
             <Slider
               label={<Tex>{`m`}</Tex>}
@@ -225,7 +227,7 @@ export function PhaseCoexistence({
               max={132}
               step={0.1}
               unit=" u"
-              format={(v) => v.toFixed(1)}
+              format={(v) => fx(v, 1)}
             />
             <p className="border-t border-border pt-3 text-[11px] leading-relaxed text-faint">
               Defaults are argon. The mass moves the prefactor only — it enters
@@ -240,18 +242,18 @@ export function PhaseCoexistence({
         <span className="font-mono tabular-nums">
           exact{" "}
           <span className="text-foreground">
-            {data ? `${data.latent_heat.toFixed(1)} K` : "—"}
+            {data ? `${fx(data.latent_heat, 1)} K` : "—"}
           </span>
           <span className="mx-2 text-border">·</span>
           fitted slope{" "}
           <span className="text-foreground">
-            {fit ? `${fit.measured.toFixed(1)} K` : "—"}
+            {fit ? `${fx(fit.measured, 1)} K` : "—"}
           </span>
         </span>
         <span className="flex items-center gap-2 font-mono tabular-nums">
           {perMole !== null && (
             <>
-              <span className="text-foreground">{perMole.toFixed(2)} kJ/mol</span>
+              <span className="text-foreground">{fx(perMole, 2)} kJ/mol</span>
               <span className="text-border">vs</span>
               <span>{ARGON_REFERENCE} measured</span>
             </>

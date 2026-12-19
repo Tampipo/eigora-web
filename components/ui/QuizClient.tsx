@@ -25,6 +25,7 @@ import {
   type SliderCondition,
   type SliderTask,
 } from "@/lib/quiz";
+import { useFixed } from "@/lib/use-fixed";
 
 type Locale = "en" | "fr";
 
@@ -436,6 +437,7 @@ function SliderBody({
   done: boolean;
   onAnswer: (ok: boolean) => void;
 }) {
+  const fx = useFixed();
   const t = useTranslations("quiz");
   const [report, setReport] = useState<
     | { kind: "needRun" }
@@ -498,7 +500,7 @@ function SliderBody({
         <ul className="space-y-0.5 text-xs" aria-live="polite">
           {report.rows.map(({ cond, value, ok }, i) => (
             <li key={i} className={ok ? "text-emerald-500" : "text-red-400"}>
-              {ok ? "✓" : "✗"} <Tex>{`${QUANTITY_TEX[cond.quantity]} = ${value.toFixed(3)}`}</Tex>
+              {ok ? "✓" : "✗"} <Tex>{`${QUANTITY_TEX[cond.quantity]} = ${fx(value, 3)}`}</Tex>
               <span className="sr-only">{ok ? ` (${t("right")})` : ` (${t("wrong")})`}</span>
             </li>
           ))}

@@ -8,6 +8,7 @@ import { useMemo, useState, type ReactNode } from "react";
 
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useFixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -39,6 +40,7 @@ export function DegeneracyLattice({
   height = 420,
   caption,
 }: DegeneracyLatticeProps) {
+  const fx = useFixed();
   const [ratio, setRatio] = useState(initialRatio);
   const [energy, setEnergy] = useState(initialEnergy);
 
@@ -137,7 +139,7 @@ export function DegeneracyLattice({
               min={1}
               max={200}
               step={1}
-              format={(v) => v.toFixed(0)}
+              format={(v) => fx(v, 0)}
             />
           </div>
         </div>

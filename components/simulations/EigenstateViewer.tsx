@@ -17,6 +17,7 @@ import type {
 import { useEigenstates } from "@/lib/use-eigenstates";
 import { Slider } from "@/components/ui/Slider";
 import { Tex } from "@/components/ui/Tex";
+import { useFixed, type Fixed } from "@/lib/use-fixed";
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
@@ -39,6 +40,7 @@ export function EigenstateViewer({
   height = 420,
   caption,
 }: EigenstateViewerProps) {
+  const fx = useFixed();
   const [params, setParams] = useState<PotentialSchemaParams>(
     initialParams ?? defaultParamsFor(potential),
   );
@@ -84,8 +86,8 @@ export function EigenstateViewer({
   const view = useMemo(() => (data ? computeView(data) : null), [data]);
 
   const traces = useMemo(
-    () => (data && view ? buildTraces(data, view, mode, xShift) : []),
-    [data, view, mode, xShift],
+    () => (data && view ? buildTraces(data, view, mode, fx, xShift) : []),
+    [data, view, mode, fx, xShift],
   );
 
   const annotations = useMemo<Partial<Annotations>[]>(() => {
@@ -472,6 +474,7 @@ function ModeToggle({
 }
 
 function EnergyList({ energies }: { energies: number[] }) {
+  const fx = useFixed();
   return (
     <div className="mt-4">
       <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
@@ -486,7 +489,7 @@ function EnergyList({ energies }: { energies: number[] }) {
               style={{ backgroundColor: stateColor(n, energies.length) }}
             />
             <Tex className="text-muted">{`E_{${n}}`}</Tex>
-            <span className="ml-auto text-foreground">{E.toFixed(3)}</span>
+            <span className="ml-auto text-foreground">{fx(E, 3)}</span>
           </li>
         ))}
       </ul>
@@ -625,6 +628,7 @@ function buildTraces(
   res: EigenstatesResponse,
   view: View,
   mode: DisplayMode,
+  fx: Fixed,
   xShift = 0,
 ) {
   const traces: Array<Record<string, unknown>> = [];
@@ -681,10 +685,10 @@ function buildTraces(
       line: { color, width: 1.75 },
       fill: "tonexty",
       fillcolor: hexAlpha(color, 0.12),
-      name: `${label}${subscript(n)}, E${subscript(n)} = ${E.toFixed(3)}`,
+      name: `${label}${subscript(n)}, E${subscript(n)} = ${fx(E, 3)}`,
       hovertemplate: `${label}${subscript(n)}(x=%{x:.2f}) on E${subscript(
         n,
-      )} = ${E.toFixed(3)}<extra></extra>`,
+      )} = ${fx(E, 3)}<extra></extra>`,
     });
   });
 

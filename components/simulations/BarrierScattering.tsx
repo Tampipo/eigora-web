@@ -18,6 +18,7 @@ import {
 import { publishBarrierResult } from "@/lib/barrier-results";
 import { useDebouncedValue } from "@/lib/use-debounced";
 import { useEvolveRun } from "@/lib/use-evolve-run";
+import { useFixed } from "@/lib/use-fixed";
 
 export interface BarrierScatteringProps {
   /** Starting knobs; anything left out comes from BARRIER_DEFAULTS. */
@@ -47,6 +48,7 @@ export function BarrierScattering({
   height = 320,
   caption,
 }: BarrierScatteringProps) {
+  const fx = useFixed();
   const t = useTranslations("barrierSim");
   const defaults = useMemo<BarrierKnobs>(
     () => ({ ...BARRIER_DEFAULTS, ...initial }),
@@ -141,7 +143,7 @@ export function BarrierScattering({
             <span className="inline-flex items-baseline gap-1">
               <Tex>{`E(k_0)/V_0`}</Tex> ={" "}
               <span className="font-mono tabular-nums text-foreground">
-                {(knobs.E / knobs.V0).toFixed(2)}
+                {fx((knobs.E / knobs.V0), 2)}
               </span>
               <span>({knobs.E < knobs.V0 ? t("below") : t("above")})</span>
             </span>
@@ -202,6 +204,7 @@ function BarrierScatteringRun({
   height: number;
   onReplay: () => void;
 }) {
+  const fx = useFixed();
   const t = useTranslations("barrierSim");
   const descriptionId = useId();
   const run = useMemo(() => barrierRun(knobs), [knobs]);
@@ -325,10 +328,10 @@ function BarrierScatteringRun({
     V0: knobs.V0,
     a: knobs.a,
     sigma: knobs.sigma,
-    plane: planeT !== null ? planeT.toFixed(3) : "–",
-    packet: packetT !== null ? packetT.toFixed(3) : "–",
+    plane: planeT !== null ? fx(planeT, 3) : "–",
+    packet: packetT !== null ? fx(packetT, 3) : "–",
     measured:
-      isFinished && fractions ? fractions.transmitted.toFixed(3) : t("running"),
+      isFinished && fractions ? fx(fractions.transmitted, 3) : t("running"),
   });
 
   return (
@@ -375,19 +378,19 @@ function BarrierScatteringRun({
           {planeT !== null && (
             <span className="inline-flex items-baseline gap-1">
               <Tex>{`T(E(k_0))`}</Tex> ({t("planeWave")}) ={" "}
-              <span className="font-mono text-foreground">{planeT.toFixed(3)}</span>
+              <span className="font-mono text-foreground">{fx(planeT, 3)}</span>
             </span>
           )}
           {packetT !== null && (
             <span className="inline-flex items-baseline gap-1">
               <Tex>{`\\langle T(E)\\rangle`}</Tex> ({t("packetAveraged")}) ={" "}
-              <span className="font-mono text-foreground">{packetT.toFixed(3)}</span>
+              <span className="font-mono text-foreground">{fx(packetT, 3)}</span>
             </span>
           )}
           <span className="inline-flex items-baseline gap-1">
             <Tex>{`T`}</Tex> ({t("measured")}) ={" "}
             <span className="font-mono text-foreground">
-              {isFinished && fractions ? fractions.transmitted.toFixed(3) : "…"}
+              {isFinished && fractions ? fx(fractions.transmitted, 3) : "…"}
             </span>
           </span>
         </div>
@@ -407,6 +410,7 @@ function Readout({
   color: string;
   value?: number;
 }) {
+  const fx = useFixed();
   return (
     <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-muted">
       <span
@@ -415,7 +419,7 @@ function Readout({
         style={{ backgroundColor: color }}
       />
       <span aria-hidden>{side}</span>
-      {label} = <span className="text-foreground">{value !== undefined ? value.toFixed(3) : "–"}</span>
+      {label} = <span className="text-foreground">{value !== undefined ? fx(value, 3) : "–"}</span>
     </span>
   );
 }

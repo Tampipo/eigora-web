@@ -13,6 +13,7 @@ import type {
   MeasurementRequest,
   OutcomeSchema,
 } from "@/lib/api/schemas";
+import { useFixed } from "@/lib/use-fixed";
 
 const DIMS = [2, 3, 4] as const;
 
@@ -28,6 +29,7 @@ export interface OperatorMeasurementProps {
 }
 
 export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
+  const fx = useFixed();
   const [dim, setDim] = useState<number>(2);
   const [opText, setOpText] = useState(() => defaultOperatorText(2));
   const [stText, setStText] = useState(() => defaultStateText(2));
@@ -159,7 +161,7 @@ export function OperatorMeasurement({ caption }: OperatorMeasurementProps) {
                 {loading && <Spinner />}
               </span>
               <span className="tabular-nums text-foreground">
-                {expectation!.toFixed(3)}
+                {fx(expectation!, 3)}
               </span>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -445,11 +447,12 @@ function ComplexCellInput({
 }
 
 function OutcomeRow({ outcome }: { outcome: OutcomeSchema }) {
+  const fx = useFixed();
   const pct = Math.max(0, Math.min(100, outcome.probability * 100));
   return (
     <div className="rounded border border-border p-3">
       <div className="flex items-baseline justify-between font-mono text-[11px]">
-        <span className="text-foreground">a = {outcome.value.toFixed(3)}</span>
+        <span className="text-foreground">a = {fx(outcome.value, 3)}</span>
         {outcome.degeneracy > 1 && (
           <span className="text-muted">×{outcome.degeneracy}</span>
         )}
@@ -459,7 +462,7 @@ function OutcomeRow({ outcome }: { outcome: OutcomeSchema }) {
           <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
         </div>
         <span className="w-11 shrink-0 text-right font-mono text-[11px] tabular-nums text-muted">
-          {pct.toFixed(1)}%
+          {fx(pct, 1)}%
         </span>
       </div>
       {outcome.state ? (
