@@ -10,6 +10,7 @@ import { Tex } from "@/components/ui/Tex";
 import { useThermodynamics } from "@/lib/use-statphys";
 import type { SystemType, ThermodynamicsRequest } from "@/lib/api/schemas";
 import { COLORS, PLOT_CONFIG, axis, baseLayout } from "./plot-theme";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -29,6 +30,8 @@ interface Preset {
   /** The one parameter that sets this system's energy scale. */
   key: "splitting" | "omega" | "spin" | "rotational_constant";
   label: string;
+  /** Key under sims.ensemble.hint. */
+  /** Key under sims.ensemble.hint. */
   hint: string;
   min: number;
   max: number;
@@ -43,7 +46,7 @@ const PRESETS: Record<Kind, Preset> = {
   two_level: {
     key: "splitting",
     label: "\\Delta",
-    hint: "\\text{level splitting}",
+    hint: "splitting",
     min: 0.2,
     max: 4,
     step: 0.05,
@@ -54,7 +57,7 @@ const PRESETS: Record<Kind, Preset> = {
   harmonic: {
     key: "omega",
     label: "\\omega",
-    hint: "\\text{mode frequency}",
+    hint: "frequency",
     min: 0.2,
     max: 4,
     step: 0.05,
@@ -65,7 +68,7 @@ const PRESETS: Record<Kind, Preset> = {
   spin: {
     key: "spin",
     label: "j",
-    hint: "\\text{spin quantum number}",
+    hint: "spin",
     min: 0.5,
     max: 4,
     step: 0.5,
@@ -76,7 +79,7 @@ const PRESETS: Record<Kind, Preset> = {
   rotor: {
     key: "rotational_constant",
     label: "b",
-    hint: "\\text{rotational constant}",
+    hint: "rotational",
     min: 0.2,
     max: 4,
     step: 0.05,
@@ -84,13 +87,6 @@ const PRESETS: Record<Kind, Preset> = {
     reach: 8,
     formula: "E_\\ell = b\\,\\ell(\\ell+1),\\ g_\\ell = 2\\ell + 1",
   },
-};
-
-const KIND_LABELS: Record<Kind, string> = {
-  two_level: "Two-level",
-  harmonic: "Harmonic mode",
-  spin: "Spin j",
-  rotor: "Rigid rotor",
 };
 
 export interface EnsembleExplorerProps {
@@ -107,6 +103,7 @@ export function EnsembleExplorer({
   caption,
 }: EnsembleExplorerProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [kind, setKind] = useState<Kind>(initialKind);
   const [scale, setScale] = useState(PRESETS[initialKind].initial);
   const [copies, setCopies] = useState(initialCopies);
@@ -186,7 +183,7 @@ export function EnsembleExplorer({
               <Panel
                 uirevision="ensembles-u"
                 height={height}
-                title="energy and free energy, per copy"
+                title={t("ensemble.energyPanel")}
                 x={curves.t}
                 yTitle="U/N,  F/N"
                 traces={[
@@ -197,7 +194,7 @@ export function EnsembleExplorer({
               <Panel
                 uirevision="ensembles-c"
                 height={height}
-                title="heat capacity, per copy"
+                title={t("ensemble.heatPanel")}
                 x={curves.t}
                 yTitle="C/N"
                 traces={[
@@ -207,7 +204,7 @@ export function EnsembleExplorer({
               <Panel
                 uirevision="ensembles-s"
                 height={height}
-                title="entropy, per copy"
+                title={t("ensemble.entropyPanel")}
                 x={curves.t}
                 yTitle="S/N"
                 traces={[
@@ -218,7 +215,7 @@ export function EnsembleExplorer({
                 <Panel
                   uirevision="ensembles-m"
                   height={height}
-                  title="magnetisation and susceptibility, per copy"
+                  title={t("ensemble.magnetPanel")}
                   x={curves.t}
                   yTitle="M/N,  χ/N"
                   traces={[
@@ -238,8 +235,8 @@ export function EnsembleExplorer({
               ) : (
                 <div className="flex items-center justify-center px-6 py-8 text-center text-xs leading-relaxed text-faint">
                   {canMagnetise
-                    ? "Turn on the magnetic field to free the magnetisation."
-                    : "Only the spin system reports a magnetisation per microstate, so only it can be put in a magnetic field."}
+                    ? t("ensemble.turnOnField")
+                    : t("ensemble.spinOnly")}
                 </div>
               )}
             </div>
@@ -248,7 +245,7 @@ export function EnsembleExplorer({
           {!curves && !error && (
             <div className="flex h-full min-h-[200px] items-center justify-center text-sm text-muted">
               <span className="inline-flex items-center gap-2">
-                <Spinner /> Summing…
+                <Spinner /> {t("ensemble.summing")}
               </span>
             </div>
           )}
@@ -263,7 +260,7 @@ export function EnsembleExplorer({
           <div className="space-y-3.5">
             <div>
               <p className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-                Spectrum
+                {t("ensemble.spectrum")}
               </p>
               <div className="grid grid-cols-2 gap-1">
                 {(Object.keys(PRESETS) as Kind[]).map((k) => (
@@ -283,7 +280,7 @@ export function EnsembleExplorer({
                         : "text-muted hover:text-foreground")
                     }
                   >
-                    {KIND_LABELS[k]}
+                    {t(`ensemble.kind.${k}`)}
                   </button>
                 ))}
               </div>
@@ -291,7 +288,7 @@ export function EnsembleExplorer({
 
             <Slider
               label={<Tex>{preset.label}</Tex>}
-              hint={<Tex>{preset.hint}</Tex>}
+              hint={t(`ensemble.hint.${preset.hint}`)}
               value={scale}
               onChange={setScale}
               min={preset.min}
@@ -301,7 +298,7 @@ export function EnsembleExplorer({
 
             <Slider
               label={<Tex>{`N`}</Tex>}
-              hint={<Tex>{`\\text{distinguishable copies}`}</Tex>}
+              hint={t("ensemble.copies")}
               value={copies}
               onChange={(v) => setCopies(Math.round(v))}
               min={1}
@@ -324,11 +321,11 @@ export function EnsembleExplorer({
                   onChange={(e) => setMagnetic(e.target.checked)}
                   className="accent-[rgb(124,160,255)]"
                 />
-                magnetic ensemble
+                {t("ensemble.magnetic")}
               </label>
               <Slider
                 label={<Tex>{`h`}</Tex>}
-                hint={<Tex>{`\\text{field}`}</Tex>}
+                hint={t("ensemble.field")}
                 value={field}
                 onChange={setField}
                 min={0}
@@ -343,19 +340,23 @@ export function EnsembleExplorer({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface/40 px-4 py-2 text-xs text-muted">
         <span>
-          {data ? POTENTIAL_LABELS[data.potential_name] ?? data.potential_name : "—"}
+          {data
+            ? t.has(`ensemble.potential.${data.potential_name}`)
+              ? t(`ensemble.potential.${data.potential_name}`)
+              : data.potential_name
+            : "—"}
           {data?.states != null && (
             <>
               <span className="mx-2 text-border">·</span>
-              {data.states.toLocaleString()} microstates
+              {t("ensemble.microstates", { count: data.states })}
             </>
           )}
         </span>
         <span className="flex items-center gap-2 font-mono tabular-nums">
           {peak && (
             <>
-              peak <span className="text-foreground">C/N = {fx(peak.c, 3)}</span>
-              <span className="text-border">at</span>
+              {t("ensemble.peak")} <span className="text-foreground">C/N = {fx(peak.c, 3)}</span>
+              <span className="text-border">{t("ensemble.at")}</span>
               <span className="text-foreground">T = {fx(peak.t, 3)}</span>
             </>
           )}
@@ -376,12 +377,7 @@ export function EnsembleExplorer({
 // ensemble and both are floats. Reporting a grand potential as a free energy is
 // exactly the error nothing downstream would catch, so the label is taken from
 // the response rather than assumed here.
-const POTENTIAL_LABELS: Record<string, string> = {
-  free_energy: "F — Helmholtz free energy",
-  grand_potential: "Ω — grand potential",
-  gibbs_energy: "G — Gibbs energy",
-  entropy: "S — entropy",
-};
+// The labels themselves live in messages, under sims.ensemble.potential.
 
 function Panel({
   uirevision,

@@ -386,6 +386,56 @@
       "wallNote": "La paroi impose <psi0></psi0> : seuls les états impairs du puits symétrique subsistent, et aucun en dessous de <r></r>.",
       "oddBranches": "{count, plural, one {branche impaire} other {branches impaires}}",
       "noneHalf": "aucun état lié — la paroi coûte à ce puits son état fondamental"
+    },
+    "accept": "acceptation",
+    "ising": {
+      "onsager": "Onsager, exact",
+      "canvas": "Le réseau de spins, un pixel par site",
+      "warming": "Mise en route…",
+      "sweep": "balayage",
+      "plotTitle": "aimantation et énergie par site",
+      "tUnits": "en unités de <u></u>",
+      "edge": "côté du réseau",
+      "sweepsPerFrame": "balayages/image",
+      "jumpTc": "Aller à",
+      "freshChain": "Tout changement relance une chaîne neuve : une chaîne de Markov porte sa température dans chaque échantillon déjà tiré, il n'y a rien à réutiliser.",
+      "ordered": "ordonné — un domaine l'emporte",
+      "disordered": "désordonné — aucun domaine ne survit",
+      "critical": "critique — des domaines à toutes les échelles"
+    },
+    "ensemble": {
+      "hint": {
+        "splitting": "écart entre niveaux",
+        "frequency": "fréquence du mode",
+        "spin": "nombre quantique de spin",
+        "rotational": "constante de rotation"
+      },
+      "kind": {
+        "two_level": "Deux niveaux",
+        "harmonic": "Mode harmonique",
+        "spin": "Spin j",
+        "rotor": "Rotateur rigide"
+      },
+      "energyPanel": "énergie et énergie libre, par copie",
+      "heatPanel": "capacité thermique, par copie",
+      "entropyPanel": "entropie, par copie",
+      "magnetPanel": "aimantation et susceptibilité, par copie",
+      "turnOnField": "Activez le champ magnétique pour libérer l'aimantation.",
+      "spinOnly": "Seul le système de spins donne une aimantation par micro-état : lui seul peut être placé dans un champ magnétique.",
+      "summing": "Sommation…",
+      "spectrum": "Spectre",
+      "copies": "copies discernables",
+      "magnetic": "ensemble magnétique",
+      "field": "champ",
+      "potential": {
+        "free_energy": "F — énergie libre de Helmholtz",
+        "grand_potential": "Ω — grand potentiel",
+        "gibbs_energy": "G — enthalpie libre de Gibbs",
+        "entropy": "S — entropie"
+      },
+      "microstates": "{count, number} micro-états",
+      "peak": "pic",
+      "at": "à"
     }
   }
 }

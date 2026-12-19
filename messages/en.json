@@ -386,6 +386,56 @@
       "wallNote": "The wall forces <psi0></psi0>, so only the odd states of the symmetric well survive — and none at all below <r></r>.",
       "oddBranches": "{count, plural, one {odd branch} other {odd branches}}",
       "noneHalf": "no bound state — the wall costs this well its ground state"
+    },
+    "accept": "accept",
+    "ising": {
+      "onsager": "Onsager, exact",
+      "canvas": "The spin lattice, one pixel per site",
+      "warming": "Warming up…",
+      "sweep": "sweep",
+      "plotTitle": "magnetisation and energy per site",
+      "tUnits": "in units of <u></u>",
+      "edge": "lattice edge",
+      "sweepsPerFrame": "sweeps/frame",
+      "jumpTc": "Jump to",
+      "freshChain": "Changing anything starts a fresh chain — a Markov chain carries its temperature in every sample it has already taken, so there is nothing to reuse.",
+      "ordered": "ordered — one domain wins",
+      "disordered": "disordered — no domain survives",
+      "critical": "critical — domains on every scale"
+    },
+    "ensemble": {
+      "hint": {
+        "splitting": "level splitting",
+        "frequency": "mode frequency",
+        "spin": "spin quantum number",
+        "rotational": "rotational constant"
+      },
+      "kind": {
+        "two_level": "Two-level",
+        "harmonic": "Harmonic mode",
+        "spin": "Spin j",
+        "rotor": "Rigid rotor"
+      },
+      "energyPanel": "energy and free energy, per copy",
+      "heatPanel": "heat capacity, per copy",
+      "entropyPanel": "entropy, per copy",
+      "magnetPanel": "magnetisation and susceptibility, per copy",
+      "turnOnField": "Turn on the magnetic field to free the magnetisation.",
+      "spinOnly": "Only the spin system reports a magnetisation per microstate, so only it can be put in a magnetic field.",
+      "summing": "Summing…",
+      "spectrum": "Spectrum",
+      "copies": "distinguishable copies",
+      "magnetic": "magnetic ensemble",
+      "field": "field",
+      "potential": {
+        "free_energy": "F — Helmholtz free energy",
+        "grand_potential": "Ω — grand potential",
+        "gibbs_energy": "G — Gibbs energy",
+        "entropy": "S — entropy"
+      },
+      "microstates": "{count, number} microstates",
+      "peak": "peak",
+      "at": "at"
     }
   }
 }
