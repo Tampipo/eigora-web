@@ -485,7 +485,7 @@
       "antisymmetric": "antisymétrique"
     },
     "separable": {
-      "nodes": "nœuds selon <axis></axis>",
+      "nodes": "demi-longueurs d'onde selon <axis></axis>",
       "ratio": "rapport des largeurs <r></r>",
       "degeneracy": "{count, plural, one {non dégénéré} other {dégénéré # fois}}"
     },

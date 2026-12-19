@@ -485,7 +485,7 @@
       "antisymmetric": "antisymmetric"
     },
     "separable": {
-      "nodes": "nodes across <axis></axis>",
+      "nodes": "half-wavelengths across <axis></axis>",
       "ratio": "width ratio <r></r>",
       "degeneracy": "{count, plural, one {non-degenerate} other {#-fold degenerate}}"
     },
