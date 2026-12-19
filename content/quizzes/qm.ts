@@ -1057,21 +1057,21 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "tolerance": 0.002,
         "hints": [
           {
-            "en": "Start with $\\varepsilon = E/V_0$ and $\\sigma = 2mV_0a^2/\\hbar^2$.",
-            "fr": "Commencez par $\\varepsilon = E/V_0$ et $\\sigma = 2mV_0a^2/\\hbar^2$."
+            "en": "Start with $\\varepsilon = E/V_0$ and $R^2 = 2mV_0a^2/\\hbar^2$.",
+            "fr": "Commencez par $\\varepsilon = E/V_0$ et $R^2 = 2mV_0a^2/\\hbar^2$."
           },
           {
             "en": "Here $E < V_0$: the $\\sinh$ formula applies.",
             "fr": "Ici $E < V_0$ : c'est la formule en $\\sinh$ qui s'applique."
           },
           {
-            "en": "$\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2}$.",
-            "fr": "$\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2}$."
+            "en": "$\\sqrt{R^2(1-\\varepsilon)} = \\sqrt{2}$.",
+            "fr": "$\\sqrt{R^2(1-\\varepsilon)} = \\sqrt{2}$."
           }
         ],
         "explanation": {
-          "en": "$\\varepsilon = 2/3$ and $\\sigma = 6$, so $\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2} \\approx 1.414$ and $\\sinh^2\\sqrt{2} \\approx 3.746$. The denominator is $4\\varepsilon(1-\\varepsilon) = 8/9$, hence $T = \\left[1 + 3.746 \\times 9/8\\right]^{-1} \\approx 0.192$. This is the value the simulation shows for the plane wave, not the fraction the packet transmits.",
-          "fr": "$\\varepsilon = 2/3$ et $\\sigma = 6$, donc $\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2} \\approx 1{,}414$ et $\\sinh^2\\sqrt{2} \\approx 3{,}746$. Le dénominateur vaut $4\\varepsilon(1-\\varepsilon) = 8/9$, d'où $T = \\left[1 + 3{,}746 \\times 9/8\\right]^{-1} \\approx 0{,}192$. C'est la valeur que la simulation affiche pour l'onde plane, pas la fraction transmise par le paquet."
+          "en": "$\\varepsilon = 2/3$ and $R^2 = 6$, so $\\sqrt{R^2(1-\\varepsilon)} = \\sqrt{2} \\approx 1.414$ and $\\sinh^2\\sqrt{2} \\approx 3.746$. The denominator is $4\\varepsilon(1-\\varepsilon) = 8/9$, hence $T = \\left[1 + 3.746 \\times 9/8\\right]^{-1} \\approx 0.192$. This is the value the simulation shows for the plane wave, not the fraction the packet transmits.",
+          "fr": "$\\varepsilon = 2/3$ et $R^2 = 6$, donc $\\sqrt{R^2(1-\\varepsilon)} = \\sqrt{2} \\approx 1{,}414$ et $\\sinh^2\\sqrt{2} \\approx 3{,}746$. Le dénominateur vaut $4\\varepsilon(1-\\varepsilon) = 8/9$, d'où $T = \\left[1 + 3{,}746 \\times 9/8\\right]^{-1} \\approx 0{,}192$. C'est la valeur que la simulation affiche pour l'onde plane, pas la fraction transmise par le paquet."
         }
       },
       {

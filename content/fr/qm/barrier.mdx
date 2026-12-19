@@ -24,25 +24,25 @@ où $|\varphi(k)|^2$ est la distribution en impulsion du paquet d'ondes. La simu
 
 ### Coefficient de transmission exact
 
-Pour une barrière rectangulaire de largeur $a$ et de hauteur $V_0$, en posant $\varepsilon = E/V_0$ et $\sigma = 2mV_0a^2/\hbar^2$ :
+Pour une barrière rectangulaire de largeur totale $a$ et de hauteur $V_0$, en posant $\varepsilon = E/V_0$ et $R^2 = 2mV_0a^2/\hbar^2$ (la même combinaison que pour le puits fini, où $a$ était la *demi*-largeur) :
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
+T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{R^2(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
 pour $\varepsilon < 1$ (effet tunnel sous la barrière). Pour $\varepsilon > 1$ (au-dessus de la barrière), la racine devient imaginaire, et $\sinh(ix) = i\sin x$ donne
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{R^2(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
 $$
 
 C'est le résultat exact — valable à toute énergie, et pas seulement au cœur du régime tunnel.
 
-Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $\sigma = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
+Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $R^2 = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
 
 <Theory title="L'approximation en régime tunnel profond">
 
-Lorsque la barrière est opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ et la formule exacte ci-dessus se réduit à la forme familière
+Lorsque la barrière est opaque ($\sqrt{R^2(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ et la formule exacte ci-dessus se réduit à la forme familière
 
 $$
 T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \quad \kappa = \sqrt{\frac{2m(V_0 - E)}{\hbar^2}}

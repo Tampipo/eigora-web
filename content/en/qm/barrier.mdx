@@ -24,25 +24,25 @@ where $|\varphi(k)|^2$ is the wavepacket's momentum distribution. The simulation
 
 ### Exact transmission coefficient
 
-For a rectangular barrier of width $a$ and height $V_0$, with $\varepsilon = E/V_0$ and $\sigma = 2mV_0a^2/\hbar^2$:
+For a rectangular barrier of total width $a$ and height $V_0$, with $\varepsilon = E/V_0$ and $R^2 = 2mV_0a^2/\hbar^2$ (the same combination as for the finite well, where $a$ was the *half*-width):
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{\sigma(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
+T(\varepsilon) = \left[1 + \frac{\sinh^2\!\left(\sqrt{R^2(1-\varepsilon)}\right)}{4\varepsilon(1-\varepsilon)}\right]^{-1}, \qquad R(\varepsilon) = 1 - T(\varepsilon)
 $$
 
 for $\varepsilon < 1$ (tunneling below the barrier). For $\varepsilon > 1$ (above the barrier) the square root turns imaginary, and $\sinh(ix) = i\sin x$ gives
 
 $$
-T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{\sigma(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
+T(\varepsilon) = \left[1 + \frac{\sin^2\!\left(\sqrt{R^2(\varepsilon-1)}\right)}{4\varepsilon(\varepsilon-1)}\right]^{-1}
 $$
 
 This is the exact result — valid at any energy, not just deep in the tunneling regime.
 
-For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $\sigma = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
+For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $R^2 = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
 
 <Theory title="The deep-tunneling approximation">
 
-When the barrier is opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ and the exact formula above reduces to the familiar
+When the barrier is opaque ($\sqrt{R^2(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ and the exact formula above reduces to the familiar
 
 $$
 T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \quad \kappa = \sqrt{\frac{2m(V_0 - E)}{\hbar^2}}
