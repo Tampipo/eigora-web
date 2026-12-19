@@ -366,6 +366,26 @@
       "grid": "calculé sur {solved} points · {drawn} tracés",
       "densityKey": "<density></density>, tracée au niveau <e></e>",
       "classical": "classique"
+    },
+    "solvingLower": "calcul…",
+    "well": {
+      "even": "pair",
+      "odd": "impair",
+      "evenBranch": "branche paire",
+      "oddBranch": "branche impaire",
+      "curvesNote": "Les courbes sont la condition de raccordement ; les points, les états calculés.",
+      "boundStates": "{count, plural, one {# état lié} other {# états liés}}",
+      "missing": "{count, plural, one {# autre prévu, trop étalé pour la boîte du solveur} other {# autres prévus, trop étalés pour la boîte du solveur}}",
+      "nextBranch": "branche suivante à",
+      "outsidePct": "{pct} % à l'extérieur",
+      "cosInside": "cos à l'intérieur",
+      "sinInside": "sin à l'intérieur",
+      "out": "ext.",
+      "leaks": "l'état le plus haut déborde de <pct></pct> à l'extérieur",
+      "at": "en",
+      "wallNote": "La paroi impose <psi0></psi0> : seuls les états impairs du puits symétrique subsistent, et aucun en dessous de <r></r>.",
+      "oddBranches": "{count, plural, one {branche impaire} other {branches impaires}}",
+      "noneHalf": "aucun état lié — la paroi coûte à ce puits son état fondamental"
     }
   }
 }

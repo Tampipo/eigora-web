@@ -16,6 +16,7 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -46,6 +47,7 @@ export function FiniteWellStates({
   caption,
 }: FiniteWellStatesProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => wellForRadius(R), [R]);
@@ -120,9 +122,9 @@ export function FiniteWellStates({
                   width: 1.9,
                   dash: s.parity === "odd" ? ("dash" as const) : ("solid" as const),
                 },
-                text: `n=${s.n} ${s.parity}, E/V₀=${fx(s.energy, 3)}, ${fx((
-                  s.outsideFraction * 100
-                ), 1)}% outside`,
+                text: `n=${s.n} ${t(`well.${s.parity}`)}, E/V₀=${fx(s.energy, 3)}, ${t("well.outsidePct", {
+                  pct: fx(s.outsideFraction * 100, 1),
+                })}`,
                 hovertemplate: "%{text}<extra></extra>",
               })),
             ]}
@@ -184,8 +186,8 @@ export function FiniteWellStates({
           />
 
           <div className="mt-4 space-y-1.5 border-t border-border pt-3 text-[11px] text-muted">
-            <LegendRow color={EVEN_COLOR} label="even" note="cos inside" />
-            <LegendRow color={ODD_COLOR} label="odd" note="sin inside" dashed />
+            <LegendRow color={EVEN_COLOR} label={t("well.even")} note={t("well.cosInside")} />
+            <LegendRow color={ODD_COLOR} label={t("well.odd")} note={t("well.sinInside")} dashed />
           </div>
 
           <div className="mt-3 max-h-[190px] overflow-y-auto border-t border-border pt-3">
@@ -198,7 +200,7 @@ export function FiniteWellStates({
                   <th className="pb-1 text-right font-normal">
                     <Tex>{`E/V_0`}</Tex>
                   </th>
-                  <th className="pb-1 text-right font-normal">out</th>
+                  <th className="pb-1 text-right font-normal">{t("well.out")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -223,9 +225,9 @@ export function FiniteWellStates({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border bg-surface/40 px-4 py-2.5 text-xs text-muted">
         <span>
           {states.length === 0
-            ? "solving…"
-            : `${states.length} bound state${states.length === 1 ? "" : "s"} — ${states
-                .map((s) => s.parity)
+            ? t("solvingLower")
+            : `${t("well.boundStates", { count: states.length })} — ${states
+                .map((s) => t(`well.${s.parity}`))
                 .join(", ")}`}
         </span>
         {/* See FiniteWellGraphical: just past a threshold the newest state's
@@ -233,16 +235,18 @@ export function FiniteWellStates({
             construction's. */}
         {missing > 0 && (
           <span className="shrink-0">
-            {missing} more predicted, too diffuse for the solver box
+            {t("well.missing", { count: missing })}
           </span>
         )}
         {states.length > 0 && (
           <span className="ml-auto shrink-0">
-            highest state leaks{" "}
-            <span className="font-mono text-foreground">
-              {fx((states[states.length - 1].outsideFraction * 100), 1)}%
-            </span>{" "}
-            outside
+            {t.rich("well.leaks", {
+              pct: () => (
+                <span className="font-mono text-foreground">
+                  {fx(states[states.length - 1].outsideFraction * 100, 1)} %
+                </span>
+              ),
+            })}
           </span>
         )}
       </div>

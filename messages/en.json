@@ -366,6 +366,26 @@
       "grid": "solved on {solved} pts · drawn {drawn}",
       "densityKey": "<density></density>, drawn on <e></e>",
       "classical": "classical"
+    },
+    "solvingLower": "solving…",
+    "well": {
+      "even": "even",
+      "odd": "odd",
+      "evenBranch": "even branch",
+      "oddBranch": "odd branch",
+      "curvesNote": "Curves are the matching condition; dots are the solved states.",
+      "boundStates": "{count, plural, one {# bound state} other {# bound states}}",
+      "missing": "{count} more predicted, too diffuse for the solver box",
+      "nextBranch": "next branch at",
+      "outsidePct": "{pct}% outside",
+      "cosInside": "cos inside",
+      "sinInside": "sin inside",
+      "out": "out",
+      "leaks": "highest state leaks <pct></pct> outside",
+      "at": "at",
+      "wallNote": "The wall forces <psi0></psi0>, so only the odd states of the symmetric well survive — and none at all below <r></r>.",
+      "oddBranches": "{count, plural, one {odd branch} other {odd branches}}",
+      "noneHalf": "no bound state — the wall costs this well its ground state"
     }
   }
 }

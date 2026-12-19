@@ -16,6 +16,7 @@ import {
 } from "@/lib/finite-well";
 import { useEigenstates } from "@/lib/use-eigenstates";
 import type { EigenstatesResponse, GridSchema } from "@/lib/api/schemas";
+import { useTranslations } from "next-intl";
 import { useFixed } from "@/lib/use-fixed";
 import { Plot } from "@/components/ui/Plot";
 
@@ -60,6 +61,7 @@ export function InfiniteLeftWellStates({
   caption,
 }: InfiniteLeftWellStatesProps) {
   const fx = useFixed();
+  const t = useTranslations("sims");
   const [R, setR] = useState(initialRadius);
 
   const well = useMemo(() => halfWellForRadius(R), [R]);
@@ -165,9 +167,10 @@ export function InfiniteLeftWellStates({
                 type: "scatter" as const,
                 mode: "lines" as const,
                 line: { color: STATE_COLOR, width: 1.9 },
-                text: `n=${s.n} (odd branch ${s.branch}), E/V₀=${fx(s.energy, 
-                  3,
-                )}, ${fx((s.outsideFraction * 100), 1)}% outside`,
+                text: `n=${s.n} (${t("well.oddBranch")} ${s.branch}), E/V₀=${fx(s.energy, 3)}, ${t(
+                  "well.outsidePct",
+                  { pct: fx(s.outsideFraction * 100, 1) },
+                )}`,
                 hovertemplate: "%{text}<extra></extra>",
               })),
             ]}
@@ -235,13 +238,14 @@ export function InfiniteLeftWellStates({
             <LegendRow
               color={WALL_COLOR}
               label={<Tex>{`V(x)`}</Tex>}
-              note={<Tex>{`\\infty \\text{ at } x=0`}</Tex>}
+              note={<Tex>{`\\infty \\text{ ${t("well.at")} } x=0`}</Tex>}
             />
-            <LegendRow color={STATE_COLOR} label={<Tex>{`\\psi_n`}</Tex>} note="sin inside" />
+            <LegendRow color={STATE_COLOR} label={<Tex>{`\\psi_n`}</Tex>} note={t("well.sinInside")} />
             <div className="pt-1 text-[10.5px] leading-relaxed">
-              The wall forces <Tex>{`\\psi(0) = 0`}</Tex>, so only the odd
-              states of the symmetric well survive — and none at all below{" "}
-              <Tex>{`R = \\pi/2`}</Tex>.
+              {t.rich("well.wallNote", {
+                psi0: () => <Tex>{`\\psi(0) = 0`}</Tex>,
+                r: () => <Tex>{`R = \\pi/2`}</Tex>,
+              })}
             </div>
           </div>
 
@@ -255,7 +259,7 @@ export function InfiniteLeftWellStates({
                   <th className="pb-1 text-right font-normal">
                     <Tex>{`E/V_0`}</Tex>
                   </th>
-                  <th className="pb-1 text-right font-normal">out</th>
+                  <th className="pb-1 text-right font-normal">{t("well.out")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -277,30 +281,30 @@ export function InfiniteLeftWellStates({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border bg-surface/40 px-4 py-2.5 text-xs text-muted">
         <span>
           {states.length > 0
-            ? `${states.length} bound state${
-                states.length === 1 ? "" : "s"
-              } — odd branch${states.length === 1 ? "" : "es"} ${states
-                .map((s) => s.branch)
-                .join(", ")}`
+            ? `${t("well.boundStates", { count: states.length })} — ${t("well.oddBranches", {
+                count: states.length,
+              })} ${states.map((s) => s.branch).join(", ")}`
             : settled
-              ? "no bound state — the wall costs this well its ground state"
-              : "solving…"}
+              ? t("well.noneHalf")
+              : t("solvingLower")}
         </span>
         {/* See FiniteWellGraphical: just past a threshold the newest state's
             tail outruns the solver box, so the count can fall one short of the
             construction's. */}
         {missing > 0 && (
           <span className="shrink-0">
-            {missing} more predicted, too diffuse for the solver box
+            {t("well.missing", { count: missing })}
           </span>
         )}
         {states.length > 0 && (
           <span className="ml-auto shrink-0">
-            highest state leaks{" "}
-            <span className="font-mono text-foreground">
-              {fx((states[states.length - 1].outsideFraction * 100), 1)}%
-            </span>{" "}
-            outside
+            {t.rich("well.leaks", {
+              pct: () => (
+                <span className="font-mono text-foreground">
+                  {fx(states[states.length - 1].outsideFraction * 100, 1)} %
+                </span>
+              ),
+            })}
           </span>
         )}
       </div>
