@@ -416,8 +416,8 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-618",
         "source": "mnemo#618",
         "statement": {
-          "en": "A quantum particle of mass $m$ is in an infinite potential well: $V=0$ on $]0,a[$ and $V=\\infty$ elsewhere. Why must the stationary wave function $\\psi$ vanish outside $[0,a]$?",
-          "fr": "Une particule quantique de masse $m$ est dans un puits de potentiel infini : $V=0$ sur $]0,a[$ et $V=\\infty$ ailleurs. Pourquoi la fonction d'onde stationnaire $\\psi$ doit-elle être nulle hors de $[0,a]$ ?"
+          "en": "A quantum particle of mass $m$ is in an infinite potential well: $V=0$ on $]0,L[$ and $V=\\infty$ elsewhere. Why must the stationary wave function $\\psi$ vanish outside $[0,L]$?",
+          "fr": "Une particule quantique de masse $m$ est dans un puits de potentiel infini : $V=0$ sur $]0,L[$ et $V=\\infty$ ailleurs. Pourquoi la fonction d'onde stationnaire $\\psi$ doit-elle être nulle hors de $[0,L]$ ?"
         },
         "choices": [
           {
@@ -429,8 +429,8 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
           },
           {
             "text": {
-              "en": "Otherwise the wave function would not be normalisable on the interval $[0,a]$",
-              "fr": "Sinon la fonction d'onde ne serait pas normalisable sur l'intervalle $[0,a]$"
+              "en": "Otherwise the wave function would not be normalisable on the interval $[0,L]$",
+              "fr": "Sinon la fonction d'onde ne serait pas normalisable sur l'intervalle $[0,L]$"
             }
           },
           {
@@ -455,14 +455,14 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "id": "qm-622",
         "source": "mnemo#622",
         "statement": {
-          "en": "In an infinite well of width $a$, one solves $-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$ on $[0,a]$ with $\\psi(0)=\\psi(a)=0$. Where does the quantisation of energy come from?",
-          "fr": "Dans un puits infini de largeur $a$, on résout $-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$ sur $[0,a]$ avec $\\psi(0)=\\psi(a)=0$. D'où vient la quantification de l'énergie ?"
+          "en": "In an infinite well of width $L$, one solves $-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$ on $[0,L]$ with $\\psi(0)=\\psi(L)=0$. Where does the quantisation of energy come from?",
+          "fr": "Dans un puits infini de largeur $L$, on résout $-\\frac{\\hbar^2}{2m}\\psi''=E\\psi$ sur $[0,L]$ avec $\\psi(0)=\\psi(L)=0$. D'où vient la quantification de l'énergie ?"
         },
         "choices": [
           {
             "text": {
-              "en": "From $\\psi(0)=0$, which gives $\\psi\\propto\\sin kx$, then from $\\psi(a)=0$, which imposes $ka=n\\pi$",
-              "fr": "De $\\psi(0)=0$ qui donne $\\psi\\propto\\sin kx$, puis de $\\psi(a)=0$ qui impose $ka=n\\pi$"
+              "en": "From $\\psi(0)=0$, which gives $\\psi\\propto\\sin kx$, then from $\\psi(L)=0$, which imposes $kL=n\\pi$",
+              "fr": "De $\\psi(0)=0$ qui donne $\\psi\\propto\\sin kx$, puis de $\\psi(L)=0$ qui impose $kL=n\\pi$"
             },
             "correct": true
           },
@@ -474,20 +474,20 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
           },
           {
             "text": {
-              "en": "From the continuity of $\\psi'$ at $a$, which forces $k$ to be an integer",
-              "fr": "De la continuité de $\\psi'$ en $a$, qui impose $k$ entier"
+              "en": "From the continuity of $\\psi'$ at $L$, which forces $k$ to be an integer",
+              "fr": "De la continuité de $\\psi'$ en $L$, qui impose $k$ entier"
             }
           },
           {
             "text": {
-              "en": "From the condition $\\psi(0)=0$ alone, which already imposes $k=n\\pi/a$",
-              "fr": "De la condition $\\psi(0)=0$ seule, qui impose déjà $k=n\\pi/a$"
+              "en": "From the condition $\\psi(0)=0$ alone, which already imposes $k=n\\pi/L$",
+              "fr": "De la condition $\\psi(0)=0$ seule, qui impose déjà $k=n\\pi/L$"
             }
           }
         ],
         "explanation": {
-          "en": "The condition at $0$ eliminates the cosine, the one at $a$ restricts $k$ to $n\\pi/a$. Normalisation only fixes the constant $C$, not $k$. $\\psi'$ is not continuous and plays no role. The condition at $0$ alone does not constrain $k$.",
-          "fr": "La condition en $0$ élimine le cosinus, celle en $a$ restreint $k$ à $n\\pi/a$. La normalisation ne fixe que la constante $C$, pas $k$. $\\psi'$ n'est pas continue et n'intervient pas. La condition en $0$ seule ne contraint pas $k$."
+          "en": "The condition at $0$ eliminates the cosine, the one at $L$ restricts $k$ to $n\\pi/L$. Normalisation only fixes the constant $C$, not $k$. $\\psi'$ is not continuous and plays no role. The condition at $0$ alone does not constrain $k$.",
+          "fr": "La condition en $0$ élimine le cosinus, celle en $L$ restreint $k$ à $n\\pi/L$. La normalisation ne fixe que la constante $C$, pas $k$. $\\psi'$ n'est pas continue et n'intervient pas. La condition en $0$ seule ne contraint pas $k$."
         }
       },
       {
