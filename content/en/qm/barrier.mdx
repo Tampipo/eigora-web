@@ -1,5 +1,7 @@
 ## Tunneling Through a Barrier
 
+<Prerequisites module="barrier" />
+
 <Quiz module="barrier" part="entry" />
 
 <Quiz module="barrier" part="trap" />
@@ -38,7 +40,7 @@ This is the exact result — valid at any energy, not just deep in the tunneling
 
 For the barrier used in the simulation below ($V_0 = 3$, $a = 1$) and a particle at the wavepacket's central wavenumber $k_0 = 2$ ($E(k_0) = 2$, so $\varepsilon = 2/3$, $\sigma = 6$): $T \approx 0.192$. Watch for this number further down — it's *not* what the simulation measures.
 
-### The deep-tunneling approximation
+<Theory title="The deep-tunneling approximation">
 
 When the barrier is opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ and the exact formula above reduces to the familiar
 
@@ -47,6 +49,8 @@ T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \qua
 $$
 
 — the approximation usually quoted for tunneling, and a good one once the barrier is thick or high enough. It breaks down as $E \to V_0$, where the exact formula must be used instead.
+
+</Theory>
 
 ### Watching it happen
 
@@ -77,3 +81,15 @@ The exponential sensitivity of $T$ to the gap width $a$ — not just to its exis
 <Video src="/videos/STMSurfaceZoom.mp4" caption="A tip scans a bumpy sample surface — the faint flux of electrons tunneling from sample to tip brightens over the bumps, where the gap is smallest. Zooming in on the tallest point flattens into the same constant-height scan seen from directly side-on: the tunneling current traces the transmission coefficient, sharply peaked wherever the gap narrows." />
 
 <Quiz module="barrier" part="exercises" />
+
+<Pitfall>
+
+Thinking the particle “loses energy” crossing the barrier. Each component of the packet keeps its energy: what decays inside the barrier is the amplitude of the wave function. The transmitted part is even, on average, more energetic than the incident packet, since $T(E)$ favours high energies.
+
+</Pitfall>
+
+<Bridge module="barrier">
+
+Moving to more dimensions. In the two-dimensional well, the same logic of eigenstates and boundary conditions returns, but separating the variables brings in something new: degeneracy.
+
+</Bridge>

@@ -1,5 +1,7 @@
 ## Effet tunnel
 
+<Prerequisites module="barrier" />
+
 <Quiz module="barrier" part="entry" />
 
 <Quiz module="barrier" part="trap" />
@@ -38,7 +40,7 @@ C'est le résultat exact — valable à toute énergie, et pas seulement au cœu
 
 Pour la barrière utilisée dans la simulation ci-dessous ($V_0 = 3$, $a = 1$) et une particule au nombre d'onde central du paquet, $k_0 = 2$ ($E(k_0) = 2$, soit $\varepsilon = 2/3$, $\sigma = 6$) : $T \approx 0{,}192$. Retenez ce nombre — ce n'est *pas* ce que mesure la simulation.
 
-### L'approximation en régime tunnel profond
+<Theory title="L'approximation en régime tunnel profond">
 
 Lorsque la barrière est opaque ($\sqrt{\sigma(1-\varepsilon)} \gg 1$), $\sinh(x) \approx \tfrac{1}{2} e^{x}$ et la formule exacte ci-dessus se réduit à la forme familière
 
@@ -47,6 +49,8 @@ T \approx 16 \, \frac{E}{V_0}\left(1 - \frac{E}{V_0}\right) e^{-2\kappa a}, \qua
 $$
 
 — l'approximation habituellement citée pour l'effet tunnel, et une bonne approximation dès que la barrière est suffisamment épaisse ou haute. Elle cesse d'être valable quand $E \to V_0$, où il faut utiliser la formule exacte.
+
+</Theory>
 
 ### En pratique
 
@@ -77,3 +81,15 @@ La sensibilité exponentielle de $T$ à la largeur $a$ de la barrière — et pa
 <Video src="/videos/STMSurfaceZoom.mp4" caption="Une pointe balaie une surface d'échantillon accidentée — le faible flux d'électrons passant par effet tunnel de l'échantillon vers la pointe s'intensifie au-dessus des bosses, là où l'espace est le plus faible. Le zoom sur le point le plus haut aplatit la vue en ce même balayage à hauteur constante vu de profil : le courant tunnel suit le coefficient de transmission, fortement piqué là où l'espace se resserre." />
 
 <Quiz module="barrier" part="exercises" />
+
+<Pitfall>
+
+Penser que la particule « perd de l'énergie » en traversant la barrière. Chaque composante du paquet garde son énergie : ce qui décroît dans la barrière, c'est l'amplitude de la fonction d'onde. La partie transmise est même, en moyenne, plus énergétique que le paquet incident, puisque $T(E)$ favorise les hautes énergies.
+
+</Pitfall>
+
+<Bridge module="barrier">
+
+Le passage à plusieurs dimensions. Dans le puits à deux dimensions, on retrouve la même logique d'états propres et de conditions aux bords, mais la séparation des variables fait apparaître un phénomène nouveau : la dégénérescence.
+
+</Bridge>

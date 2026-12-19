@@ -1,5 +1,7 @@
 ## L'équation de Schrödinger
 
+<Prerequisites module="schrodinger" />
+
 <Quiz module="schrodinger" part="entry" />
 
 <Quiz module="schrodinger" part="trap" />
@@ -13,6 +15,9 @@ $$
 où $|\psi(t)\rangle$ est le vecteur d'état du système à l'instant $t$, $\hat{H}$ est l'opérateur hamiltonien qui représente l'énergie totale du système, et $\hbar$ est la constante de Planck réduite. Cette équation est fondamentale pour comprendre le comportement des particules à l'échelle quantique, et elle sert de base à de nombreuses applications en physique et en chimie.
 
 Toute la subtilité de l'équation se cache dans la définition de l'opérateur hamiltonien. Pour un système de particules non relativistes, l'hamiltonien est généralement composé d'un terme cinétique et d'un terme potentiel. De manière général, cet opérateur possède des états propres $|\phi_n\rangle$ associés à des valeurs propres $E_n$ qui représentent les énergies quantifiées du système. Lorsque le spectre est discret, ce que l'on suppose ici, ces états propres forment une base orthonormée de l'espace des états (car l'hamiltonien est un opérateur hermitien) ; pour un spectre continu, la somme devient une intégrale et les états propres ne sont normalisables qu'au sens des distributions, et l'état quantique du système peut être exprimé comme une combinaison linéaire de ces états propres :
+
+<Theory title="Dérivation : une équation par coefficient $c_n(t)$">
+
 $$
 \frac{d}{dt} |\psi(t)\rangle = -\frac{i}{\hbar} \sum_n E_n c_n(t) |\phi_n\rangle,
 $$
@@ -21,6 +26,9 @@ où $c_n(t)$ sont les coefficients de la combinaison linéaire. Connaissant l'é
 $$
 \frac{d}{dt} c_n(t) = -\frac{i}{\hbar} E_n c_n(t) \implies c_n(t) = c_n(0) e^{-i E_n t / \hbar}.
 $$
+
+</Theory>
+
 
 et l'état quantique à l'instant $t$ est donc donné par
 
@@ -65,3 +73,15 @@ $$
 et de décomposer un état à n'importe quel instant sur cette base pour connaitre son évolution à tout instant ultérieur (et également antérieur). L'équation aux valeurs propres est appelée l'équation de Schrödinger stationnaire.
 
 <Quiz module="schrodinger" part="exercises" />
+
+<Pitfall>
+
+Croire que l'évolution fait « passer » le système d'un niveau d'énergie à l'autre. Sous un hamiltonien indépendant du temps, les probabilités $|c_n|^2$ de mesurer chaque énergie sont figées : seules les phases relatives tournent. Ce qui oscille, ce sont les probabilités d'une observable qui ne commute pas avec $\hat H$.
+
+</Pitfall>
+
+<Bridge module="schrodinger">
+
+Tout se ramène à résoudre $\hat H|\phi\rangle = E|\phi\rangle$. La page suivante le fait pour un vrai potentiel, le puits fini : l'équation aux valeurs propres devient une équation différentielle avec des conditions de raccordement, et l'on compte les états liés qu'elle admet.
+
+</Bridge>

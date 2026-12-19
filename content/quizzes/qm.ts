@@ -6,7 +6,8 @@
 // shuffled at display time (lib/quiz.ts).
 //
 // Generated once from the Mnemo export, then edited by hand: edit this file
-// directly, there is no generator to re-run.
+// directly, there is no generator to re-run. The numeric and slider exercises
+// (no `source`) are not from Mnemo: they were written for the barrier page.
 
 import type { PageQuiz } from "@/lib/quiz";
 
@@ -1042,6 +1043,73 @@ export const QM_QUIZZES: Record<QmQuizModule, PageQuiz> = {
         "explanation": {
           "en": "Since $\\psi$ is continuous, hence bounded near 0, $\\int E\\psi\\,dx\\sim 2\\varepsilon E\\psi\\to0$, whereas the integral of the delta gives $\\alpha\\psi(0)$ independently of $\\varepsilon$. The energy is not zero. $\\psi(0)$ is not zero in general (otherwise there would be no jump). There is no cancellation with the delta term: it is balanced by the jump of $\\psi'$.",
           "fr": "$\\psi$ étant continue donc bornée près de 0, $\\int E\\psi\\,dx\\sim 2\\varepsilon E\\psi\\to0$, alors que l'intégrale du delta vaut $\\alpha\\psi(0)$ indépendamment de $\\varepsilon$. L'énergie n'est pas nulle. $\\psi(0)$ n'est pas nulle en général (sinon il n'y aurait pas de saut). Il n'y a aucune compensation avec le terme delta : celui-ci est équilibré par le saut de $\\psi'$."
+        }
+      },
+      {
+        "kind": "numeric",
+        "id": "barrier-num-1",
+        "statement": {
+          "en": "For the initial settings of the simulation ($V_0 = 3$, $a = 1$, $E(k_0) = 2$, in atomic units $\\hbar = m = 1$), compute the exact plane-wave transmission coefficient $T(E(k_0))$ with the formula on this page. Give three decimals.",
+          "fr": "Pour les réglages initiaux de la simulation ($V_0 = 3$, $a = 1$, $E(k_0) = 2$, en unités atomiques $\\hbar = m = 1$), calculez le coefficient de transmission exact de l'onde plane, $T(E(k_0))$, avec la formule de la page. Donnez trois décimales."
+        },
+        "answer": 0.192,
+        "tolerance": 0.002,
+        "hints": [
+          {
+            "en": "Start with $\\varepsilon = E/V_0$ and $\\sigma = 2mV_0a^2/\\hbar^2$.",
+            "fr": "Commencez par $\\varepsilon = E/V_0$ et $\\sigma = 2mV_0a^2/\\hbar^2$."
+          },
+          {
+            "en": "Here $E < V_0$: the $\\sinh$ formula applies.",
+            "fr": "Ici $E < V_0$ : c'est la formule en $\\sinh$ qui s'applique."
+          },
+          {
+            "en": "$\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2}$.",
+            "fr": "$\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2}$."
+          }
+        ],
+        "explanation": {
+          "en": "$\\varepsilon = 2/3$ and $\\sigma = 6$, so $\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2} \\approx 1.414$ and $\\sinh^2\\sqrt{2} \\approx 3.746$. The denominator is $4\\varepsilon(1-\\varepsilon) = 8/9$, hence $T = \\left[1 + 3.746 \\times 9/8\\right]^{-1} \\approx 0.192$. This is the value the simulation shows for the plane wave, not the fraction the packet transmits.",
+          "fr": "$\\varepsilon = 2/3$ et $\\sigma = 6$, donc $\\sqrt{\\sigma(1-\\varepsilon)} = \\sqrt{2} \\approx 1{,}414$ et $\\sinh^2\\sqrt{2} \\approx 3{,}746$. Le dénominateur vaut $4\\varepsilon(1-\\varepsilon) = 8/9$, d'où $T = \\left[1 + 3{,}746 \\times 9/8\\right]^{-1} \\approx 0{,}192$. C'est la valeur que la simulation affiche pour l'onde plane, pas la fraction transmise par le paquet."
+        }
+      },
+      {
+        "kind": "slider",
+        "id": "barrier-slider-1",
+        "sim": "barrier",
+        "statement": {
+          "en": "Find settings for which the plane wave barely gets through, while the packet is more than 5% transmitted. Set the simulation's sliders, wait for the run to finish, then check.",
+          "fr": "Trouvez des réglages pour lesquels l'onde plane ne passe presque pas, alors que le paquet est transmis à plus de 5 %. Réglez les curseurs de la simulation, attendez la fin du calcul, puis vérifiez."
+        },
+        "conditions": [
+          {
+            "quantity": "planeT",
+            "op": "<",
+            "value": 0.01
+          },
+          {
+            "quantity": "packetT",
+            "op": ">",
+            "value": 0.05
+          }
+        ],
+        "hints": [
+          {
+            "en": "For $T(E(k_0))$ to be tiny, the barrier must be high and wide compared with $E(k_0)$.",
+            "fr": "Pour que $T(E(k_0))$ soit minuscule, la barrière doit être haute et large devant $E(k_0)$."
+          },
+          {
+            "en": "For the average to stay large, some components of the packet must come close to $V_0$: a packet spread in energy, hence narrow in position (small $\\sigma$).",
+            "fr": "Pour que la moyenne reste grande, il faut que des composantes du paquet approchent $V_0$ : un paquet étalé en énergie, donc étroit en position (petit $\\sigma$)."
+          },
+          {
+            "en": "Try $E(k_0)$ a little below $V_0$, with a large $a$.",
+            "fr": "Essayez $E(k_0)$ un peu sous $V_0$, avec $a$ grand."
+          }
+        ],
+        "explanation": {
+          "en": "For instance $E(k_0) = 6$, $V_0 = 8$, $a = 2$, $\\sigma = 1$ gives $T(E(k_0)) \\approx 0.001$ but $\\langle T(E)\\rangle \\approx 0.076$. Below the barrier, $T(E)$ grows exponentially with $E$: the average is dominated by the high-energy tail of the packet, part of which comes close to or above $V_0$ and gets almost entirely through. A packet narrower in momentum (large $\\sigma$) shrinks the gap.",
+          "fr": "Par exemple $E(k_0) = 6$, $V_0 = 8$, $a = 2$, $\\sigma = 1$ donne $T(E(k_0)) \\approx 0{,}001$ mais $\\langle T(E)\\rangle \\approx 0{,}076$. Sous la barrière, $T(E)$ croît exponentiellement avec $E$ : la moyenne est dominée par la queue haute de la distribution en énergie, dont une partie approche ou dépasse $V_0$ et passe presque entièrement. Un paquet plus étroit en impulsion (grand $\\sigma$) réduit cet écart."
         }
       }
     ]

@@ -1,5 +1,7 @@
 ## Counting the Bound States
 
+<Prerequisites module="well-bound-states" />
+
 <Quiz module="well-bound-states" part="entry" />
 
 <Quiz module="well-bound-states" part="trap" />
@@ -82,7 +84,7 @@ The construction gives the energies; the wavefunctions follow from them. Each st
 
 Two features have no counterpart in the infinite well. The wavefunctions do not stop at the walls: each decays outside as $e^{-\beta|x|}$, over a length $1/\beta = a/Y$. And that leakage is not uniform across the ladder — the *lower* a state sits, the larger its $Y$ and the tighter it is held, while the topmost state, barely bound, can have a substantial fraction of its probability outside the well entirely. Push $R$ down toward a threshold and watch the highest state spread out and let go.
 
-### Recovering the infinite well
+<Theory title="Recovering the infinite well (limit $R \to \infty$)">
 
 Let $R \to \infty$. The circle becomes enormous, and it meets each branch far up where the curve is nearly vertical — that is, close to the asymptote $X \to (n+1)\pi/2$. Then $ka \to (n+1)\pi/2$, and with $L = 2a$,
 
@@ -91,6 +93,8 @@ E_n + V_0 = \frac{\hbar^2k^2}{2m} \longrightarrow \frac{\hbar^2\pi^2(n+1)^2}{2mL
 $$
 
 the infinite-well spectrum, measured from the bottom of the well. The finite well's states are the infinite well's, pulled down and pushed out by the finite wall — and $R$ measures how much of that idealization survives.
+
+</Theory>
 
 ### A wall on the left
 
@@ -120,3 +124,15 @@ $$
 Drag $R$ below $\pi/2$ and the figure empties out — the well holds nothing. The vertical line at $x = a$ marks the one open edge: that is the only side the states can leak from, and the only side they do.
 
 <Quiz module="well-bound-states" part="exercises" />
+
+<Pitfall>
+
+Imposing $\psi = 0$ at the edges of a finite well, as for the infinite well. That condition only holds for an infinite wall. For a finite wall, $\psi$ and $\psi'$ are matched, and the wave function spills into the classically forbidden region.
+
+</Pitfall>
+
+<Bridge module="well-bound-states">
+
+We looked at energies $E < 0$, where the particle stays trapped. The next page crosses to the other side of the spectrum, $E > 0$: no more quantisation, scattering states, and a particle getting through a barrier higher than its energy.
+
+</Bridge>

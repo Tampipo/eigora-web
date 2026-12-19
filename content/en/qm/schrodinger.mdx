@@ -1,5 +1,7 @@
 ## The Schrödinger equation
 
+<Prerequisites module="schrodinger" />
+
 <Quiz module="schrodinger" part="entry" />
 
 <Quiz module="schrodinger" part="trap" />
@@ -13,6 +15,9 @@ $$
 where $|\psi(t)\rangle$ is the state vector of the system at time $t$, $\hat{H}$ is the Hamiltonian operator representing the total energy of the system, and $\hbar$ is the reduced Planck constant. This equation is fundamental to understanding how particles behave at the quantum scale, and it underpins a great many applications in physics and chemistry.
 
 All of the equation's subtlety hides in the definition of the Hamiltonian operator. For a system of non-relativistic particles, the Hamiltonian is generally made of a kinetic term and a potential term. In general this operator has eigenstates $|\phi_n\rangle$ with eigenvalues $E_n$, the quantised energies of the system. When the spectrum is discrete, as assumed here, those eigenstates form an orthonormal basis of the state space (the Hamiltonian being Hermitian); for a continuous spectrum the sum becomes an integral and the eigenstates are normalisable only in the sense of distributions, and the quantum state of the system can be written as a linear combination of them:
+
+<Theory title="Derivation: one equation per coefficient $c_n(t)$">
+
 $$
 \frac{d}{dt} |\psi(t)\rangle = -\frac{i}{\hbar} \sum_n E_n c_n(t) |\phi_n\rangle,
 $$
@@ -21,6 +26,9 @@ where the $c_n(t)$ are the coefficients of that combination. Knowing the state a
 $$
 \frac{d}{dt} c_n(t) = -\frac{i}{\hbar} E_n c_n(t) \implies c_n(t) = c_n(0) e^{-i E_n t / \hbar}.
 $$
+
+</Theory>
+
 
 and so the quantum state at time $t$ is given by
 
@@ -65,3 +73,15 @@ $$
 and to decompose a state on that basis at any one instant, to know its evolution at every later instant (and every earlier one too). That eigenvalue equation is called the time-independent Schrödinger equation.
 
 <Quiz module="schrodinger" part="exercises" />
+
+<Pitfall>
+
+Believing that time evolution moves the system “from one energy level to another”. Under a time-independent Hamiltonian, the probabilities $|c_n|^2$ of measuring each energy are frozen: only the relative phases turn. What oscillates are the probabilities of an observable that does not commute with $\hat H$.
+
+</Pitfall>
+
+<Bridge module="schrodinger">
+
+Everything comes down to solving $\hat H|\phi\rangle = E|\phi\rangle$. The next page does it for an actual potential, the finite well: the eigenvalue equation becomes a differential equation with matching conditions, and we count the bound states it admits.
+
+</Bridge>
