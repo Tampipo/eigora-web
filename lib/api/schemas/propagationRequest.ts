@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Method } from './method';
+import type { PropagationRequestMaxAngle } from './propagationRequestMaxAngle';
 
 /**
  * A plane wave through identical slits, and the region behind them:
@@ -29,6 +30,8 @@ export interface PropagationRequest {
    */
   spacing?: number;
   method?: Method;
+  /** keep only the plane waves closer to the z axis than this, in radians */
+  max_angle?: PropagationRequestMaxAngle;
   /**
    * @minimum 2
    * @maximum 20

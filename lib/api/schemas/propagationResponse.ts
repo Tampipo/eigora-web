@@ -7,10 +7,16 @@
  */
 import type { ComplexFieldSchema } from './complexFieldSchema';
 import type { PatternSchema } from './patternSchema';
+import type { PropagationResponseSpotItem } from './propagationResponseSpotItem';
+import type { PropagationResponseError } from './propagationResponseError';
 
 export interface PropagationResponse {
   x: number[];
   z: number[];
   field: ComplexFieldSchema;
   pattern: PatternSchema;
+  /** for each z, width around the axis that holds 80% of the light, null when it is wider than the window */
+  spot: PropagationResponseSpotItem[];
+  /** for each z, largest gap in intensity with the exact field, as a fraction of its brightest point; null for the exact method */
+  error: PropagationResponseError;
 }

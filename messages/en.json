@@ -158,6 +158,21 @@
         "title": "Diffraction by slits",
         "summary": "Light through one or several slits: reading their number, width and spacing in the pattern they send far away.",
         "tags": "diffraction, interference, grating, Fourier transform"
+      },
+      "propagation": {
+        "title": "Propagation of the field",
+        "summary": "A beam is a sum of plane waves: why it spreads, and the thinnest spot one can get at a given distance.",
+        "tags": "propagation, plane wave, beam, Fourier transform, evanescent waves, Huygens"
+      },
+      "approximations": {
+        "title": "Approximations and their limits",
+        "summary": "Fresnel and Fraunhofer against the exact field: what each one drops, and the distance from which it is allowed.",
+        "tags": "Fresnel, Fraunhofer, far field, paraxial approximation, small angles"
+      },
+      "light": {
+        "title": "Light as fields",
+        "summary": "A field that oscillates at every point, summed up by an amplitude and a phase. Adding two lights, and sometimes getting darkness.",
+        "tags": "electric field, plane wave, complex amplitude, phase, interference, intensity"
       }
     }
   },
@@ -474,12 +489,7 @@
       "models": "solid: Einstein crystal · gas: ideal"
     },
     "slits": {
-      "view": {
-        "wave": "Wave",
-        "intensity": "Intensity"
-      },
       "canvas": "Light behind {slits, plural, one {one slit of width {width}} other {# slits of width {width}, spaced by {spacing}}}, in wavelengths, and the pattern received on a screen at distance {z}. Drag the screen, or use the z slider, to move it.",
-      "screen": "distance to the screen",
       "count": "number of slits",
       "width": "width of one slit",
       "spacing": "spacing",
@@ -493,9 +503,6 @@
       "challenge": {
         "title": "Challenge: which slits made this pattern?",
         "intro": "Set the slits until you cover the grey area, then check.",
-        "check": "Check",
-        "show": "Show the answer",
-        "next": "Next pattern",
         "done": "Every pattern has been read.",
         "slits": {
           "name": "number of slits",
@@ -597,6 +604,89 @@
       "increase": "Increase {what}",
       "title": "{label} orbital"
     },
-    "unitsWith": "units with"
+    "unitsWith": "units with",
+    "wave": {
+      "wave": "Wave",
+      "intensity": "Intensity",
+      "distance": "distance to the screen"
+    },
+    "challenge": {
+      "check": "Check",
+      "show": "Show the answer",
+      "next": "Next level"
+    },
+    "beam": {
+      "canvas": "Light behind a slit {width} wavelengths wide. Two dashed lines mark the spot, which holds 80% of the light.",
+      "sum": "Sum of the plane waves tilted by at most {angle} degrees, taken from the light of a slit one wavelength wide. Two dashed lines mark the spot, which holds 80% of the light.",
+      "width": "width of the slit",
+      "tilt": "largest tilt",
+      "spot": "width of the spot at z = {z} λ (80% of the light)",
+      "wider": "over {max} λ",
+      "angle": "direction θ (degrees)",
+      "light": "per plane wave (max = 1)",
+      "challenge": {
+        "title": "Challenge: the thinnest spot",
+        "intro": "The screen is at {z} λ. Which slit width gives the thinnest spot there?",
+        "blind": "The screen is now at {z} λ, and the map is hidden. Predict the best slit from the previous three, then check.",
+        "hidden": "The map appears when you check.",
+        "name": "slit of {width} λ",
+        "narrow": "too narrow: the light spreads before the screen",
+        "wide": "too wide: the spot is already large at the start",
+        "done": "Best slits: 2.4 λ, 3.5 λ, 4.7 λ and 5.9 λ, for screens at 4, 9, 16 and 25 λ. The rule is explained just below."
+      }
+    },
+    "approx": {
+      "map": "Map:",
+      "exact": "exact",
+      "fresnel": "Fresnel",
+      "fraunhofer": "Fraunhofer",
+      "canvas": "Light behind a slit {width} wavelengths wide, {method} calculation. Drag the screen, or use the z slider, to move it.",
+      "gapAt": "gap at z = {z} λ, at the worst point",
+      "light": "light on the screen",
+      "gap": "gap with the exact field",
+      "challenge": {
+        "title": "Challenge: when is it far?",
+        "intro": "Slit of {width} λ. Which is the closest screen on which Fraunhofer is off by less than 5%?",
+        "blind": "Slit of {width} λ, with the gap hidden. Predict this distance from the previous three, then check.",
+        "gap": "gap of Fraunhofer on the screen",
+        "hidden": "The comparison appears when you check.",
+        "name": "screen at {z} λ",
+        "close": "too close: the gap is above 5%",
+        "far": "the gap is well below 5%, but a closer screen is enough",
+        "done": "5.3 λ, 10.7 λ, 18.1 λ and 27.7 λ, for slits of 2, 3, 4 and 5 λ: a little more than a²/λ each time."
+      }
+    },
+    "phasors": {
+      "label": "On the left, the complex amplitudes at the chosen point, drawn as arrows that turn. On the right, their height as time passes: this is the field at that place.",
+      "time": "time ({count} periods)"
+    },
+    "light": {
+      "canvas": "{count, plural, one {A plane wave} other {# plane waves that cross}}, and the field at the point x = {x}, z = {z}, in wavelengths. Drag the point to move it.",
+      "direction": "direction",
+      "directions": "directions of the two waves",
+      "amplitude": "amplitude",
+      "phase": "starting phase",
+      "intensityAt": "intensity at the chosen point",
+      "alone": "wave {n}",
+      "together": "both together",
+      "wave": "wave",
+      "sum": "sum",
+      "challenge": {
+        "title": "Challenge: put out a point",
+        "intro": "{count, plural, one {One wave already lights} other {# waves already light}} the scene. Set yours so that the circled point stays dark at all times.",
+        "canvas": "The waves already there and yours. The point to put out is at x = {x}, z = {z}, in wavelengths.",
+        "amplitude": {
+          "name": "amplitude",
+          "hint": "your arrow is not as long as the one to cancel"
+        },
+        "phase": {
+          "name": "phase",
+          "hint": "your arrow is not opposite to the one to cancel"
+        },
+        "there": "already there",
+        "yours": "your wave",
+        "done": "All three points are dark. Look at the map in intensity: the light has gone elsewhere."
+      }
+    }
   }
 }

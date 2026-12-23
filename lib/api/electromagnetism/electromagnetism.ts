@@ -8,16 +8,66 @@
 import type {
   HTTPValidationError,
   PropagationRequest,
-  PropagationResponse
+  PropagationResponse,
+  WavesRequest,
+  WavesResponse
 } from '.././schemas';
 
 import { customFetch } from '../../http';
+
+/**
+ * Add plane waves of the same frequency, seen in the (x, z) plane.
+
+The field is the component along y, which all these waves can share: their
+amplitudes then add up as numbers.
+ * @summary Waves
+ */
+export type wavesV1EmWavesPostResponse200 = {
+  data: WavesResponse
+  status: 200
+}
+
+export type wavesV1EmWavesPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type wavesV1EmWavesPostResponseSuccess = (wavesV1EmWavesPostResponse200) & {
+  headers: Headers;
+};
+export type wavesV1EmWavesPostResponseError = (wavesV1EmWavesPostResponse422) & {
+  headers: Headers;
+};
+
+export type wavesV1EmWavesPostResponse = (wavesV1EmWavesPostResponseSuccess | wavesV1EmWavesPostResponseError)
+
+export const getWavesV1EmWavesPostUrl = () => {
+
+
+  
+
+  return `/v1/em/waves`
+}
+
+export const wavesV1EmWavesPost = async (wavesRequest: WavesRequest, options?: RequestInit): Promise<wavesV1EmWavesPostResponse> => {
+  
+  return customFetch<wavesV1EmWavesPostResponse>(getWavesV1EmWavesPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      wavesRequest,)
+  }
+);}
+
 
 /**
  * Send a plane wave through slits and return the field behind them.
 
 Lengths are in wavelengths. `method` chooses between the exact field and its
 two approximations, on the same points so that they can be compared.
+`max_angle` builds the field from part of its plane waves only.
  * @summary Propagation
  */
 export type propagationV1EmPropagationPostResponse200 = {

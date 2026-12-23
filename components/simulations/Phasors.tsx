@@ -1,0 +1,162 @@
+"use client";
+
+// Copyright (C) 2026 Tanguy Marsault - Eigora
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { useTranslations } from "next-intl";
+
+import { COLORS } from "./plot-theme";
+import { PlotLegend } from "./PlotLegend";
+
+// The field at one point: an arrow that turns, and its height drawn against
+// time. The complex amplitudes come from the API. The real axis points up, so
+// that the height of the arrow is the field at that instant.
+
+export interface Phasor {
+  name: string;
+  re: number;
+  im: number;
+}
+
+type Tick = (phase: number) => void;
+
+const [W, H] = [520, 170];
+const [CX, CY, RADIUS] = [85, 85, 72];
+const [T0, T1] = [205, 505];
+const PERIODS = 2;
+export const WAVE_LINES = [COLORS.series[2], COLORS.series[3]];
+const TOTAL = COLORS.reference;
+
+/** What links the arrows to the animated map: give `onFrame` to the map. */
+export function useClock() {
+  const tick = useRef<Tick>(() => {});
+  const onFrame = useCallback<Tick>((phase) => tick.current(phase), []);
+  return { tick, onFrame };
+}
+
+export function Phasors({
+  waves,
+  total,
+  full,
+  tick,
+}: {
+  /** The waves added at this point, drawn tip to tail. */
+  waves: Phasor[];
+  total: Phasor;
+  /** Amplitude that fills the dial. */
+  full: number;
+  tick: RefObject<Tick>;
+}) {
+  const t = useTranslations("sims.phasors");
+  const dial = useRef<SVGGElement | null>(null);
+  const dot = useRef<SVGCircleElement | null>(null);
+  const link = useRef<SVGLineElement | null>(null);
+  const last = useRef(0);
+  const scale = RADIUS / full;
+  const { re, im } = total;
+
+  useEffect(() => {
+    // Moves what turns by hand: a React render per picture would be wasteful.
+    const move: Tick = (phase) => {
+      last.current = phase;
+      const [c, s] = [Math.cos(2 * Math.PI * phase), Math.sin(2 * Math.PI * phase)];
+      const y = String(CY - scale * (re * c + im * s));
+      const at = String(T0 + (phase / PERIODS) * (T1 - T0));
+      dial.current?.setAttribute("transform", `rotate(${360 * phase} ${CX} ${CY})`);
+      dot.current?.setAttribute("cx", at);
+      dot.current?.setAttribute("cy", y);
+      link.current?.setAttribute("x1", String(CX - scale * (im * c - re * s)));
+      link.current?.setAttribute("x2", at);
+      link.current?.setAttribute("y1", y);
+      link.current?.setAttribute("y2", y);
+    };
+    tick.current = move;
+    move(last.current);
+  }, [tick, scale, re, im]);
+
+  const trace = (p: Phasor) =>
+    Array.from({ length: 121 }, (_, n) => {
+      const angle = (2 * Math.PI * PERIODS * n) / 120;
+      const value = p.re * Math.cos(angle) + p.im * Math.sin(angle);
+      return `${(T0 + ((T1 - T0) * n) / 120).toFixed(1)},${(CY - scale * value).toFixed(1)}`;
+    }).join(" ");
+  const place = ({ re, im }: { re: number; im: number }) =>
+    [CX - scale * im, CY - scale * re] as const;
+
+  const starts = waves.map((_, n) =>
+    waves.slice(0, n).reduce((sum, w) => ({ re: sum.re + w.re, im: sum.im + w.im }), {
+      re: 0,
+      im: 0,
+    }),
+  );
+
+  return (
+    <div>
+      <PlotLegend
+        items={[
+          ...waves.map((w, n) => ({ name: w.name, style: `2px solid ${WAVE_LINES[n]}` })),
+          { name: total.name, style: `3px solid ${TOTAL}` },
+        ]}
+      />
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("label")} className="w-full">
+        <circle cx={CX} cy={CY} r={RADIUS} fill="none" stroke={COLORS.grid} />
+        <line x1={CX} x2={CX} y1={CY - RADIUS} y2={CY + RADIUS} stroke={COLORS.grid} />
+        <line x1={CX - RADIUS} x2={T1} y1={CY} y2={CY} stroke={COLORS.axis} />
+        <line x1={T0} x2={T0} y1={CY - RADIUS} y2={CY + RADIUS} stroke={COLORS.axis} />
+        <text x={T0 + 6} y={CY - RADIUS + 8} fontSize={11} fill={COLORS.muted}>
+          E(t)
+        </text>
+        <text x={T1} y={H - 4} fontSize={11} fill={COLORS.muted} textAnchor="end">
+          {t("time", { count: PERIODS })}
+        </text>
+        {waves.map((w, n) => (
+          <polyline key={n} points={trace(w)} fill="none" stroke={WAVE_LINES[n]} strokeWidth={1.4} />
+        ))}
+        <polyline points={trace(total)} fill="none" stroke={TOTAL} strokeWidth={2.4} />
+        <line ref={link} stroke={COLORS.faint} strokeDasharray="4 4" />
+        <g ref={dial}>
+          {waves.map((w, n) => (
+            <Arrow
+              key={n}
+              from={place(starts[n])}
+              to={place({ re: starts[n].re + w.re, im: starts[n].im + w.im })}
+              color={WAVE_LINES[n]}
+              width={2}
+            />
+          ))}
+          <Arrow from={[CX, CY]} to={place(total)} color={TOTAL} width={3} />
+        </g>
+        <circle ref={dot} r={4.5} fill={TOTAL} />
+      </svg>
+    </div>
+  );
+}
+
+function Arrow({
+  from: [x1, y1],
+  to: [x2, y2],
+  color,
+  width,
+}: {
+  from: readonly [number, number];
+  to: readonly [number, number];
+  color: string;
+  width: number;
+}) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  if (length < 1) return null;
+  const head = Math.min(9, length / 2);
+  const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+  const [bx, by] = [x2 - head * ux, y2 - head * uy];
+  const wing = head / 2.4;
+  return (
+    <>
+      <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} />
+      <polygon
+        points={`${x2},${y2} ${bx - wing * uy},${by + wing * ux} ${bx + wing * uy},${by - wing * ux}`}
+        fill={color}
+      />
+    </>
+  );
+}

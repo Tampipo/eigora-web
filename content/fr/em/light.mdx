@@ -1,0 +1,144 @@
+## La lumière en tant que champs
+
+<Prerequisites chapter="em" module="light" />
+
+<Quiz module="light" part="entry" />
+
+<Quiz module="light" part="trap" />
+
+La lumière est un champ électrique et un champ magnétique qui oscillent et avancent ensemble. En chaque point, le champ électrique prend une valeur, tantôt positive, tantôt négative. Deux nombres suffisent à décrire cette oscillation : une amplitude et une phase. On apprend ici à les lire, puis à additionner deux lumières.
+
+### Une onde
+
+<OneWave
+  caption={
+    <>
+      La carte montre le champ électrique dans tout le plan : bleu quand il est
+      positif, orange quand il est négatif, noir quand il est nul. La
+      flèche de gauche donne la direction de l'onde : θ est son angle avec
+      l'axe z, l'horizontale de la carte. Faites
+      glisser le cercle blanc pour choisir un point. En dessous, le champ en ce
+      point : une flèche qui tourne, et sa hauteur au cours du temps. Les
+      longueurs sont en longueurs d'onde.
+    </>
+  }
+/>
+
+Trois choses à essayer :
+
+- **Déplacer le point le long d'une crête.** Rien ne change : tous les points d'une crête oscillent ensemble.
+- **Le déplacer dans la direction de l'onde.** La courbe se décale. Au bout d'une demi-longueur d'onde, elle est opposée ; au bout d'une longueur d'onde, elle est revenue à l'identique.
+- **Changer la phase de départ.** Toutes les crêtes se déplacent, mais l'intensité ne bouge pas.
+
+### Une oscillation, deux nombres
+
+En un point donné, le champ oscille comme $A\cos(\omega t - \varphi)$. L'amplitude $A$ dit de combien, la phase $\varphi$ dit avec quel retard. On range les deux dans un seul nombre complexe, $E = A\,e^{i\varphi}$, et le champ réel s'en déduit à tout instant :
+
+$$
+E(t) = \mathrm{Re}\!\left[E\, e^{-i\omega t}\right] = A\cos(\omega t - \varphi)
+$$
+
+C'est la flèche de la figure. Sa longueur est $A$, son angle au départ, compté depuis la verticale, est $\varphi$, et le facteur $e^{-i\omega t}$ la fait tourner. Le temps est ainsi mis de côté : il suffit de connaître le nombre $E$ en chaque point.
+
+Pour une onde plane qui avance dans la direction du vecteur $\vec k$, ce nombre a partout le même module, et sa phase augmente régulièrement le long du chemin :
+
+$$
+E(\vec r) = A\, e^{i(\vec k\cdot\vec r + \varphi_0)}, \qquad k = \frac{\omega}{c} = \frac{2\pi}{\lambda}
+$$
+
+<Quiz module="light" part="check" />
+
+### Ce que voit l'œil
+
+La lumière verte oscille environ $6\times10^{14}$ fois par seconde. Ni l'œil ni une caméra ne suit ce mouvement. Ils mesurent une énergie, donc la moyenne du carré du champ, qui est proportionnelle à $|E|^2$. On appelle ici **intensité** la quantité
+
+$$
+I = |E|^2
+$$
+
+La phase n'y apparaît pas. Pour une onde seule, elle est invisible. Tout change avec deux ondes.
+
+### Deux ondes
+
+Croisons deux ondes de même fréquence. L'une monte, l'autre descend, toutes les deux du même angle θ par rapport à l'axe $z$, l'horizontale de la carte. À certains endroits, elles se compensent en permanence : on y voit des lignes sombres, parallèles à cet axe.
+
+<TwoWaves
+  caption={
+    <>
+      Sur la carte, les flèches verte et rose donnent les directions des deux
+      ondes, à +θ et −θ de l'axe z. En dessous, les mêmes couleurs désignent
+      leurs champs au point choisi, mis bout à bout ; la flèche blanche est la
+      somme. Passez la carte en intensité pour voir ce
+      qu'un détecteur enregistrerait.
+    </>
+  }
+/>
+
+- **Déplacer le point de haut en bas.** Les deux flèches tournent l'une par rapport à l'autre. Quand elles sont opposées, le champ est nul à tout instant : on est sur une ligne sombre.
+- **Baisser l'amplitude $A_2$.** Les lignes sombres s'éclaircissent : deux flèches de longueurs différentes ne peuvent plus se compenser.
+- **Changer $\varphi_2$.** Les lignes se déplacent sans se déformer. C'est ainsi que la phase devient visible.
+- **Augmenter θ.** Les lignes se resserrent.
+
+Les champs s'additionnent, et l'intensité est le carré du module de la somme. Si $\Delta\varphi$ est l'angle entre les deux flèches :
+
+$$
+I = |E_1 + E_2|^2 = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi
+$$
+
+Deux ondes d'intensité 1 donnent donc tout ce qui est compris entre 0 et 4. Le dernier terme est celui des **interférences**.
+
+On peut en déduire l'écart entre les lignes sombres. Au point $(x, z)$, les phases des deux ondes sont $k(z\cos\theta + x\sin\theta)$ et $k(z\cos\theta - x\sin\theta)$, si $\varphi_2 = 0$. Leur différence, $2kx\sin\theta$, ne dépend que de la hauteur $x$ : c'est pour cela que les lignes sont parallèles à l'axe $z$. On passe d'une ligne sombre à la suivante quand cette différence augmente d'un tour, $2\pi$, donc quand on monte de
+
+$$
+d = \frac{\lambda}{2\sin\theta}
+$$
+
+### À vous d'éteindre la lumière
+
+<DarkPoint />
+
+Il faut deux conditions à la fois : la même amplitude, et des phases opposées. Un casque à réduction de bruit fait exactement cela avec le son. En optique, la couche antireflet d'un verre de lunettes crée une seconde réflexion, réglée pour s'opposer à la première.
+
+L'énergie n'est pas perdue. En moyenne sur une frange claire et une frange sombre, le cosinus s'annule et il reste $I_1 + I_2$. La lumière qui manque dans les lignes sombres se trouve dans les lignes claires.
+
+<Theory title="Et le champ magnétique ?">
+
+Les deux champs sont des vecteurs. Dans une onde plane, $\vec E$, $\vec B$ et la direction de propagation sont perpendiculaires deux à deux. $\vec B$ oscille en phase avec $\vec E$, et son amplitude vaut $E/c$. Connaître l'un donne donc l'autre.
+
+Sur cette page, le champ électrique est perpendiculaire à la figure. Toutes les ondes ont alors la même direction de champ, et on peut les additionner comme de simples nombres. Quand les champs n'ont pas la même direction, il faut les additionner comme des vecteurs, et deux ondes perpendiculaires n'interfèrent plus : c'est le sujet de la polarisation.
+
+</Theory>
+
+<Theory title="Pourquoi la fréquence fixe la longueur d'onde">
+
+Dans le vide, les équations de Maxwell se combinent en une équation d'onde :
+
+$$
+\frac{\partial^2 E}{\partial x^2} + \frac{\partial^2 E}{\partial z^2} = \frac{1}{c^2}\frac{\partial^2 E}{\partial t^2}
+$$
+
+Essayons $e^{i(\vec k\cdot\vec r - \omega t)}$. Chaque dérivée fait sortir un facteur : $-k^2$ à gauche, $-\omega^2/c^2$ à droite. L'onde plane est solution à condition que $k = \omega/c$. L'équation est linéaire, donc une somme de solutions est encore une solution. C'est ce qui permet d'additionner les ondes.
+
+</Theory>
+
+<Theory title="Pourquoi deux lampes ne font pas de franges">
+
+La lumière d'une lampe vient d'un très grand nombre d'atomes, qui émettent chacun sans rapport avec les autres. Sa phase change au hasard, des milliards de fois par seconde au moins. Entre deux lampes, $\Delta\varphi$ prend toutes les valeurs pendant la mesure, $\cos\Delta\varphi$ est nul en moyenne, et on trouve $I = I_1 + I_2$. Les franges existent à chaque instant, mais elles bougent trop vite pour être vues.
+
+Pour les observer, il faut que les deux ondes gardent entre elles une phase fixe. On sépare pour cela une même lumière en deux, par exemple avec deux fentes.
+
+</Theory>
+
+<Quiz module="light" part="exercises" />
+
+<Pitfall>
+
+Penser que la phase est un détail, puisqu'aucun détecteur ne la mesure. Elle ne se voit pas sur une onde seule, mais dès qu'il y en a deux, c'est elle qui décide où il y a de la lumière et où il n'y en a pas. Presque tout ce chapitre consiste à suivre des phases.
+
+</Pitfall>
+
+<Bridge chapter="em" module="light">
+
+Deux ondes planes donnent des lignes régulières. Avec une infinité d'ondes planes, de directions et d'amplitudes bien choisies, on peut fabriquer n'importe quel champ, par exemple un faisceau. C'est aussi le moyen le plus simple de savoir ce que ce faisceau devient plus loin.
+
+</Bridge>

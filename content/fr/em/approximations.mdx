@@ -1,0 +1,110 @@
+## Approximations et leurs limites
+
+<Prerequisites chapter="em" module="approximations" />
+
+<Quiz module="approximations" part="entry" />
+
+<Quiz module="approximations" part="trap" />
+
+La somme d'ondes planes donne le champ exact, mais rarement une formule qu'on peut lire. En pratique, on la remplace souvent par l'une de deux approximations, celle de Fresnel ou celle de Fraunhofer. Toutes deux simplifient la phase des ondes. La question est de savoir à partir de quand on en a le droit.
+
+### Exact, Fresnel, Fraunhofer
+
+<FieldApproximations
+  caption={
+    <>
+      La même fente, calculée de trois façons. Sous la carte, la lumière reçue
+      sur l'écran orange : une approximation est juste quand sa courbe reste
+      dans la bande grise. Tout en bas, l'écart avec le champ exact à chaque
+      distance, au point de l'écran où il est le plus grand, en fraction du
+      maximum exact. La ligne en pointillés marque 5 %.
+    </>
+  }
+/>
+
+Trois choses à essayer :
+
+- **Éloigner l'écran** de 1 λ à 40 λ avec la fente de 3 λ. La courbe de Fresnel rejoint l'exacte vers 4 λ, celle de Fraunhofer vers 11 λ.
+- **Élargir la fente** à 6 λ. Fraunhofer ne devient bon que vers 40 λ : la distance a quadruplé.
+- **Réduire la fente** à 1 λ. Aucune des deux approximations ne passe sous 5 %, même à 40 λ.
+
+### Ce qu'on néglige
+
+On utilise ici la description de Huygens : chaque point $x'$ de la fente envoie une ondelette, qui parcourt la distance $r$ jusqu'au point $x$ de l'écran et prend la phase $kr$. Si l'écran est loin comparé à $x - x'$, on peut développer la racine :
+
+$$
+r = \sqrt{z^2 + (x - x')^2} \approx z + \frac{x^2}{2z} - \frac{x x'}{z} + \frac{x'^2}{2z} - \frac{(x - x')^4}{8z^3}
+$$
+
+Chaque approximation retire des termes de cette somme. Elle est bonne si la phase correspondante, $k$ fois le terme retiré, est petite devant 1 radian.
+
+| | Termes retirés | Condition |
+|---|---|---|
+| **Fresnel** | le dernier | des angles petits, $z\theta^4 \ll \lambda$ |
+| **Fraunhofer** | le dernier et $x'^2/2z$ | des angles petits, et un écran loin : $z \gg a^2/\lambda$ |
+
+Ici, $\theta$ est l'angle entre l'axe $z$ et la droite qui va d'un point de la fente au point de l'écran.
+
+Fraunhofer demande donc deux choses distinctes : être loin, et regarder près de l'axe. Il ne reste alors qu'un terme qui dépend à la fois de $x$ et de $x'$, et la somme des ondelettes devient la transformée de Fourier de la fente :
+
+$$
+E(x, z) \propto \int_{\text{fente}} e^{-ikxx'/z}\, dx' = F\!\left(\frac{kx}{z}\right)
+$$
+
+Le motif garde désormais la même forme. Il ne fait plus que grandir, proportionnellement à $z$.
+
+<Quiz module="approximations" part="check" />
+
+### Être loin, mais de combien ?
+
+<FarChallenge />
+
+Le terme retiré par Fraunhofer, $x'^2/2z$, est le plus grand aux bords de la fente, où $x' = a/2$. La phase oubliée y vaut
+
+$$
+\frac{k}{2z}\left(\frac{a}{2}\right)^2 = \frac{\pi}{4}\,\frac{a^2}{\lambda z}
+$$
+
+À la distance $a^2/\lambda$, cela fait un huitième de tour, et la lumière est encore fausse de 6 à 9 %. L'écart passe sous 5 % juste après, ce que vous venez de mesurer. Une fente deux fois plus large demande un écran quatre fois plus loin. Ni la longueur d'onde seule ni la largeur seule ne disent où commence le « loin » :
+
+| | $a$ | $\lambda$ | $a^2/\lambda$ |
+|---|---|---|---|
+| une fente de labo | 0,1 mm | 0,5 µm | 2 cm |
+| un faisceau laser élargi | 1 cm | 0,5 µm | 200 m |
+| une antenne parabolique | 1 m | 3 cm | 33 m |
+
+C'est la même distance que dans la page précédente, celle où un faisceau de largeur $a$ commence à s'étaler. Avant elle, l'écran montre l'ombre de la fente. Après elle, il montre sa transformée de Fourier.
+
+<Theory title="Pourquoi une fente étroite met les deux en défaut">
+
+Une fente de 1 λ envoie de la lumière jusque vers 90°. Les deux approximations remplacent $\sin\theta$ par $x/z$, qui est en fait $\tan\theta$. À 10°, la différence est de 1,5 %. À 45°, elle est de 41 %. S'éloigner n'y change rien : la lumière part toujours avec les mêmes angles. C'est pourquoi l'écart de la figure reste vers 7 % quand l'écran recule.
+
+Très loin, on peut faire mieux sans calcul supplémentaire : il suffit de lire la transformée de Fourier dans la vraie direction, en $\alpha = k\sin\theta$ au lieu de $kx/z$. C'est ce que fait la page sur la diffraction, dont les motifs sont tracés en fonction de $\sin\theta$. Elle n'a besoin que de la condition $z \gg a^2/\lambda$.
+
+</Theory>
+
+<Theory title="Fresnel et l'équation de Schrödinger">
+
+Du côté des ondes planes, l'approximation de Fresnel consiste à développer $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Écrivons $E = u\,e^{ikz}$ pour mettre de côté l'oscillation rapide. Chaque onde plane de $u$ évolue alors comme $e^{-i\alpha^2 z/2k}$, ce qui revient à dire que $u$ obéit à
+
+$$
+i\,\frac{\partial u}{\partial z} = -\frac{1}{2k}\,\frac{\partial^2 u}{\partial x^2}
+$$
+
+C'est l'équation de Schrödinger d'une particule libre, où $z$ joue le rôle du temps et $k$ celui de $m/\hbar$. Un faisceau qui s'étale et un paquet d'ondes qui s'étale sont le même calcul. L'inégalité de Heisenberg a donc son équivalent en optique : une fente étroite donne de grands angles.
+
+</Theory>
+
+<Quiz module="approximations" part="exercises" />
+
+<Pitfall>
+
+Juger une approximation à l'erreur relative sur la distance. Se tromper de $\lambda/2$ sur 1000 λ, c'est une erreur de 0,05 % sur $r$, sans effet sur l'amplitude de l'onde. Mais la phase est fausse d'un demi-tour, et une onde qui devait s'ajouter se retranche. Un chemin doit être connu à une petite fraction de $\lambda$ près, quelle que soit sa longueur.
+
+</Pitfall>
+
+<Bridge chapter="em" module="approximations">
+
+Le régime de Fraunhofer relie directement la forme d'une ouverture au motif qu'elle envoie au loin. Avec plusieurs fentes, ce motif devient assez riche pour qu'on y lise leur nombre, leur largeur et leur espacement.
+
+</Bridge>

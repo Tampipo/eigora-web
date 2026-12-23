@@ -58,8 +58,11 @@ export const REQUIRES: Record<ModuleId, ModuleId[]> = {
   // The same sampler, on a quantum gas.
   "statphys/monte-carlo": ["statphys/ising"],
 
-  // Will require em/propagation once that page exists.
-  "em/diffraction": [],
+  "em/light": [],
+  "em/propagation": ["em/light"],
+  "em/approximations": ["em/propagation"],
+  // The far pattern is where the plane waves of the slits come apart.
+  "em/diffraction": ["em/propagation"],
 };
 
 export function chapterOf(id: ModuleId): Chapter {
@@ -152,6 +155,33 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
       },
     ],
     next: "qm/well-2d",
+  },
+  "em/light": {
+    background: [
+      {
+        fr: "Nombres complexes : module, argument, exponentielle",
+        en: "Complex numbers: modulus, argument, exponential",
+      },
+    ],
+    next: "em/propagation",
+  },
+  "em/propagation": {
+    background: [
+      {
+        fr: "Transformée de Fourier : écrire une fonction comme une somme d'exponentielles",
+        en: "Fourier transform: writing a function as a sum of exponentials",
+      },
+    ],
+    next: "em/approximations",
+  },
+  "em/approximations": {
+    background: [
+      {
+        fr: "Développement limité d'une racine carrée",
+        en: "Expansion of a square root",
+      },
+    ],
+    next: "em/diffraction",
   },
   "em/diffraction": {
     background: [

@@ -1,0 +1,118 @@
+## Propagation du champ
+
+<Prerequisites chapter="em" module="propagation" />
+
+<Quiz module="propagation" part="entry" />
+
+<Quiz module="propagation" part="trap" />
+
+On connaît le champ dans un plan, par exemple juste derrière une fente. Que vaut-il plus loin ? La réponse tient en une idée : on décompose ce champ en ondes planes, on fait avancer chacune d'elles, et on les additionne de nouveau. Elle explique pourquoi un faisceau s'étale, et jusqu'où on peut le garder fin.
+
+### Une fente, un faisceau
+
+<SlitBeam
+  caption={
+    <>
+      Une onde plane arrive par la gauche sur une fente de largeur a. Les
+      tirets délimitent la tache : la bande, centrée sur l'axe, qui contient
+      80 % de la lumière. Faites glisser l'écran orange pour lire sa largeur à
+      chaque distance. En dessous, la lumière portée par l'onde plane de
+      chaque direction, repérée par son angle θ avec l'axe z, l'horizontale de la
+      carte. Les longueurs sont en longueurs d'onde.
+    </>
+  }
+/>
+
+Trois choses à essayer :
+
+- **Rétrécir la fente** de 4 λ à 1 λ, avec l'écran à 16 λ. La tache passe de 4,6 λ à 15,8 λ : la fente la plus étroite donne la tache la plus large.
+- **Rapprocher l'écran** à 1 λ et recommencer. Tout près, c'est l'inverse : la tache suit la fente.
+- **Regarder la courbe du bas** pendant que la fente rétrécit. La lumière part dans des directions de plus en plus inclinées.
+
+### Une onde plane avance sans se déformer
+
+Une onde plane inclinée d'un angle $\theta$ par rapport à l'axe $z$ s'écrit $e^{i(\alpha x + \gamma z)}$, avec $\alpha = k\sin\theta$, $\gamma = k\cos\theta$ et $k = 2\pi/\lambda$. Passer du plan $z = 0$ au plan $z$ la multiplie par $e^{i\gamma z}$. Son module ne change pas, sa forme non plus : seule sa phase a tourné.
+
+Le champ d'une fente n'est pas une onde plane, mais c'est une somme d'ondes planes. La transformée de Fourier $F(\alpha)$ du champ en $z = 0$ donne l'amplitude de chacune. Il suffit alors de faire tourner chaque phase, puis d'additionner :
+
+$$
+E(x, z) = \int F(\alpha)\, e^{i(\alpha x + \gamma z)}\, \frac{d\alpha}{2\pi}, \qquad \gamma = \sqrt{k^2 - \alpha^2}
+$$
+
+Cette formule est exacte. C'est elle qui calcule les cartes de cette page.
+
+### Fabriquer un faisceau
+
+Voici la même somme, prise pour une fente de 1 λ, mais en ne gardant d'abord que les ondes peu inclinées.
+
+<PlaneWaveBeam
+  caption={
+    <>
+      Les ondes gardées sont celles de l'aire colorée, sous la courbe du bas.
+      La plaque n'est pas dessinée : tant qu'il manque des ondes, le champ de
+      départ n'est pas celui de la fente. Les couleurs sont ramenées au point
+      le plus intense de chaque carte.
+    </>
+  }
+/>
+
+- **À 10°**, le faisceau est large, 3,1 λ à la distance 1 λ, mais il garde sa forme : il fait encore 3,5 λ à la distance 9 λ.
+- **À 60°**, la tache descend à 1,1 λ à la distance 1 λ. En contrepartie, elle atteint 8,9 λ à la distance 9 λ.
+
+Pour que la lumière tienne dans une tache fine, il faut que les ondes s'annulent partout ailleurs. Seules des ondes inclinées, dont les crêtes sont serrées le long de $x$, peuvent le faire sur une courte distance. Mais ces ondes partent dans des directions différentes et leurs phases tournent à des vitesses $\gamma$ différentes : un peu plus loin, elles ne s'annulent plus. **Un faisceau fin est fait d'ondes qui se séparent vite.**
+
+<Quiz module="propagation" part="check" />
+
+### La tache la plus fine
+
+Une fente large donne une grande tache, une fente étroite aussi. Entre les deux, il y a une meilleure fente, et elle dépend de la distance de l'écran.
+
+<SpotChallenge />
+
+Près de la fente, la tache a la largeur $a$ de l'ouverture. Loin d'elle, la lumière occupe des angles de l'ordre de $\lambda/a$, donc une tache de largeur $\lambda z/a$. La première longueur grandit avec $a$, la seconde diminue. La meilleure fente est celle où les deux sont comparables :
+
+$$
+a \approx \sqrt{\lambda z}
+$$
+
+Le calcul exact donne un facteur 1,18 devant la racine pour la tache à 80 %. L'important est la racine carrée : un écran quatre fois plus loin demande une fente deux fois plus large.
+
+Lue dans l'autre sens, la même relation dit jusqu'où un faisceau de largeur $a$ reste à peu près droit : $z \approx a^2/\lambda$. Pour un pointeur laser de 1 mm, cela fait environ 2 m. Pour une fente de quelques longueurs d'onde, quelques longueurs d'onde.
+
+<Theory title="Les détails plus fins que λ ne voyagent pas">
+
+La somme contient toutes les valeurs de $\alpha$, y compris celles qui dépassent $k$. Aucun angle ne leur correspond, puisque $\sin\theta = \alpha/k$ dépasserait 1. Dans ce cas $\gamma = i\sqrt{\alpha^2 - k^2}$ est imaginaire, et avancer ne fait plus tourner la phase, mais décroître l'amplitude :
+
+$$
+e^{i\gamma z} = e^{-\sqrt{\alpha^2 - k^2}\,z}
+$$
+
+Ce sont les **ondes évanescentes**. Un détail de taille $\lambda/2$ demande $\alpha = 2k$ : son amplitude est réduite à 34 % après $\lambda/10$, et à deux cent-millièmes après une longueur d'onde. Il est présent juste derrière la plaque, puis il disparaît. C'est pour cela qu'un microscope qui regarde de loin ne sépare pas deux points beaucoup plus proches que $\lambda$, quelle que soit la qualité de ses lentilles.
+
+</Theory>
+
+<Theory title="Et les ondelettes de Huygens ?">
+
+On présente souvent la propagation autrement : chaque point du plan $z = 0$ réémet une onde circulaire, et le champ plus loin est la somme de ces ondelettes. C'est le même calcul. Multiplier $F(\alpha)$ par $e^{i\gamma z}$, c'est faire un produit du côté de Fourier, donc une convolution du côté de $x$ :
+
+$$
+E(x, z) = \int E(x', 0)\, h(x - x', z)\, dx'
+$$
+
+La fonction $h$ est la transformée de Fourier inverse de $e^{i\gamma z}$. À plus de quelques longueurs d'onde, c'est une onde circulaire dont l'amplitude est proportionnelle à $\cos\theta$ : plus forte vers l'avant, nulle sur les côtés. Le calcul par ondes planes donne ainsi l'ondelette de Huygens avec son facteur d'inclinaison, sans avoir à le supposer.
+
+</Theory>
+
+<Quiz module="propagation" part="exercises" />
+
+<Pitfall>
+
+Croire que la lumière s'étale parce qu'elle heurte les bords de la fente. Le faisceau d'un laser ne touche aucun bord et s'étale aussi. La seule cause est la largeur : un champ limité en $x$ contient forcément des ondes de directions différentes, et ces ondes se séparent en avançant.
+
+</Pitfall>
+
+<Bridge chapter="em" module="propagation">
+
+La somme d'ondes planes est exacte, mais on en tire rarement une formule simple. En ne gardant que l'essentiel de la phase, on obtient deux approximations très utilisées, celles de Fresnel et de Fraunhofer. La seconde donne directement le motif des fentes vues de loin.
+
+</Bridge>

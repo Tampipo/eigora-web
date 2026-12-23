@@ -1,0 +1,117 @@
+## Propagation of the field
+
+<Prerequisites chapter="em" module="propagation" />
+
+<Quiz module="propagation" part="entry" />
+
+<Quiz module="propagation" part="trap" />
+
+The field is known in one plane, say just behind a slit. What is it further on? The answer rests on one idea: split this field into plane waves, move each of them forward, and add them up again. It explains why a beam spreads, and how far it can be kept thin.
+
+### One slit, one beam
+
+<SlitBeam
+  caption={
+    <>
+      A plane wave comes from the left onto a slit of width a. The dashed lines
+      mark the spot: the band, centred on the axis, that holds 80% of the
+      light. Drag the orange screen to read its width at each distance. Below,
+      the light carried by the plane wave of each direction, given by its angle θ
+      with the z axis, the horizontal of the map. Lengths are in wavelengths.
+    </>
+  }
+/>
+
+Three things to try:
+
+- **Narrow the slit** from 4 λ to 1 λ, with the screen at 16 λ. The spot goes from 4.6 λ to 15.8 λ: the narrowest slit gives the widest spot.
+- **Bring the screen closer**, to 1 λ, and do it again. Close by it is the other way round: the spot follows the slit.
+- **Watch the curve below** as the slit narrows. The light leaves in more and more tilted directions.
+
+### A plane wave moves without changing shape
+
+A plane wave tilted by an angle $\theta$ from the $z$ axis is written $e^{i(\alpha x + \gamma z)}$, with $\alpha = k\sin\theta$, $\gamma = k\cos\theta$ and $k = 2\pi/\lambda$. Going from the plane $z = 0$ to the plane $z$ multiplies it by $e^{i\gamma z}$. Its modulus does not change, nor does its shape: only its phase has turned.
+
+The field of a slit is not a plane wave, but it is a sum of plane waves. The Fourier transform $F(\alpha)$ of the field at $z = 0$ gives the amplitude of each one. All that remains is to turn each phase, then add up:
+
+$$
+E(x, z) = \int F(\alpha)\, e^{i(\alpha x + \gamma z)}\, \frac{d\alpha}{2\pi}, \qquad \gamma = \sqrt{k^2 - \alpha^2}
+$$
+
+This formula is exact. It is the one that computes the maps of this page.
+
+### Building a beam
+
+Here is the same sum, for a slit of 1 λ, but keeping only the least tilted waves at first.
+
+<PlaneWaveBeam
+  caption={
+    <>
+      The waves that are kept are those of the coloured area, under the curve
+      below. The plate is not drawn: as long as some waves are missing, the
+      starting field is not that of the slit. Colours are scaled to the
+      strongest point of each map.
+    </>
+  }
+/>
+
+- **At 10°**, the beam is wide, 3.1 λ at a distance of 1 λ, but it keeps its shape: it is still 3.5 λ wide at a distance of 9 λ.
+- **At 60°**, the spot goes down to 1.1 λ at a distance of 1 λ. In return, it reaches 8.9 λ at a distance of 9 λ.
+
+For the light to fit in a thin spot, the waves have to cancel everywhere else. Only tilted waves, whose crests are close together along $x$, can do so over a short distance. But these waves leave in different directions and their phases turn at different rates $\gamma$: a little further on, they no longer cancel. **A thin beam is made of waves that come apart quickly.**
+
+<Quiz module="propagation" part="check" />
+
+### The thinnest spot
+
+A wide slit gives a large spot, and so does a narrow one. In between there is a best slit, and it depends on the distance to the screen.
+
+<SpotChallenge />
+
+Close to the slit, the spot has the width $a$ of the opening. Far from it, the light covers angles of about $\lambda/a$, hence a spot of width $\lambda z/a$. The first length grows with $a$, the second shrinks. The best slit is the one where the two are comparable:
+
+$$
+a \approx \sqrt{\lambda z}
+$$
+
+The exact calculation puts a factor 1.18 in front of the root for the 80% spot. What matters is the square root: a screen four times further needs a slit twice as wide.
+
+Read the other way, the same relation tells how far a beam of width $a$ stays roughly straight: $z \approx a^2/\lambda$. For a 1 mm laser pointer this is about 2 m. For a slit of a few wavelengths, a few wavelengths.
+
+<Theory title="Details finer than λ do not travel">
+
+The sum contains every value of $\alpha$, including those above $k$. No angle corresponds to them, since $\sin\theta = \alpha/k$ would exceed 1. In that case $\gamma = i\sqrt{\alpha^2 - k^2}$ is imaginary, and moving forward no longer turns the phase: it reduces the amplitude,
+
+$$
+e^{i\gamma z} = e^{-\sqrt{\alpha^2 - k^2}\,z}
+$$
+
+These are the **evanescent waves**. A detail of size $\lambda/2$ needs $\alpha = 2k$: its amplitude is down to 34% after $\lambda/10$, and to two hundred-thousandths after one wavelength. It is there just behind the plate, then it is gone. This is why a microscope that looks from afar cannot separate two points much closer than $\lambda$, however good its lenses are.
+
+</Theory>
+
+<Theory title="What about Huygens' wavelets?">
+
+Propagation is often presented differently: each point of the plane $z = 0$ sends out a circular wave, and the field further on is the sum of these wavelets. It is the same calculation. Multiplying $F(\alpha)$ by $e^{i\gamma z}$ is a product on the Fourier side, hence a convolution on the $x$ side:
+
+$$
+E(x, z) = \int E(x', 0)\, h(x - x', z)\, dx'
+$$
+
+The function $h$ is the inverse Fourier transform of $e^{i\gamma z}$. Beyond a few wavelengths, it is a circular wave whose amplitude is proportional to $\cos\theta$: strongest forwards, zero on the sides. The plane wave calculation thus gives Huygens' wavelet with its obliquity factor, without having to assume it.
+
+</Theory>
+
+<Quiz module="propagation" part="exercises" />
+
+<Pitfall>
+
+Believing that light spreads because it hits the edges of the slit. A laser beam touches no edge and spreads too. The only cause is the width: a field limited in $x$ necessarily contains waves of different directions, and these waves come apart as they move.
+
+</Pitfall>
+
+<Bridge chapter="em" module="propagation">
+
+The sum of plane waves is exact, but it rarely leads to a simple formula. Keeping only the main part of the phase gives two very common approximations, those of Fresnel and Fraunhofer. The second one gives the pattern of slits seen from far away directly.
+
+</Bridge>
