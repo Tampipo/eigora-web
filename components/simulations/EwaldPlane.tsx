@@ -3,18 +3,17 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useEffect, useMemo, useRef, type PointerEvent } from "react";
+import { Fragment, useMemo, useRef, type PointerEvent } from "react";
 
 import type { StructureResponse } from "@/lib/api/schemas";
 import { COLORS } from "./plot-theme";
-import { LIGHT_COLOURS } from "./WaveFigure";
 
-// Reciprocal space, laid out like the map: z to the right, x up, in units of
-// 2 pi / a. The API sends the light received for every q = k_d - k_i once; the
-// circle of the directions allowed by the wavelength is then read from it.
+// Reciprocal space, laid out like the map of the crystal: z to the right, x up, in
+// units of 2 pi / a. The API sends the light received for every q = k_d - k_i once;
+// the points that the circle lights are then read from it.
 
 export const INCOMING = COLORS.series[1];
-export const RECEIVED = COLORS.series[2];
+const RECEIVED = COLORS.series[2];
 
 type Point = readonly [x: number, z: number];
 const along = (angle: number, length: number): Point => [
@@ -24,22 +23,27 @@ const along = (angle: number, length: number): Point => [
 
 /** Pixels per unit of the drawing, so that widths and letters are in pixels. */
 const UNIT = 50;
+/** Reach of the drawing: the largest circle fits, whichever way the light comes. */
+const EXTENT = 4.4;
+const WHOLE = Math.floor(EXTENT);
+const INTEGERS = Array.from({ length: 2 * WHOLE + 1 }, (_, n) => n - WHOLE);
 
 /** The light received for one q, 1 when all the atoms are in phase. */
-export function intensityAt({ q, intensity }: StructureResponse, [x, z]: Point) {
-  const at = (v: number) => Math.round((v - q[0]) / (q[1] - q[0]));
-  return intensity[at(x)]?.[at(z)] ?? 0;
+function intensityAt({ q, intensity }: StructureResponse, [x, z]: Point) {
+  // The API sends q from -1 to 1: it is the same every 2, even with a centred cell.
+  const at = (v: number) => Math.round((v - 2 * Math.round(v / 2) - q[0]) / (q[1] - q[0]));
+  return intensity[at(x)][at(z)];
 }
 
-/** q = k_d - k_i, in units of 2 pi / a, for a cell of side `spacing` wavelengths. */
-export const transfer = (spacing: number, incidence: number, direction: number): Point => {
-  const [i, d] = [along(incidence, spacing), along(direction, spacing)];
+/** q = k_d - k_i, in units of 2 pi / a, for vectors of length `radius` = a / wavelength. */
+export const transfer = (radius: number, incidence: number, direction: number): Point => {
+  const [i, d] = [along(incidence, radius), along(direction, radius)];
   return [d[0] - i[0], d[1] - i[1]];
 };
 
 export function EwaldPlane({
   data,
-  spacing,
+  radius,
   incidence,
   direction,
   target,
@@ -48,53 +52,40 @@ export function EwaldPlane({
   label,
 }: {
   data: StructureResponse;
-  /** Side of a cell in wavelengths: the radius of the circle here. */
-  spacing: number;
+  /** Of the circle: side of a cell in wavelengths. */
+  radius: number;
   incidence: number;
   direction: number;
-  /** A spot to reach, circled. */
+  /** A point to reach, circled. */
   target?: Point;
   onIncidence: (angle: number) => void;
   onDirection: (angle: number) => void;
   label: string;
 }) {
-  const canvas = useRef<HTMLCanvasElement | null>(null);
   const held = useRef<"incidence" | "direction" | null>(null);
-  const extent = data.q[data.q.length - 1];
+  const centre = along(incidence, -radius);
+  const q = transfer(radius, incidence, direction);
 
-  // The API sends squares of amplitudes: their root shows the weak light too.
-  useEffect(() => {
-    const n = data.q.length;
-    const image = new ImageData(n, n);
-    const pixels = new Uint32Array(image.data.buffer);
-    data.intensity.forEach((row, i) =>
-      row.forEach((v, j) => {
-        pixels[(n - 1 - i) * n + j] =
-          LIGHT_COLOURS[Math.round(Math.sqrt(Math.min(1, v)) * (LIGHT_COLOURS.length - 1))];
-      }),
-    );
-    canvas.current?.getContext("2d")?.putImageData(image, 0, 0);
-  }, [data]);
-
-  const centre = along(incidence, -spacing);
-  const q = transfer(spacing, incidence, direction);
-
-  // The circle shines where it meets a spot.
-  const shining = useMemo(() => {
-    const steps = 360;
-    return Array.from({ length: steps }, (_, n) => (2 * Math.PI * n) / steps)
-      .map((angle) => ({ angle, light: intensityAt(data, transfer(spacing, incidence, angle)) }))
-      .filter(({ light }) => light > 0.08);
-  }, [data, spacing, incidence]);
+  /** The most light that the circle finds next to each point. */
+  const lit = useMemo(() => {
+    const most = new Map<string, number>();
+    const steps = 720;
+    for (let n = 0; n < steps; n++) {
+      const at = transfer(radius, incidence, (2 * Math.PI * n) / steps);
+      const key = at.map(Math.round).join();
+      most.set(key, Math.max(most.get(key) ?? 0, intensityAt(data, at)));
+    }
+    return most;
+  }, [data, radius, incidence]);
 
   const place = ([x, z]: Point) => [z * UNIT, -x * UNIT] as const;
   const drag = (e: PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    const x = extent * (1 - (2 * (e.clientY - box.top)) / box.height);
-    const z = extent * ((2 * (e.clientX - box.left)) / box.width - 1);
+    const x = EXTENT * (1 - (2 * (e.clientY - box.top)) / box.height);
+    const z = EXTENT * ((2 * (e.clientX - box.left)) / box.width - 1);
     if (e.type === "pointerdown") {
       e.currentTarget.setPointerCapture(e.pointerId);
-      const near = Math.hypot(x - centre[0], z - centre[1]) < Math.min(0.45, 0.6 * spacing);
+      const near = Math.hypot(x - centre[0], z - centre[1]) < Math.min(0.45, 0.6 * radius);
       held.current = near ? "incidence" : "direction";
     } else if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     if (held.current === "incidence") onIncidence(Math.atan2(-x, -z));
@@ -102,73 +93,59 @@ export function EwaldPlane({
   };
 
   const [cx, cy] = place(centre);
-  const side = 2 * extent * UNIT;
-  const whole = Math.floor(extent);
-  const integers = Array.from({ length: 2 * whole + 1 }, (_, n) => n - whole);
+  const [qx, qy] = place(q);
+  const side = 2 * EXTENT * UNIT;
 
   return (
-    <div className="relative aspect-square overflow-hidden">
-      <canvas
-        ref={canvas}
-        width={data.q.length}
-        height={data.q.length}
-        className="absolute inset-0 h-full w-full"
-      />
-      <svg
-        viewBox={`${-side / 2} ${-side / 2} ${side} ${side}`}
-        role="img"
-        aria-label={label}
-        onPointerDown={drag}
-        onPointerMove={drag}
-        className="absolute inset-0 h-full w-full cursor-move touch-none"
-      >
-        {integers.flatMap((m) =>
-          integers.map((n) => (
-            <circle
-              key={`${m} ${n}`}
-              cx={n * UNIT}
-              cy={-m * UNIT}
-              r={2}
-              fill={m === 0 && n === 0 ? COLORS.reference : COLORS.faint}
-            />
-          )),
-        )}
-        <circle cx={cx} cy={cy} r={spacing * UNIT} fill="none" stroke={COLORS.muted} strokeWidth={1.5} />
-        <Name at={[side / 2 - 14, -10]} index="z" />
-        <Name at={[12, 16 - side / 2]} index="x" />
-        <text x={9} y={17} fontSize={13} {...HALO}>
-          G = 0
-        </text>
-        {shining.map(({ angle, light }) => {
-          const [x, y] = place(along(angle, spacing));
+    <svg
+      viewBox={`${-side / 2} ${-side / 2} ${side} ${side}`}
+      role="img"
+      aria-label={label}
+      onPointerDown={drag}
+      onPointerMove={drag}
+      className="h-full w-full cursor-move touch-none"
+    >
+      {INTEGERS.flatMap((m) =>
+        INTEGERS.map((n) => {
+          // With an atom at the centre of the cells, half of the points send nothing.
+          if (intensityAt(data, [m, n]) < 0.5) return null;
+          const light = lit.get(`${m},${n}`) ?? 0;
+          const at = { cx: n * UNIT, cy: -m * UNIT };
           return (
-            <circle key={angle} cx={cx + x} cy={cy + y} r={2 + 4 * light} fill={RECEIVED} opacity={0.35 + 0.65 * light} />
+            <Fragment key={`${m} ${n}`}>
+              <circle {...at} r={2.5} fill={COLORS.muted} />
+              {light > 0.1 && <circle {...at} r={3 + 4 * light} fill={RECEIVED} opacity={light} />}
+            </Fragment>
           );
-        })}
-        {target && (
-          <circle
-            cx={target[1] * UNIT}
-            cy={-target[0] * UNIT}
-            r={13}
-            fill="none"
-            stroke={COLORS.accent}
-            strokeWidth={2.5}
-          />
-        )}
-        <Vector from={[0, 0]} to={place(q)} color={COLORS.reference} name="q" dashed />
-        <Vector from={[cx, cy]} to={[0, 0]} color={INCOMING} name="k" index="i" />
-        <Vector from={[cx, cy]} to={place(q)} color={RECEIVED} name="k" index="d" />
-        <circle cx={cx} cy={cy} r={7} fill={COLORS.reference} stroke={EDGE} strokeWidth={2} />
+        }),
+      )}
+      <circle
+        cx={cx}
+        cy={cy}
+        r={radius * UNIT}
+        fill="none"
+        stroke={COLORS.reference}
+        strokeWidth={1.5}
+        strokeDasharray="5 4"
+      />
+      <text x={10} y={18} fontSize={13} {...HALO}>
+        G = 0
+      </text>
+      {target && (
         <circle
-          cx={place(q)[0]}
-          cy={place(q)[1]}
-          r={9}
+          cx={target[1] * UNIT}
+          cy={-target[0] * UNIT}
+          r={13}
           fill="none"
-          stroke={RECEIVED}
+          stroke={COLORS.accent}
           strokeWidth={2.5}
         />
-      </svg>
-    </div>
+      )}
+      <Vector from={[0, 0]} to={[qx, qy]} color={COLORS.reference} name="q" dashed />
+      <Vector from={[cx, cy]} to={[0, 0]} color={INCOMING} name="k" index="i" />
+      <Vector from={[cx, cy]} to={[qx, qy]} color={RECEIVED} name="k" index="d" />
+      <circle cx={cx} cy={cy} r={5} fill={COLORS.reference} />
+    </svg>
   );
 }
 
@@ -180,18 +157,6 @@ const HALO = {
   paintOrder: "stroke",
   fontFamily: "serif",
 } as const;
-
-/** Name of an axis. */
-function Name({ at: [x, y], index }: { at: readonly [number, number]; index: string }) {
-  return (
-    <text x={x} y={y} fontSize={16} fontStyle="italic" textAnchor="middle" {...HALO}>
-      q
-      <tspan fontSize={11} dy={4}>
-        {index}
-      </tspan>
-    </text>
-  );
-}
 
 function Vector({
   from: [x1, y1],

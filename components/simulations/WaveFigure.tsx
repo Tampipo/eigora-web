@@ -73,8 +73,8 @@ export interface WaveMapProps extends Overlay {
   full?: number;
   /** Called with the phase of each picture, from 0 to 1. Must be stable. */
   onFrame?: (phase: number) => void;
-  /** As high as it is wide, for a map that goes as far on every side. */
-  square?: boolean;
+  /** Unit of the lengths, a wavelength unless said otherwise. */
+  unit?: string;
   /** What the map shows at first. */
   start?: View;
 }
@@ -198,7 +198,7 @@ export function WaveMap(props: WaveMapProps) {
           </button>
         )}
       </div>
-      <div className={cn("relative", props.square ? "aspect-square" : "aspect-[8/5]")}>
+      <div className="relative aspect-[8/5]">
         {props.data ? (
           <WaveCanvas {...props} data={props.data} view={view} playing={playing} />
         ) : (
@@ -251,6 +251,7 @@ function WaveCanvas({
   onPoint,
   full = 1,
   onFrame,
+  unit = "λ",
   ...overlay
 }: WaveMapProps & { data: WaveData; view: View; playing: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -303,7 +304,7 @@ function WaveCanvas({
         loop,
         wire,
         sources,
-      });
+      }, unit);
       onFrame?.(phase.current);
       if (moving) raf = requestAnimationFrame(frame);
     };
@@ -325,6 +326,7 @@ function WaveCanvas({
     loop,
     wire,
     sources,
+    unit,
   ]);
 
   const drag = (e: PointerEvent<HTMLCanvasElement>) => {
@@ -421,6 +423,7 @@ function draw(
   map: HTMLCanvasElement,
   data: WaveData,
   { openings, spot, screen, probe, directions, loop, wire, sources }: Overlay,
+  unit: string,
 ) {
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx) return;
@@ -514,7 +517,7 @@ function draw(
   for (let z = step * Math.ceil(start / step); z <= end; z += step) {
     ctx.fillText(mark(z), toX(z), top + height + 18);
   }
-  ctx.fillText("z / λ", left + width / 2, top + height + 31);
+  ctx.fillText(`z / ${unit}`, left + width / 2, top + height + 31);
   ctx.textAlign = "right";
   for (let x = -step * Math.floor(half / step); x <= half; x += step) {
     ctx.fillText(mark(x), left - 9, toY(x) + 3);
@@ -523,7 +526,7 @@ function draw(
   ctx.translate(10, top + height / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = "center";
-  ctx.fillText("x / λ", 0, 0);
+  ctx.fillText(`x / ${unit}`, 0, 0);
   ctx.restore();
 }
 

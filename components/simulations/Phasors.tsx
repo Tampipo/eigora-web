@@ -24,9 +24,9 @@ export interface Phasor {
 
 type Tick = (phase: number) => void;
 
-const [W, T1] = [520, 505];
-/** Arrows of a chain are short: give them a larger dial. */
-const LARGE = 12;
+const [W, H] = [520, 170];
+const [CX, CY, RADIUS] = [85, 85, 72];
+const [T0, T1] = [205, 505];
 const PERIODS = 2;
 export const WAVE_LINES = [COLORS.series[2], COLORS.series[3]];
 const TOTAL = COLORS.reference;
@@ -57,19 +57,16 @@ export function Phasors({
   /** Quantities to compare, not to add: every arrow starts from the centre. */
   apart?: boolean;
   /**
-   * Many waves of the same kind: the colour changes every `every` arrows, the
-   * legend names them all at once, and only their sum is drawn against time.
+   * Many waves of the same kind: the colour alternates, the legend names them all
+   * at once, and only their sum is drawn against time.
    */
-  chain?: { every: number; name: ReactNode };
+  chain?: { name: ReactNode };
 }) {
   const t = useTranslations("sims.phasors");
   const dial = useRef<SVGGElement | null>(null);
   const dot = useRef<SVGCircleElement | null>(null);
   const link = useRef<SVGLineElement | null>(null);
   const last = useRef(0);
-  const RADIUS = waves.length > LARGE ? 112 : 72;
-  const [CX, CY] = [RADIUS + 13, RADIUS + 13];
-  const [T0, H] = [CX + RADIUS + 48, 2 * CY];
   const scale = RADIUS / full;
   const { re, im } = total;
 
@@ -90,7 +87,7 @@ export function Phasors({
     };
     tick.current = move;
     move(last.current);
-  }, [tick, scale, re, im, CX, CY, T0]);
+  }, [tick, scale, re, im]);
 
   const trace = (p: Phasor) =>
     Array.from({ length: 121 }, (_, n) => {
@@ -149,7 +146,7 @@ export function Phasors({
               key={n}
               from={place(starts[n])}
               to={place({ re: starts[n].re + w.re, im: starts[n].im + w.im })}
-              color={chain ? WAVE_LINES[Math.floor(n / chain.every) % 2] : lineOf(w, n)}
+              color={chain ? WAVE_LINES[n % 2] : lineOf(w, n)}
               width={w.under ? 6 : 2}
             />
           ))}

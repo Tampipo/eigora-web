@@ -862,40 +862,35 @@
       "amplitude": "amplitude (one antenna = 1)"
     },
     "crystal": {
-      "canvas": "The light scattered by a crystal {side} atoms wide, lit in the direction {incidence}° and observed in the direction {direction}°.",
-      "ewaldCanvas": "The spots of the reciprocal lattice and the circle of possible directions. The light arrives at {incidence}° and is observed at {direction}°. The tip of k_d and the centre of the circle can be dragged.",
-      "reciprocal": "Reciprocal space, in units of 2π/a",
-      "drag": "Drag the tip of the green arrow, or the point where both arrows start.",
+      "canvas": "The light scattered by a crystal {side} atoms wide, lit in the direction {incidence}°.",
+      "ewaldCanvas": "The points of the reciprocal lattice and the circle of possible directions. The light arrives at {incidence}° and is observed at {direction}°. The tip of k_d and the centre of the circle can be dragged.",
+      "wavelength": "wavelength",
       "direction": "observed direction",
       "incidence": "incoming light",
-      "spacing": "side of the cell",
       "side": "atoms per side",
       "received": "light received, compared with waves in phase",
-      "atoms": "number of atoms",
-      "each": "one arrow per atom, one colour per row",
-      "sum": "total field",
       "cell": "Cell:",
       "simple": "simple",
       "centred": "centred",
       "challenge": {
-        "title": "Challenge: light a spot",
+        "title": "Challenge: light a point",
         "spot": {
-          "intro": "The side of the cell is 1.2 λ. Light the spot circled in red: turn the incoming light until the circle goes through it, then bring the green arrow there.",
+          "intro": "The wavelength is 0.8 a. Light the point circled in red: turn the incoming light until the circle goes through it, then bring the green arrow there.",
           "name": "light at {incidence}°, observed at {direction}°",
           "hint": "the green arrow must end at the centre of the red circle"
         },
         "none": {
-          "intro": "What is the largest cell for which only the transmitted beam is left, whatever the direction of the incoming light?",
-          "name": "cell of {spacing} λ",
-          "hint": "turn the incoming light: the edge of the circle furthest from the central spot must never reach another one"
+          "intro": "From which wavelength is only the transmitted beam left, whatever the direction of the incoming light?",
+          "name": "wavelength of {wavelength} a",
+          "hint": "turn the incoming light: the edge of the circle furthest from G = 0 must never reach another point"
         },
         "mirror": {
-          "intro": "The side of the cell is exactly λ. The horizontal rows should reflect the light like a mirror: it arrives at an angle θi and leaves at −θi. What is the smallest angle, other than 0, for which this works? Predict it without the figure.",
+          "intro": "The wavelength is exactly a. The horizontal rows should reflect the light like a mirror: it arrives at an angle θi and leaves at −θi. What is the smallest angle, other than 0, for which this works? Predict it without the figure.",
           "name": "light at {incidence}°",
           "hint": "2 a sin θ = λ"
         },
         "hidden": "The figure appears when you check.",
-        "done": "25°, then λ/2, then 30°. The three answers come from the same rule: the circle must go through a spot."
+        "done": "24°, then 2a, then 30°. The three answers come from the same rule: the circle must go through a point."
       }
     }
   }
