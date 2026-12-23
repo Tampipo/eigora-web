@@ -30,7 +30,8 @@ export async function Sidebar() {
         <SearchTrigger label={t("search")} />
       </div>
 
-      <nav className="mt-6 flex-1 space-y-7 text-sm">
+      {/* Scrolls on its own, so that the language switch below stays in view. */}
+      <nav className="-mx-1.5 mt-6 min-h-0 flex-1 space-y-4 overflow-y-auto px-1.5 text-sm">
         <div className="space-y-0.5">
           <SidebarNavItem href="/" label={t("home")} />
         </div>
