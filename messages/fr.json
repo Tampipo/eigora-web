@@ -253,6 +253,7 @@
     "hint": "Indice {n}/{total} :",
     "showHint": "Indice {n}/{total}",
     "yourAnswer": "Votre réponse",
+    "submit": "Vérifier",
     "check": {
       "title": "Vérification",
       "intro": "La même idée dans une situation voisine. Si la simulation a fait son travail, ce devrait être rapide."

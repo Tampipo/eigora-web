@@ -253,6 +253,7 @@
     "hint": "Hint {n}/{total}:",
     "showHint": "Hint {n}/{total}",
     "yourAnswer": "Your answer",
+    "submit": "Check",
     "check": {
       "title": "Check",
       "intro": "The same idea in a slightly different situation. If the simulation did its job, this should be quick."

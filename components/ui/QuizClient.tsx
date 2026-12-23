@@ -400,7 +400,7 @@ function NumericBody({
         />
         {!done && (
           <button type="submit" className={BTN}>
-            {t("check")}
+            {t("submit")}
           </button>
         )}
       </form>
