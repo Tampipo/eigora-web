@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.11](https://github.com/Tampipo/eigora-web/compare/v0.1.10...v0.1.11) (2026-12-23)
+
+
+### Features
+
+* add antenna array and crystal pages ([8b1ab5d](https://github.com/Tampipo/eigora-web/commit/8b1ab5d5100e16e67cf7256914c9bb467a79a0b0))
+* add electromagnetism chapter with diffraction page ([f2563cd](https://github.com/Tampipo/eigora-web/commit/f2563cdb52df059f56e35046ffa5c1f35bdf6934))
+* add light, propagation and approximations pages ([2a9afd3](https://github.com/Tampipo/eigora-web/commit/2a9afd380d706b52c4c8570d7de0df734ca3679f))
+* add polarisation, maxwell and radiation pages ([26a31d7](https://github.com/Tampipo/eigora-web/commit/26a31d775d1fee78cf37d8157138c1d5b36eacf0))
+* collapsible subjects in the sidebar ([383bf4c](https://github.com/Tampipo/eigora-web/commit/383bf4cb58066fb287824e6a54a219c4ea529db4))
+
+
+### Bug Fixes
+
+* label of the answer button in numeric questions ([7317729](https://github.com/Tampipo/eigora-web/commit/731772904732525f18d4d9b36bec97749a6c8336))
+
 ## [0.1.10](https://github.com/Tampipo/eigora-web/compare/v0.1.9...v0.1.10) (2026-12-19)
 
 
