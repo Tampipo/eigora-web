@@ -31,6 +31,7 @@ export const SUMMARY_PICKS: Record<ModuleId, string[]> = {
     "\\frac{d\\log P}{d(1/T)}"],
   "statphys/ising": ["E = -J", "T_c ="],
   "statphys/monte-carlo": ["\\bar n(\\varepsilon) =", "\\mu \\approx T_F"],
+  "em/diffraction": ["I(\\theta) =", "z \\gg"],
 };
 
 function displayEquations(source: string): string[] {

@@ -7,6 +7,7 @@
     "home": "Accueil",
     "qm": "Mécanique quantique",
     "statphys": "Physique statistique",
+    "em": "Électromagnétisme",
     "about": "À propos",
     "search": "Rechercher",
     "showMore": "Voir plus",
@@ -24,9 +25,11 @@
     "intro": "Une plateforme pédagogique de physique mêlant des cours clairement rédigés à des simulations que l'on peut régler et regarder évoluer en temps réel.",
     "exploreQm": "Explorer la mécanique quantique",
     "exploreStatphys": "Explorer la physique statistique",
+    "exploreEm": "Explorer l'électromagnétisme",
     "ctaSecondary": "Commencer par l'oscillateur harmonique",
     "modulesKicker": "Modules",
     "modulesKickerStatphys": "Physique statistique",
+    "modulesKickerEm": "Électromagnétisme",
     "steps": {
       "read": {
         "title": "Lire la théorie",
@@ -141,6 +144,20 @@
         "title": "Un gaz quantique par Monte-Carlo",
         "summary": "Les statistiques de Fermi-Dirac et de Bose-Einstein retrouvées à partir d'un seul déplacement et d'une règle d'acceptation.",
         "tags": "Monte-Carlo, fermions, bosons, potentiel chimique"
+      }
+    }
+  },
+  "em": {
+    "index": {
+      "heading": "Électromagnétisme",
+      "intro": "La lumière comme onde : comment elle se propage, ce que les obstacles en font, et ce qu'on peut en lire de loin.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes, indiqués sous sa carte."
+    },
+    "modules": {
+      "diffraction": {
+        "title": "Diffraction par des fentes",
+        "summary": "De la lumière à travers une ou plusieurs fentes : lire leur nombre, leur largeur et leur espacement dans le motif qu'elles envoient au loin.",
+        "tags": "diffraction, interférences, réseau, transformée de Fourier"
       }
     }
   },
@@ -455,6 +472,44 @@
       "solid": "solide",
       "gas": "gaz",
       "models": "solide : cristal d'Einstein · gaz : parfait"
+    },
+    "slits": {
+      "view": {
+        "wave": "L'onde",
+        "intensity": "L'intensité"
+      },
+      "canvas": "Lumière derrière {slits, plural, one {une fente de largeur {width}} other {# fentes de largeur {width}, espacées de {spacing}}}, en longueurs d'onde, et motif reçu sur un écran à la distance {z}. L'écran se déplace en le faisant glisser ou avec le curseur z.",
+      "screen": "distance de l'écran",
+      "count": "nombre de fentes",
+      "width": "largeur d'une fente",
+      "spacing": "espacement",
+      "far": "Le motif lointain s'établit au-delà de <l></l> = <value></value>, L étant la largeur de toute la zone éclairée.",
+      "onScreen": "sur l'écran, z = {z} λ",
+      "farAway": "très loin",
+      "oneSlit": "une seule fente",
+      "mystery": "motif mystère",
+      "yours": "vos fentes",
+      "intensity": "intensité (max = 1)",
+      "challenge": {
+        "title": "Défi : quelles fentes ont fait ce motif ?",
+        "intro": "Réglez les fentes jusqu'à recouvrir l'aire grise, puis vérifiez.",
+        "check": "Vérifier",
+        "show": "Voir la réponse",
+        "next": "Motif suivant",
+        "done": "Tous les motifs sont lus.",
+        "slits": {
+          "name": "nombre de fentes",
+          "hint": "comptez les petites bosses entre deux grands pics : il y en a N − 2"
+        },
+        "spacing": {
+          "name": "espacement",
+          "hint": "regardez où tombent les grands pics : le premier est vers sin θ = λ/d"
+        },
+        "width": {
+          "name": "largeur",
+          "hint": "comparez les hauteurs des grands pics : elles suivent la courbe en tirets"
+        }
+      }
     },
     "gas": {
       "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitales",

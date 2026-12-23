@@ -89,6 +89,10 @@ export default async function StartPage({
         <Link href="/statphys" className="text-accent hover:underline">
           {t("statphys.index.heading")}
         </Link>
+        {" · "}
+        <Link href="/em" className="text-accent hover:underline">
+          {t("em.index.heading")}
+        </Link>
       </p>
     </section>
   );

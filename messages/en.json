@@ -7,6 +7,7 @@
     "home": "Home",
     "qm": "Quantum mechanics",
     "statphys": "Statistical physics",
+    "em": "Electromagnetism",
     "about": "About",
     "search": "Search",
     "showMore": "Show more",
@@ -24,9 +25,11 @@
     "intro": "A pedagogical platform for physics, blending clearly written course notes with simulations you can tune and watch evolve in real time.",
     "exploreQm": "Explore quantum mechanics",
     "exploreStatphys": "Explore statistical physics",
+    "exploreEm": "Explore electromagnetism",
     "ctaSecondary": "Start with the harmonic oscillator",
     "modulesKicker": "Modules",
     "modulesKickerStatphys": "Statistical physics",
+    "modulesKickerEm": "Electromagnetism",
     "steps": {
       "read": {
         "title": "Read the theory",
@@ -141,6 +144,20 @@
         "title": "A quantum gas by Monte Carlo",
         "summary": "Fermi-Dirac and Bose-Einstein statistics recovered from one move and an acceptance rule.",
         "tags": "Monte Carlo, fermions, bosons, chemical potential"
+      }
+    }
+  },
+  "em": {
+    "index": {
+      "heading": "Electromagnetism",
+      "intro": "Light as a wave: how it travels, what obstacles do to it, and what can be read from far away.",
+      "readingOrder": "Modules are grouped in steps: each one only builds on modules from earlier steps, named under its card."
+    },
+    "modules": {
+      "diffraction": {
+        "title": "Diffraction by slits",
+        "summary": "Light through one or several slits: reading their number, width and spacing in the pattern they send far away.",
+        "tags": "diffraction, interference, grating, Fourier transform"
       }
     }
   },
@@ -455,6 +472,44 @@
       "solid": "solid",
       "gas": "gas",
       "models": "solid: Einstein crystal · gas: ideal"
+    },
+    "slits": {
+      "view": {
+        "wave": "Wave",
+        "intensity": "Intensity"
+      },
+      "canvas": "Light behind {slits, plural, one {one slit of width {width}} other {# slits of width {width}, spaced by {spacing}}}, in wavelengths, and the pattern received on a screen at distance {z}. Drag the screen, or use the z slider, to move it.",
+      "screen": "distance to the screen",
+      "count": "number of slits",
+      "width": "width of one slit",
+      "spacing": "spacing",
+      "far": "The far pattern settles beyond <l></l> = <value></value>, L being the width of the whole lit region.",
+      "onScreen": "on the screen, z = {z} λ",
+      "farAway": "far away",
+      "oneSlit": "a single slit",
+      "mystery": "mystery pattern",
+      "yours": "your slits",
+      "intensity": "intensity (max = 1)",
+      "challenge": {
+        "title": "Challenge: which slits made this pattern?",
+        "intro": "Set the slits until you cover the grey area, then check.",
+        "check": "Check",
+        "show": "Show the answer",
+        "next": "Next pattern",
+        "done": "Every pattern has been read.",
+        "slits": {
+          "name": "number of slits",
+          "hint": "count the small bumps between two large peaks: there are N − 2"
+        },
+        "spacing": {
+          "name": "spacing",
+          "hint": "look where the large peaks fall: the first is near sin θ = λ/d"
+        },
+        "width": {
+          "name": "width",
+          "hint": "compare the heights of the large peaks: they follow the dashed curve"
+        }
+      }
     },
     "gas": {
       "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitals",

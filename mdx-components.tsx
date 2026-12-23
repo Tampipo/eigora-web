@@ -15,11 +15,13 @@ import { OrbitalViewer } from "@/components/simulations/OrbitalViewer";
 import { DegeneracyLattice } from "@/components/simulations/DegeneracyLattice";
 import { EnsembleExplorer } from "@/components/simulations/EnsembleExplorer";
 import { PhaseCoexistence } from "@/components/simulations/PhaseCoexistence";
+import { MysterySlits } from "@/components/simulations/MysterySlits";
 import { IsingLattice } from "@/components/simulations/IsingLattice";
 import { GasMonteCarlo } from "@/components/simulations/GasMonteCarlo";
 import { OperatorMeasurement } from "@/components/simulations/OperatorMeasurement";
 import { PositionBins } from "@/components/simulations/PositionBins";
 import { SeparableStateViewer } from "@/components/simulations/SeparableStateViewer";
+import { SlitDiffraction } from "@/components/simulations/SlitDiffraction";
 import { SpinMeasurement } from "@/components/simulations/SpinMeasurement";
 import { SuperpositionPhases } from "@/components/simulations/SuperpositionPhases";
 import { CodeBlock } from "@/components/ui/CodeBlock";
@@ -53,6 +55,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     OperatorMeasurement,
     PositionBins,
     SeparableStateViewer,
+    SlitDiffraction,
+    MysterySlits,
     SpinMeasurement,
     SuperpositionPhases,
     FormulaBlock,

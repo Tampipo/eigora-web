@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ModuleCard } from "@/components/ui/ModuleCard";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { EM_MODULES } from "@/lib/em-modules";
 import { QM_MODULES } from "@/lib/qm-modules";
 import { STATPHYS_MODULES } from "@/lib/statphys-modules";
 import { TUTORIALS } from "@/lib/tutorials";
@@ -26,6 +27,7 @@ export default async function HomePage({
   const t = await getTranslations("home");
   const qm = await getTranslations("qm.modules");
   const statphys = await getTranslations("statphys.modules");
+  const em = await getTranslations("em.modules");
   const tutorials = await getTranslations("tutorials.modules");
 
   return (
@@ -140,6 +142,31 @@ export default async function HomePage({
               index={i + 1}
               title={statphys(`${slug}.title`)}
               summary={statphys(`${slug}.summary`)}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-faint">
+            {t("modulesKickerEm")}
+          </h2>
+          <Link
+            href="/em"
+            className="text-sm text-muted transition-colors hover:text-accent"
+          >
+            {t("exploreEm")} →
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {EM_MODULES.map((slug, i) => (
+            <ModuleCard
+              key={slug}
+              href={`/em/${slug}`}
+              index={i + 1}
+              title={em(`${slug}.title`)}
+              summary={em(`${slug}.summary`)}
             />
           ))}
         </div>

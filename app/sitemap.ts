@@ -3,6 +3,7 @@
 
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { EM_MODULES } from "@/lib/em-modules";
 import { QM_MODULES } from "@/lib/qm-modules";
 import { STATPHYS_MODULES } from "@/lib/statphys-modules";
 import { TUTORIALS } from "@/lib/tutorials";
@@ -23,9 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...QM_MODULES.map((slug) => `/qm/${slug}`),
     "/statphys",
     ...STATPHYS_MODULES.map((slug) => `/statphys/${slug}`),
+    "/em",
+    ...EM_MODULES.map((slug) => `/em/${slug}`),
     "/start",
     "/qm/summary",
     "/statphys/summary",
+    "/em/summary",
     "/tutorials",
     ...TUTORIALS.map((slug) => `/tutorials/${slug}`),
     ...LEGAL_PAGES.map((slug) => `/legal/${slug}`),

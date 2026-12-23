@@ -9,18 +9,21 @@
 // derived (the reverse edges), so the two can never disagree. Building the
 // steps below throws on a cycle or an unknown module, which fails the build.
 
+import { EM_MODULES } from "@/lib/em-modules";
 import { QM_MODULES } from "@/lib/qm-modules";
 import { STATPHYS_MODULES } from "@/lib/statphys-modules";
 import type { Localized } from "@/lib/quiz";
 
 export type QmModule = (typeof QM_MODULES)[number];
 export type StatphysModule = (typeof STATPHYS_MODULES)[number];
-export type Chapter = "qm" | "statphys";
-export type ModuleId = `qm/${QmModule}` | `statphys/${StatphysModule}`;
+export type EmModule = (typeof EM_MODULES)[number];
+export type Chapter = "qm" | "statphys" | "em";
+export type ModuleId = `qm/${QmModule}` | `statphys/${StatphysModule}` | `em/${EmModule}`;
 
 export const CHAPTER_MODULES: Record<Chapter, readonly string[]> = {
   qm: QM_MODULES,
   statphys: STATPHYS_MODULES,
+  em: EM_MODULES,
 };
 
 /** Direct prerequisites, following the reading order argued in qm-modules.ts
@@ -54,6 +57,9 @@ export const REQUIRES: Record<ModuleId, ModuleId[]> = {
   "statphys/ising": ["statphys/ensembles"],
   // The same sampler, on a quantum gas.
   "statphys/monte-carlo": ["statphys/ising"],
+
+  // Will require em/propagation once that page exists.
+  "em/diffraction": [],
 };
 
 export function chapterOf(id: ModuleId): Chapter {
@@ -105,6 +111,7 @@ export function chapterSteps(chapter: Chapter): ModuleId[][] {
 // Fail at import, hence at build time, rather than on a visitor's page.
 chapterSteps("qm");
 chapterSteps("statphys");
+chapterSteps("em");
 
 /** Extra data for the pages that follow the lesson template. */
 export interface TemplatePage {
@@ -145,6 +152,19 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
       },
     ],
     next: "qm/well-2d",
+  },
+  "em/diffraction": {
+    background: [
+      {
+        fr: "Interférences de deux ondes : différence de marche et phase",
+        en: "Interference of two waves: path difference and phase",
+      },
+      {
+        fr: "Transformée de Fourier d'une porte",
+        en: "Fourier transform of a rectangular function",
+      },
+    ],
+    next: null,
   },
 };
 

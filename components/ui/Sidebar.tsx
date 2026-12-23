@@ -3,6 +3,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { EM_MODULES } from "@/lib/em-modules";
 import { QM_MODULES } from "@/lib/qm-modules";
 import { STATPHYS_MODULES } from "@/lib/statphys-modules";
 import { TUTORIALS } from "@/lib/tutorials";
@@ -17,6 +18,7 @@ export async function Sidebar() {
   const site = await getTranslations("site");
   const qm = await getTranslations("qm.modules");
   const statphys = await getTranslations("statphys.modules");
+  const em = await getTranslations("em.modules");
   const tutorials = await getTranslations("tutorials.modules");
 
   return (
@@ -53,6 +55,16 @@ export async function Sidebar() {
           modules={STATPHYS_MODULES.map((slug) => ({
             slug,
             label: statphys(`${slug}.title`),
+          }))}
+          showMoreLabel={t("showMore")}
+        />
+
+        <SidebarSubjectGroup
+          heading={t("em")}
+          href="/em"
+          modules={EM_MODULES.map((slug) => ({
+            slug,
+            label: em(`${slug}.title`),
           }))}
           showMoreLabel={t("showMore")}
         />
