@@ -862,40 +862,35 @@
       "amplitude": "amplitude (une antenne = 1)"
     },
     "crystal": {
-      "canvas": "La lumière renvoyée par un cristal de {side} atomes de côté, éclairé dans la direction {incidence}° et observé dans la direction {direction}°.",
-      "ewaldCanvas": "Les taches du réseau réciproque et le cercle des directions possibles. La lumière arrive à {incidence}° et on regarde à {direction}°. Le bout de k_d et le centre du cercle se déplacent en les faisant glisser.",
-      "reciprocal": "Espace réciproque, en unités de 2π/a",
-      "drag": "Faites glisser le bout de la flèche verte, ou le point d'où partent les deux flèches.",
+      "canvas": "La lumière renvoyée par un cristal de {side} atomes de côté, éclairé dans la direction {incidence}°.",
+      "ewaldCanvas": "Les points du réseau réciproque et le cercle des directions possibles. La lumière arrive à {incidence}° et on regarde à {direction}°. Le bout de k_d et le centre du cercle se déplacent en les faisant glisser.",
+      "wavelength": "longueur d'onde",
       "direction": "direction observée",
       "incidence": "lumière incidente",
-      "spacing": "côté de la maille",
       "side": "atomes de côté",
       "received": "lumière reçue, comparée à des ondes en phase",
-      "atoms": "nombre d'atomes",
-      "each": "une flèche par atome, une couleur par rangée",
-      "sum": "champ total",
       "cell": "Maille :",
       "simple": "simple",
       "centred": "centrée",
       "challenge": {
-        "title": "Défi : allumer une tache",
+        "title": "Défi : allumer un point",
         "spot": {
-          "intro": "Le côté de la maille vaut 1,2 λ. Allumez la tache entourée en rouge : tournez la lumière incidente jusqu'à ce que le cercle passe dessus, puis amenez-y la flèche verte.",
+          "intro": "La longueur d'onde vaut 0,8 a. Allumez le point entouré en rouge : tournez la lumière incidente jusqu'à ce que le cercle passe dessus, puis amenez-y la flèche verte.",
           "name": "lumière à {incidence}°, observée à {direction}°",
           "hint": "la flèche verte doit finir au centre du cercle rouge"
         },
         "none": {
-          "intro": "Quelle est la plus grande maille pour laquelle il ne reste que le faisceau transmis, quelle que soit la direction de la lumière incidente ?",
-          "name": "maille de {spacing} λ",
-          "hint": "tournez la lumière incidente : le bord du cercle le plus éloigné du centre des taches ne doit jamais en atteindre une autre"
+          "intro": "À partir de quelle longueur d'onde ne reste-t-il que le faisceau transmis, quelle que soit la direction de la lumière incidente ?",
+          "name": "longueur d'onde de {wavelength} a",
+          "hint": "tournez la lumière incidente : le bord du cercle le plus éloigné de G = 0 ne doit jamais atteindre un autre point"
         },
         "mirror": {
-          "intro": "La maille vaut exactement λ. On veut que les rangées horizontales renvoient la lumière comme un miroir : elle arrive à l'angle θi et repart à −θi. Quel est le plus petit angle, à part 0, pour lequel cela marche ? Prédisez-le sans la figure.",
+          "intro": "La longueur d'onde vaut exactement a. On veut que les rangées horizontales renvoient la lumière comme un miroir : elle arrive à l'angle θi et repart à −θi. Quel est le plus petit angle, à part 0, pour lequel cela marche ? Prédisez-le sans la figure.",
           "name": "lumière à {incidence}°",
           "hint": "2 a sin θ = λ"
         },
         "hidden": "La figure apparaît quand vous vérifiez.",
-        "done": "25°, puis λ/2, puis 30°. Les trois réponses viennent de la même règle : le cercle doit passer par une tache."
+        "done": "24°, puis 2a, puis 30°. Les trois réponses viennent de la même règle : le cercle doit passer par un point."
       }
     }
   }

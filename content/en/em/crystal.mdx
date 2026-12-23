@@ -12,29 +12,27 @@ In a crystal, atoms are arranged regularly, a few tenths of a nanometre from one
 
 The incoming light makes the electrons of the atoms oscillate. Each atom then sends a small wave, of the same wavelength $\lambda$: it is an antenna. Its delay is not chosen. It depends on when the incoming light reaches it.
 
-We draw a flat crystal: a square of $N\times N$ atoms. Two neighbours are a distance $a$ apart, the **side of the cell**. The light arrives in the direction $\theta_i$, and we look at what is scattered very far away in the direction $\theta_d$. Both angles are measured from the horizontal $z$ axis, and positive upwards.
+We draw a flat crystal: a square of $N\times N$ atoms. Two neighbours are a distance $a$ apart, the **side of the cell**. The light arrives in the direction $\theta_i$, measured from the horizontal $z$ axis and positive upwards. Only the ratio of $\lambda$ to $a$ matters, so all lengths are given in units of $a$.
 
 <LitCrystal
   caption={
     <>
-      The map only shows the light scattered by the atoms, the red dots. The
-      orange arrow is the incoming light, the green arrow is the observed
-      direction: turn it on the map. Below, one arrow per atom, for the wave it
-      sends in that direction.
+      The red dots are the atoms, the orange arrow is the incoming light. The map
+      only shows the light scattered by the atoms.
     </>
   }
 />
 
-- **In most directions**, the arrows curl up and the total field is weak.
-- **At $\theta_d = \theta_i$**, they are always aligned. An atom that the light reaches later is also closer to the observer, and the two effects cancel exactly. This is the **transmitted beam**.
-- **Set $\theta_i = -25°$, then $\theta_d = 25°$.** The arrows line up again. The light is sent back as if the horizontal rows of atoms were mirrors. But this mirror is demanding: with $-15°$ and $15°$, it sends almost nothing back.
-- **Add atoms.** The beams become narrower and the directions in between darker.
+- **One beam always prolongs the incoming light.** In this direction, an atom that the light reaches later is also closer to the observer, and the two effects cancel exactly. This is the **transmitted beam**.
+- **Set $\theta_i = -24°$, with $\lambda = 0.8\,a$.** A second beam appears at $+24°$, as if the horizontal rows of atoms were mirrors. But this mirror is demanding: at $-15°$, it sends almost nothing back.
+- **Change $\lambda$.** The beams turn, light up and go out. Beyond $\lambda = 2a$, only the transmitted beam is left.
+- **Add atoms.** The beams stand out better, and the rest gets darker.
 
 <Quiz module="crystal" part="check" />
 
 ### The condition for all the atoms to be in phase
 
-We write $k = 2\pi/\lambda$. The incoming wave has the wave vector $\vec k_i$, and the observed wave $\vec k_d$. Both vectors have the same length $k$, because the wavelength does not change. Between one atom and another, placed at $\vec R$ from the first, the phase difference is $\vec q\cdot\vec R$, with
+We look at what is scattered very far away, in the direction $\theta_d$, measured like $\theta_i$. We write $k = 2\pi/\lambda$. The incoming wave has the wave vector $\vec k_i$, and the observed wave $\vec k_d$. Both vectors have the same length $k$, because the wavelength does not change. Between one atom and another, placed at $\vec R$ from the first, the phase difference is $\vec q\cdot\vec R$, with
 
 $$
 \vec q = \vec k_d - \vec k_i
@@ -59,36 +57,39 @@ This condition can be read on a drawing. We draw $\vec k_i$ so that it ends on t
 <EwaldCrystal
   caption={
     <>
-      On the left, reciprocal space: the spots are the values of q for which the
-      crystal scatters light. In orange, the incoming light; in green, the
-      observed direction; dashed, their difference q. The circle shines where it
-      meets a spot. On the right, the light scattered by the same crystal, in the
-      same directions.
+      The points of the reciprocal lattice, 2π/a apart, with the same axes as the
+      previous figure. In orange, the incoming light; in green, the observed
+      direction; dashed, their difference q. A point lights up when the circle
+      goes through it. The tip of the green arrow and the centre of the circle
+      can be dragged.
     </>
   }
 />
 
-- **Drag the tip of the green arrow** around the circle. When it reaches a spot, the arrows below line up, and the green arrow on the map falls on a beam.
-- **Drag the centre of the circle.** The incoming light turns, and the circle swings around the point $\vec G = 0$. It catches new spots and loses others. This is why the crystal is rotated during a measurement.
-- **Increase $a$.** The drawing is in units of $2\pi/a$: the spots do not move, but the circle, of radius $a/\lambda$, grows. It meets more spots.
-- **Change $N$.** A small crystal has wide spots, and the circle touches them even when it passes beside them. In a real crystal, thousands of atoms wide, they are almost points.
-- **Add an atom at the centre of each cell.** Half of the spots disappear, those where $m + n$ is odd. There, the central atom is in opposite phase with those at the corners.
+- **Change $\lambda$.** The radius of the circle is $2\pi/\lambda$: the shorter the wavelength, the larger the circle, and the more points it meets. Beyond $\lambda = 2a$, it is too small to reach any point other than $\vec G = 0$.
+- **Turn the green arrow** to a lit point. The light received is then at its maximum: $\vec q$ joins two points of the lattice.
+- **Turn the incoming light.** The circle swings around the point $\vec G = 0$. It catches new points and loses others. This is why the crystal is rotated during a measurement.
+- **Add an atom at the centre of each cell.** Half of the points disappear, those where $m + n$ is odd. There, the central atom is in opposite phase with those at the corners.
+
+A point lights up even when the circle passes slightly beside it, because this crystal is only five atoms wide. In a real crystal, thousands of atoms wide, the circle must go almost exactly through it.
 
 <CrystalChallenge />
 
 ### Bragg's law
 
-Take the spot $\vec G = (2\pi/a)\,m\,\vec e_x$. It belongs to the horizontal rows, a distance $a$ apart. If the light makes an angle $\theta_B$ with these rows and leaves at the same angle, as on a mirror, then $|\vec q| = 2k\sin\theta_B$, and the condition becomes
+Take the point $\vec G = (2\pi/a)\,m\,\vec e_x$. It belongs to the horizontal rows, a distance $a$ apart. If the light makes an angle $\theta_B$ with these rows and leaves at the same angle, as on a mirror, then $|\vec q| = 2k\sin\theta_B$, and the condition becomes
 
 $$
 2a\sin\theta_B = m\lambda
 $$
 
-This is **Bragg's law**. For $a = 1.2\,\lambda$ and $m = 1$, it gives $24.6°$: this is the angle tried on the first figure. The same law holds for any other family of parallel rows, with their own spacing instead of $a$.
+This is **Bragg's law**. For $\lambda = 0.8\,a$ and $m = 1$, it gives $23.6°$: this is the angle tried on the first figure. The same law holds for any other family of parallel rows, with their own spacing instead of $a$.
 
 As $\sin\theta_B \le 1$, we need $\lambda \le 2a$. Visible light, a thousand times longer than the distance between atoms, just goes through. X-rays are needed.
 
 ### What the spots say about the crystal
+
+On a screen far from the crystal, each beam draws a spot.
 
 | What is measured | What it tells |
 |---|---|
@@ -110,7 +111,7 @@ $$
 S(\vec q) = \sum_j e^{-i\vec q\cdot\vec R_j}
 $$
 
-where $\vec R_j$ is the position of atom number $j$. This is the Fourier transform of the positions of the atoms. The picture on the left is $|S(\vec q)|^2$.
+where $\vec R_j$ is the position of atom number $j$. This is the Fourier transform of the positions of the atoms. The light received is proportional to $|S(\vec q)|^2$.
 
 </Theory>
 
@@ -122,7 +123,7 @@ $$
 S(\vec q) = \left[\sum_{\text{cells}} e^{-i\vec q\cdot\vec R}\right] \times \left[\sum_{\text{in the cell}} f\, e^{-i\vec q\cdot\vec u}\right]
 $$
 
-$f$ says how much light each kind of atom scatters. The first factor places the spots, the second sets their intensity: it is the **structure factor**. For two identical atoms, one at the corner and one at the centre, it is $f\,(1 + e^{-i\pi(m+n)})$ on the spot $(m, n)$: $2f$ if $m+n$ is even, zero otherwise.
+$f$ says how much light each kind of atom scatters. The first factor tells where the points of the reciprocal lattice are, the second how much light they receive: it is the **structure factor**. For two identical atoms, one at the corner and one at the centre, it is $f\,(1 + e^{-i\pi(m+n)})$ at the point $(m, n)$: $2f$ if $m+n$ is even, zero otherwise.
 
 </Theory>
 
@@ -144,6 +145,6 @@ This page also assumes that each atom only receives the incoming light, and not 
 
 <Bridge chapter="em" module="crystal">
 
-The picture on the left is a Fourier transform that light computes by itself. With visible light and a lens, it can be seen directly, and even altered: this is the subject of Fourier optics.
+The light scattered far away is the Fourier transform of the crystal. With visible light and a lens, that of an object can be seen directly, and even altered: this is the subject of Fourier optics.
 
 </Bridge>

@@ -12,29 +12,27 @@ Dans un cristal, les atomes sont rangés régulièrement, à quelques dixièmes 
 
 La lumière qui arrive fait osciller les électrons des atomes. Chaque atome renvoie alors une petite onde, de la même longueur d'onde $\lambda$ : c'est une antenne. Son retard n'est pas choisi. Il dépend de l'instant où la lumière incidente l'atteint.
 
-On dessine un cristal plan : un carré de $N\times N$ atomes. Deux voisins sont séparés de la distance $a$, le **côté de la maille**. La lumière arrive dans la direction $\theta_i$, et on regarde ce qui est renvoyé très loin dans la direction $\theta_d$. Les deux angles sont comptés à partir de l'axe $z$, horizontal, et positifs vers le haut.
+On dessine un cristal plan : un carré de $N\times N$ atomes. Deux voisins sont séparés de la distance $a$, le **côté de la maille**. La lumière arrive dans la direction $\theta_i$, comptée à partir de l'axe $z$, horizontal, et positive vers le haut. Seul compte le rapport entre $\lambda$ et $a$ : on exprime donc toutes les longueurs en unités de $a$.
 
 <LitCrystal
   caption={
     <>
-      La carte montre seulement la lumière renvoyée par les atomes, les points
-      rouges. La flèche orange est la lumière incidente, la flèche verte est la
-      direction observée : faites-la tourner sur la carte. En bas, une flèche par
-      atome, pour l'onde qu'il envoie dans cette direction.
+      Les points rouges sont les atomes, la flèche orange est la lumière
+      incidente. La carte montre seulement la lumière renvoyée par les atomes.
     </>
   }
 />
 
-- **Dans la plupart des directions**, les flèches s'enroulent et le champ total est faible.
-- **À $\theta_d = \theta_i$**, elles sont toujours alignées. Un atome atteint plus tard par la lumière est aussi plus près de l'observateur, et les deux effets se compensent exactement. C'est le **faisceau transmis**.
-- **Réglez $\theta_i = -25°$, puis $\theta_d = 25°$.** Les flèches s'alignent de nouveau. La lumière est renvoyée comme si les rangées horizontales d'atomes étaient des miroirs. Mais ce miroir est exigeant : avec $-15°$ et $15°$, il ne renvoie presque rien.
-- **Ajoutez des atomes.** Les faisceaux deviennent plus étroits et les directions intermédiaires plus sombres.
+- **Un faisceau prolonge toujours la lumière incidente.** Dans cette direction, un atome atteint plus tard par la lumière est aussi plus près de l'observateur, et les deux effets se compensent exactement. C'est le **faisceau transmis**.
+- **Réglez $\theta_i = -24°$, avec $\lambda = 0{,}8\,a$.** Un second faisceau apparaît à $+24°$, comme si les rangées horizontales d'atomes étaient des miroirs. Mais ce miroir est exigeant : à $-15°$, il ne renvoie presque rien.
+- **Changez $\lambda$.** Les faisceaux tournent, s'allument et s'éteignent. Au-delà de $\lambda = 2a$, il ne reste que le faisceau transmis.
+- **Ajoutez des atomes.** Les faisceaux ressortent mieux, et le reste s'assombrit.
 
 <Quiz module="crystal" part="check" />
 
 ### La condition pour que tous les atomes soient en phase
 
-On note $k = 2\pi/\lambda$. L'onde incidente a pour vecteur d'onde $\vec k_i$, et l'onde observée $\vec k_d$. Ces deux vecteurs ont la même longueur $k$, car la longueur d'onde ne change pas. Entre un atome et un autre placé à $\vec R$ du premier, le déphasage est $\vec q\cdot\vec R$, avec
+On regarde ce qui est renvoyé très loin, dans la direction $\theta_d$, comptée comme $\theta_i$. On note $k = 2\pi/\lambda$. L'onde incidente a pour vecteur d'onde $\vec k_i$, et l'onde observée $\vec k_d$. Ces deux vecteurs ont la même longueur $k$, car la longueur d'onde ne change pas. Entre un atome et un autre placé à $\vec R$ du premier, le déphasage est $\vec q\cdot\vec R$, avec
 
 $$
 \vec q = \vec k_d - \vec k_i
@@ -59,36 +57,39 @@ Cette condition se lit sur un dessin. On trace $\vec k_i$ de façon qu'il se ter
 <EwaldCrystal
   caption={
     <>
-      À gauche, l'espace réciproque : les taches sont les valeurs de q pour
-      lesquelles le cristal renvoie de la lumière. En orange, la lumière
-      incidente ; en vert, la direction observée ; en tirets, leur différence q.
-      Le cercle brille là où il rencontre une tache. À droite, la lumière
-      renvoyée par le même cristal, dans les mêmes directions.
+      Les points du réseau réciproque, séparés de 2π/a, avec les mêmes axes que
+      la figure précédente. En orange, la lumière incidente ; en vert, la
+      direction observée ; en tirets, leur différence q. Un point s'allume quand
+      le cercle passe dessus. Le bout de la flèche verte et le centre du cercle
+      se déplacent à la souris.
     </>
   }
 />
 
-- **Faites glisser le bout de la flèche verte** sur le cercle. Quand elle atteint une tache, les flèches du bas s'alignent, et la flèche verte de la carte tombe sur un faisceau.
-- **Faites glisser le centre du cercle.** La lumière incidente tourne, et le cercle pivote autour du point $\vec G = 0$. Il attrape de nouvelles taches et en perd d'autres. C'est pour cela que l'on fait tourner le cristal pendant une mesure.
-- **Augmentez $a$.** Le dessin est en unités de $2\pi/a$ : les taches ne bougent pas, mais le cercle, de rayon $a/\lambda$, grandit. Il rencontre plus de taches.
-- **Changez $N$.** Un petit cristal a des taches larges, et le cercle les touche même quand il passe à côté. Dans un cristal réel, avec des milliers d'atomes de côté, ce sont presque des points.
-- **Ajoutez un atome au centre de chaque maille.** La moitié des taches disparaît, celles où $m + n$ est impair. L'atome du centre y est en opposition de phase avec ceux des coins.
+- **Changez $\lambda$.** Le rayon du cercle est $2\pi/\lambda$ : plus la longueur d'onde est courte, plus le cercle est grand, et plus il rencontre de points. Au-delà de $\lambda = 2a$, il est trop petit pour en atteindre un autre que $\vec G = 0$.
+- **Tournez la flèche verte** jusqu'à un point allumé. La lumière reçue atteint son maximum : $\vec q$ relie alors deux points du réseau.
+- **Tournez la lumière incidente.** Le cercle pivote autour du point $\vec G = 0$. Il attrape de nouveaux points et en perd d'autres. C'est pour cela que l'on fait tourner le cristal pendant une mesure.
+- **Ajoutez un atome au centre de chaque maille.** La moitié des points disparaît, ceux où $m + n$ est impair. L'atome du centre y est en opposition de phase avec ceux des coins.
+
+Un point s'allume même quand le cercle passe un peu à côté, car ce cristal n'a que cinq atomes de côté. Dans un cristal réel, avec des milliers d'atomes de côté, il faut passer presque exactement dessus.
 
 <CrystalChallenge />
 
 ### La loi de Bragg
 
-Prenons la tache $\vec G = (2\pi/a)\,m\,\vec e_x$. Elle correspond aux rangées horizontales, séparées de $a$. Si la lumière fait un angle $\theta_B$ avec ces rangées et repart avec le même angle, comme sur un miroir, alors $|\vec q| = 2k\sin\theta_B$, et la condition devient
+Prenons le point $\vec G = (2\pi/a)\,m\,\vec e_x$. Il correspond aux rangées horizontales, séparées de $a$. Si la lumière fait un angle $\theta_B$ avec ces rangées et repart avec le même angle, comme sur un miroir, alors $|\vec q| = 2k\sin\theta_B$, et la condition devient
 
 $$
 2a\sin\theta_B = m\lambda
 $$
 
-C'est la **loi de Bragg**. Pour $a = 1{,}2\,\lambda$ et $m = 1$, elle donne $24{,}6°$ : c'est l'angle essayé sur la première figure. La même loi vaut pour toute autre famille de rangées parallèles, avec leur propre espacement à la place de $a$.
+C'est la **loi de Bragg**. Pour $\lambda = 0{,}8\,a$ et $m = 1$, elle donne $23{,}6°$ : c'est l'angle essayé sur la première figure. La même loi vaut pour toute autre famille de rangées parallèles, avec leur propre espacement à la place de $a$.
 
 Comme $\sin\theta_B \le 1$, il faut $\lambda \le 2a$. La lumière visible, mille fois plus longue que la distance entre atomes, ne fait que traverser. Il faut des rayons X.
 
 ### Ce que les taches disent du cristal
+
+Sur un écran placé loin du cristal, chaque faisceau dessine une tache.
 
 | Ce qu'on mesure | Ce qu'on apprend |
 |---|---|
@@ -110,7 +111,7 @@ $$
 S(\vec q) = \sum_j e^{-i\vec q\cdot\vec R_j}
 $$
 
-où $\vec R_j$ est la position de l'atome numéro $j$. C'est la transformée de Fourier des positions des atomes. L'image de gauche est $|S(\vec q)|^2$.
+où $\vec R_j$ est la position de l'atome numéro $j$. C'est la transformée de Fourier des positions des atomes. La lumière reçue est proportionnelle à $|S(\vec q)|^2$.
 
 </Theory>
 
@@ -122,7 +123,7 @@ $$
 S(\vec q) = \left[\sum_{\text{mailles}} e^{-i\vec q\cdot\vec R}\right] \times \left[\sum_{\text{dans la maille}} f\, e^{-i\vec q\cdot\vec u}\right]
 $$
 
-$f$ dit quelle lumière renvoie chaque sorte d'atome. Le premier facteur place les taches, le second règle leur intensité : c'est le **facteur de structure**. Pour deux atomes identiques, l'un au coin et l'autre au centre, il vaut $f\,(1 + e^{-i\pi(m+n)})$ sur la tache $(m, n)$ : $2f$ si $m+n$ est pair, zéro sinon.
+$f$ dit quelle lumière renvoie chaque sorte d'atome. Le premier facteur dit où sont les points du réseau réciproque, le second quelle lumière ils reçoivent : c'est le **facteur de structure**. Pour deux atomes identiques, l'un au coin et l'autre au centre, il vaut $f\,(1 + e^{-i\pi(m+n)})$ au point $(m, n)$ : $2f$ si $m+n$ est pair, zéro sinon.
 
 </Theory>
 
@@ -144,6 +145,6 @@ Cette page suppose aussi que chaque atome ne reçoit que la lumière incidente, 
 
 <Bridge chapter="em" module="crystal">
 
-L'image de gauche est une transformée de Fourier que la lumière calcule toute seule. Avec de la lumière visible et une lentille, on peut l'observer directement, et même la modifier : c'est le sujet de l'optique de Fourier.
+La lumière renvoyée au loin est la transformée de Fourier du cristal. Avec de la lumière visible et une lentille, on peut observer directement celle d'un objet, et même la modifier : c'est le sujet de l'optique de Fourier.
 
 </Bridge>

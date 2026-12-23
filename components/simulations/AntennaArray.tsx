@@ -86,7 +86,7 @@ export function ArrayPoint({ caption }: { caption?: ReactNode }) {
       }
     >
       {waves.data && (
-        <WaveChain data={waves.data} every={1} name={t("each")} total={t("sum")} tick={tick} />
+        <WaveChain data={waves.data} name={t("each")} total={t("sum")} tick={tick} />
       )}
     </WaveFigure>
   );
@@ -115,14 +115,11 @@ export function share(data: SeparateWavesResponse) {
 /** The waves of many sources tip to tail, on a dial they fill when they are in phase. */
 export function WaveChain({
   data,
-  every,
   name,
   total,
   tick,
 }: {
   data: SeparateWavesResponse;
-  /** Number of arrows of the same colour in a row. */
-  every: number;
   name: string;
   total: string;
   tick: ReturnType<typeof useClock>["tick"];
@@ -133,7 +130,7 @@ export function WaveChain({
       waves={data.waves}
       total={{ re, im, name: total }}
       full={most}
-      chain={{ every, name }}
+      chain={{ name }}
       tick={tick}
     />
   );
