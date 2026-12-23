@@ -3,6 +3,7 @@
 
 // The fixed parts of the lesson template, used from the MDX:
 //   <Prerequisites module="barrier" />   what the page assumes, with links
+//                                        (chapter="em" outside the qm chapter)
 //   <Theory title="...">...</Theory>      a derivation, folded by default
 //   <Pitfall>...</Pitfall>                one common mistake to spot
 //   <Bridge module="barrier">...</Bridge> what the page prepares, and the next
@@ -19,6 +20,7 @@ import {
   TEMPLATE_PAGES,
   chapterOf,
   slugOf,
+  type Chapter,
   type ModuleId,
 } from "@/lib/course";
 
@@ -37,10 +39,10 @@ export function ModuleLink({ id, className }: { id: ModuleId; className?: string
   );
 }
 
-export function Prerequisites({ module }: { module: string }) {
+export function Prerequisites({ chapter = "qm", module }: { chapter?: Chapter; module: string }) {
   const t = useTranslations();
   const locale = (useLocale() === "fr" ? "fr" : "en") as Locale;
-  const id = `qm/${module}` as ModuleId;
+  const id = `${chapter}/${module}` as ModuleId;
   const requires = REQUIRES[id] ?? [];
   const background = TEMPLATE_PAGES[id]?.background ?? [];
   if (requires.length === 0 && background.length === 0) return null;
@@ -102,9 +104,17 @@ export function Pitfall({ children }: { children: ReactNode }) {
   );
 }
 
-export function Bridge({ module, children }: { module: string; children: ReactNode }) {
+export function Bridge({
+  chapter = "qm",
+  module,
+  children,
+}: {
+  chapter?: Chapter;
+  module: string;
+  children: ReactNode;
+}) {
   const t = useTranslations();
-  const next = TEMPLATE_PAGES[`qm/${module}` as ModuleId]?.next ?? null;
+  const next = TEMPLATE_PAGES[`${chapter}/${module}` as ModuleId]?.next ?? null;
   return (
     <aside
       aria-label={t("course.bridge")}

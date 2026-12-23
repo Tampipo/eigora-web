@@ -1,0 +1,113 @@
+## Diffraction par des fentes
+
+<Prerequisites chapter="em" module="diffraction" />
+
+<Quiz module="diffraction" part="entry" />
+
+<Quiz module="diffraction" part="trap" />
+
+Une fente étroite ne découpe pas un mince rayon de lumière : elle étale la lumière. Et plusieurs fentes ensemble n'envoient de la lumière que dans quelques directions. Le motif reçu au loin garde donc la trace des fentes, assez précisément pour qu'on puisse les mesurer sans les voir.
+
+### En pratique
+
+<SlitDiffraction
+  initial={{ slits: 2, width: 1, spacing: 3 }}
+  caption={
+    <>
+      Une onde plane arrive par la gauche sur une plaque percée de fentes.
+      Faites glisser l'écran orange : la bande montre ce qu'on y verrait, et le
+      profil à côté donne l'intensité. En dessous, le même profil est comparé au
+      motif lointain, direction par direction. Les longueurs sont en longueurs
+      d'onde. Les couleurs de la carte renforcent les champs faibles ; les
+      courbes, elles, sont exactes et ramenées à leur maximum.
+    </>
+  }
+/>
+
+Trois choses à essayer :
+
+- **Reculer l'écran** de 1 λ à 25 λ. Juste derrière la plaque, on voit l'ombre des fentes. Puis les deux ondes se mélangent, et la courbe orange vient se poser sur la bleue. Il reste un écart sur les côtés, parce que l'écran est plat : ses bords sont plus loin des fentes et reçoivent la lumière de biais.
+- **Rétrécir les fentes** sans toucher à leur espacement. La courbe en tirets s'élargit, les franges sombres ne bougent pas.
+- **Ajouter des fentes.** Les grands pics restent en place et deviennent plus fins.
+
+### Lire le motif
+
+Dans la direction qui fait un angle $\theta$ avec l'axe $z$, la lumière de deux fentes voisines, espacées de $d$, a une différence de marche $d\sin\theta$. Si elle vaut un nombre entier de longueurs d'onde, toutes les fentes sont en phase et on observe un grand pic :
+
+$$
+\sin\theta_m = m\,\frac{\lambda}{d}, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+Chaque caractéristique des fentes se lit à un endroit différent du motif :
+
+| Ce qu'on regarde | Ce que ça donne |
+|---|---|
+| l'écart entre deux grands pics, $\lambda/d$ | l'espacement $d$ |
+| les hauteurs de ces pics, qui s'annulent vers $\lambda/a$ | la largeur $a$ d'une fente |
+| la finesse des pics, $\lambda/(Nd)$, et les $N-2$ petites bosses entre eux | le nombre $N$ de fentes |
+
+Tout est à l'envers : ce qui est petit dans la plaque est grand dans le motif. C'est la propriété de base de la transformée de Fourier, et c'est bien elle que la lumière calcule en s'éloignant.
+
+### À partir de quand est-on loin ?
+
+Pour un point de l'écran situé sur l'axe à la distance $z$, la lumière venue du bord de la zone éclairée, de largeur $L$, parcourt un peu plus de chemin que celle venue du centre : $L^2/8z$ de plus. Le motif lointain s'établit quand cet écart est petit devant la longueur d'onde, donc pour
+
+$$
+z \gg \frac{L^2}{\lambda}
+$$
+
+Avec les réglages de départ, $L = 4\lambda$ et cette distance vaut 16 λ : l'écran de la figure peut l'atteindre. Avec six fentes au même espacement, elle passe à 256 λ, et aucune position de l'écran ne montre plus le motif lointain. C'est le nombre de fentes qui rend les pics fins, et c'est lui aussi qui oblige à aller les chercher plus loin.
+
+<Quiz module="diffraction" part="check" />
+
+<Theory title="D'où vient la formule du motif">
+
+Chaque point $x$ de l'ouverture réémet l'onde qu'il reçoit. Vers une direction $\theta$, très loin, son chemin est plus court de $x\sin\theta$ que celui du point $x = 0$ : sa contribution est en avance de $kx\sin\theta$, avec $k = 2\pi/\lambda$. Le champ envoyé dans cette direction est la somme de ces contributions :
+
+$$
+E(\theta) \propto \int_{\text{ouverture}} e^{-ikx\sin\theta}\,dx
+$$
+
+C'est la transformée de Fourier de l'ouverture, lue en $\alpha = k\sin\theta$. Pour $N$ fentes identiques, on écrit $x = nd + u$, où $n$ est le numéro de la fente et $u$ parcourt une seule fente. L'exponentielle se sépare en un produit, donc la somme aussi : une somme géométrique sur les fentes, et l'intégrale sur une fente. En prenant le module au carré, et en ramenant à 1 l'intensité vers l'avant :
+
+$$
+I(\theta) = \left[\frac{\sin(\pi a\sin\theta/\lambda)}{\pi a\sin\theta/\lambda}\right]^2 \left[\frac{\sin(N\pi d\sin\theta/\lambda)}{N\sin(\pi d\sin\theta/\lambda)}\right]^2
+$$
+
+Le premier facteur est la courbe en tirets de la figure, celle d'une fente seule. Le second ne dépend que de la position des fentes. Quand un zéro du premier tombe sur un grand pic du second, ce pic disparaît : c'est un **ordre manquant**. Essayez $a = 1{,}5$ et $d = 3$.
+
+</Theory>
+
+<Theory title="Pourquoi plus de fentes donne des pics plus fins">
+
+Dans la direction d'un grand pic, les $N$ ondes sont en phase. Écartons-nous un peu : chaque fente prend un petit retard $\varphi$ sur la précédente, et la dernière en a accumulé $(N-1)\varphi$ sur la première. La somme s'annule dès que ces retards se répartissent sur un tour complet, donc pour $\varphi = 2\pi/N$. En termes de direction, cela correspond à un écart
+
+$$
+\Delta(\sin\theta) = \frac{\lambda}{Nd}
+$$
+
+Avec deux fentes, il faut un demi-tour entre elles pour éteindre la lumière. Avec mille, un millième de tour suffit.
+
+</Theory>
+
+### À quoi ça sert
+
+Comme la direction des pics dépend de $\lambda$, un réseau de fentes sépare les couleurs : c'est l'élément central de la plupart des spectromètres. Deux longueurs d'onde proches sont distinguées si leurs pics d'ordre $m$ ne se recouvrent pas, ce qui donne $\Delta\lambda \approx \lambda/(mN)$. Mille traits éclairés suffisent à séparer 500 nm de 500,5 nm.
+
+Lu dans l'autre sens, avec une longueur d'onde connue, le même motif mesure les fentes. À vous de le faire.
+
+<MysterySlits />
+
+<Quiz module="diffraction" part="exercises" />
+
+<Pitfall>
+
+Penser qu'ouvrir une deuxième fente ne peut qu'ajouter de la lumière. Dans la direction $\sin\theta = \lambda/2d$, une fente seule éclaire, et deux fentes n'envoient plus rien : leurs ondes y arrivent opposées. On additionne les champs, pas les intensités. L'énergie n'est pas perdue pour autant, elle se retrouve dans les pics, où l'intensité est quatre fois celle d'une fente et non deux.
+
+</Pitfall>
+
+<Bridge chapter="em" module="diffraction">
+
+La diffraction par un cristal, où les atomes jouent le rôle des fentes dans les trois directions de l'espace. Et l'optique : comme « loin » peut vouloir dire des centaines de mètres, on préfère placer une lentille derrière les fentes, qui amène le motif lointain dans son plan focal.
+
+</Bridge>

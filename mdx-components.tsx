@@ -15,11 +15,29 @@ import { OrbitalViewer } from "@/components/simulations/OrbitalViewer";
 import { DegeneracyLattice } from "@/components/simulations/DegeneracyLattice";
 import { EnsembleExplorer } from "@/components/simulations/EnsembleExplorer";
 import { PhaseCoexistence } from "@/components/simulations/PhaseCoexistence";
+import { DarkPoint } from "@/components/simulations/DarkPoint";
+import { FarChallenge } from "@/components/simulations/FarChallenge";
+import { FieldApproximations } from "@/components/simulations/FieldApproximations";
+import { MysterySlits } from "@/components/simulations/MysterySlits";
 import { IsingLattice } from "@/components/simulations/IsingLattice";
 import { GasMonteCarlo } from "@/components/simulations/GasMonteCarlo";
 import { OperatorMeasurement } from "@/components/simulations/OperatorMeasurement";
 import { PositionBins } from "@/components/simulations/PositionBins";
 import { SeparableStateViewer } from "@/components/simulations/SeparableStateViewer";
+import { LoopChallenge, LoopFields } from "@/components/simulations/MaxwellLoop";
+import { NearAndFar, ThreeFields, WireRadiation } from "@/components/simulations/Radiation";
+import { WireChallenge } from "@/components/simulations/WireChallenge";
+import { ArrayPattern, ArrayPoint } from "@/components/simulations/AntennaArray";
+import { ArrayChallenge } from "@/components/simulations/ArrayChallenge";
+import { EwaldCrystal, LitCrystal } from "@/components/simulations/Crystal";
+import { CrystalChallenge } from "@/components/simulations/CrystalChallenge";
+import { PlaneWaveBeam } from "@/components/simulations/PlaneWaveBeam";
+import { OneWave, TwoWaves } from "@/components/simulations/PlaneWaves";
+import { Polarisers, TwoOscillations } from "@/components/simulations/Polarisation";
+import { PolarisationChallenge } from "@/components/simulations/PolarisationChallenge";
+import { SlitBeam } from "@/components/simulations/SlitBeam";
+import { SlitDiffraction } from "@/components/simulations/SlitDiffraction";
+import { SpotChallenge } from "@/components/simulations/SpotChallenge";
 import { SpinMeasurement } from "@/components/simulations/SpinMeasurement";
 import { SuperpositionPhases } from "@/components/simulations/SuperpositionPhases";
 import { CodeBlock } from "@/components/ui/CodeBlock";
@@ -53,6 +71,31 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     OperatorMeasurement,
     PositionBins,
     SeparableStateViewer,
+    OneWave,
+    TwoWaves,
+    DarkPoint,
+    SlitBeam,
+    PlaneWaveBeam,
+    SpotChallenge,
+    TwoOscillations,
+    Polarisers,
+    PolarisationChallenge,
+    LoopFields,
+    LoopChallenge,
+    ThreeFields,
+    NearAndFar,
+    WireRadiation,
+    WireChallenge,
+    ArrayPoint,
+    ArrayPattern,
+    ArrayChallenge,
+    LitCrystal,
+    EwaldCrystal,
+    CrystalChallenge,
+    FieldApproximations,
+    FarChallenge,
+    SlitDiffraction,
+    MysterySlits,
     SpinMeasurement,
     SuperpositionPhases,
     FormulaBlock,

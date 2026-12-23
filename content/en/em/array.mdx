@@ -1,0 +1,133 @@
+## Antenna array
+
+<Prerequisites chapter="em" module="array" />
+
+<Quiz module="array" part="entry" />
+
+<Quiz module="array" part="trap" />
+
+A short antenna sends light in almost all directions. To talk to a satellite, one would rather have a narrow beam, and be able to aim it. This is done by placing several identical antennas side by side: their waves add up in the chosen direction, and cancel almost everywhere else.
+
+### Waves in phase, or not
+
+We place $N$ antennas along the $x$ axis, vertical in the figure. Two neighbours are a distance $d$ apart. They emit the same wavelength $\lambda$, and all oscillate together. They are perpendicular to the figure: in this plane, each one therefore sends as much light in every direction.
+
+A point is given by its distance $r$ to the centre of the array, and by the angle $\theta$ measured from the horizontal $z$ axis. The wave of each antenna arrives there with a phase that depends on the path travelled. Let us draw each wave as an arrow, and put the arrows tip to tail: the white arrow, from the beginning to the end, is the total field.
+
+<ArrayPoint
+  caption={
+    <>
+      The antennas are the red dots, on the left. Below, one arrow per antenna:
+      its length is the amplitude of the wave received, its angle is the phase.
+      The white arrow fills the circle when all the waves are in phase.
+    </>
+  }
+/>
+
+- **Straight ahead, far away.** The arrows are nearly aligned, because the paths are nearly equal. The amplitudes add up.
+- **To the side.** Move the point up to $x = 3.6\,\lambda$, at $z = 14\,\lambda$. Each arrow turns by a quarter of a turn from the previous one: the four of them nearly form a square, and the field is nearly zero.
+- **Straight ahead, but close.** At $z = 3\,\lambda$, the arrows are no longer aligned: the antennas at the edges are clearly further from the point than those in the middle. To speak of a direction, one must be far from the array, at $r \gg L^2/\lambda$, where $L = (N-1)\,d$ is its width. Here, $L^2/\lambda = 9\,\lambda$.
+
+<Quiz module="array" part="check" />
+
+### The directions that receive light
+
+Far from the array, in the direction $\theta$, the path from an antenna is shorter by $d\sin\theta$ than from its neighbour below. All the waves are in phase when this shift is a whole number $m$ of wavelengths:
+
+$$
+d\sin\theta = m\lambda, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+This is the condition for the large peaks behind slits. Antennas play the same role, with one more freedom: we choose when each one oscillates.
+
+### Aiming the beam without moving anything
+
+Let us delay each antenna by $\varphi$ from its neighbour below. Between their two waves, in the direction $\theta$, the phase difference becomes
+
+$$
+\psi = \frac{2\pi d\sin\theta}{\lambda} - \varphi
+$$
+
+The first term is the lead due to the shorter path, the second is the delay we impose. The waves are in phase when the two cancel out, so the beam leaves in the direction $\theta_0$ such that
+
+$$
+\sin\theta_0 = \frac{\varphi}{2\pi}\,\frac{\lambda}{d}
+$$
+
+<ArrayPattern
+  caption={
+    <>
+      Above, the field around the antennas; the yellow arrows show the
+      directions where all the waves are in phase. Drag the orange plane;
+      the z slider takes it further than the map, up to 1000 λ. Below,
+      the amplitude of the field in each direction, seen from the centre of the
+      array: on this plane in orange, very far away in blue. It is multiplied by
+      the distance, to remove the decrease in 1/r. The antennas send as much
+      light to the left, which is not drawn.
+    </>
+  }
+/>
+
+- **Move the plane away.** At $z = 1\,\lambda$, there is no beam: the field is even weaker straight ahead than on the sides. Around $z = 10\,\lambda$, the orange curve nearly joins the blue one: we are beyond $L^2/\lambda \approx 6\,\lambda$. So the beam does not exist as it leaves the antennas, it forms on the way.
+- **Widen the array.** With $N = 9$ and $d = 1.5\,\lambda$, $L^2/\lambda = 144\,\lambda$. At $z = 20\,\lambda$, the orange curve is still very different from the blue one. It takes about $1000\,\lambda$ for the two to nearly merge: the wider an array, the further away its beam forms.
+- **Look at the blue curve.** The coloured peak is the **main lobe**. On each side, the **side lobes** are much weaker: for six antennas, their amplitude stays below 24% of the maximum. Between two lobes, the field is zero.
+- **Change $\varphi$.** With $d = \lambda/2$, a delay of 90° sends the beam to 30°, towards the antennas that are late. Nothing moves, only the delays change: this is what some radars and 5G antennas do.
+- **Show the curve against $\sin\theta$, then change $\varphi$ again.** It slides without changing shape, because $\psi$ depends on the direction only through $\sin\theta$. Against $\theta$, on the other hand, the lobe widens as it tilts: 17° straight ahead, 20° at 30°.
+- **Change $N$.** The beam becomes narrower. For $d = \lambda/2$, its width goes from 26° with four antennas to 13° with eight. At its centre, the field is $N$ times that of one antenna, and the light $N^2$ times more intense.
+- **Move the antennas apart, with $\varphi = 0$.** The beam becomes narrower too, but from $d = \lambda$ others appear, the **grating lobes**. They are as intense as the first one. A radar would no longer know where its echoes come from.
+
+When the beam is tilted, the second one appears earlier: $d < \lambda/(1+|\sin\theta_0|)$ is needed to avoid it. With $d \le \lambda/2$, one can aim anywhere safely. This is the most common spacing.
+
+<ArrayChallenge />
+
+<Theory title="The light sent in each direction">
+
+The wave of antenna number $n$, starting from $n = 0$ at the bottom, is ahead of the first one by $n\psi$. So we add arrows of the same length, each one turned by $\psi$ from the previous one. This is a geometric series:
+
+$$
+\sum_{n=0}^{N-1} e^{-in\psi} = \frac{1 - e^{-iN\psi}}{1 - e^{-i\psi}}
+$$
+
+Taking the square of the modulus, and dividing by the maximum $N^2$:
+
+$$
+\frac{I(\theta)}{I_{\max}} = \left[\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right]^2
+$$
+
+The amplitude drawn in the figure is the square root of this expression, multiplied by $N$. It reaches $N$ at the top of a main lobe.
+
+The first dark direction is at $\psi = 2\pi/N$: the $N$ arrows then make exactly one turn, and close into a regular polygon. Near the axis, this is an angle of $\lambda/(Nd)$. The wider the array, the narrower the beam.
+
+</Theory>
+
+<Theory title="What if each antenna prefers some directions?">
+
+All the antennas are identical, so the field of one antenna factors out of the sum:
+
+$$
+I(\theta) = I_{\text{one antenna}}(\theta) \times N^2\left[\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right]^2
+$$
+
+The first factor depends on the shape of the antenna, the second only on how they are placed and delayed. An array can therefore send nothing in a direction where a single antenna sends nothing. This is the same separation as on the diffraction page, between the curve of one slit and that of their positions.
+
+</Theory>
+
+<Theory title="Listening in one direction">
+
+Everything also works backwards. To receive what comes from the direction $\theta_0$, the signal of each antenna is delayed before they are added. Radio telescopes do this with antennas spread over kilometres. With $L = 36\ \text{km}$ and $\lambda = 21\ \text{cm}$, two sources can be told apart when they are $\lambda/L \approx 6\times 10^{-6}$ radian from each other, about one arcsecond.
+
+</Theory>
+
+<Quiz module="array" part="exercises" />
+
+<Pitfall>
+
+Believing that $N$ antennas emit $N^2$ times more energy, because the centre of the beam is $N^2$ times brighter. The beam is also about $N$ times narrower. For antennas $\lambda/2$ apart, the total energy is about $N$ times that of one antenna, which is what the $N$ generators supply. The array does not create light, it concentrates it.
+
+</Pitfall>
+
+<Bridge chapter="em" module="array">
+
+Here, we choose the delay of each antenna. In a crystal, the antennas are the atoms, and the light that reaches them sets their delays.
+
+</Bridge>

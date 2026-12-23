@@ -7,6 +7,7 @@
     "home": "Accueil",
     "qm": "Mécanique quantique",
     "statphys": "Physique statistique",
+    "em": "Électromagnétisme",
     "about": "À propos",
     "search": "Rechercher",
     "showMore": "Voir plus",
@@ -24,9 +25,11 @@
     "intro": "Une plateforme pédagogique de physique mêlant des cours clairement rédigés à des simulations que l'on peut régler et regarder évoluer en temps réel.",
     "exploreQm": "Explorer la mécanique quantique",
     "exploreStatphys": "Explorer la physique statistique",
+    "exploreEm": "Explorer l'électromagnétisme",
     "ctaSecondary": "Commencer par l'oscillateur harmonique",
     "modulesKicker": "Modules",
     "modulesKickerStatphys": "Physique statistique",
+    "modulesKickerEm": "Électromagnétisme",
     "steps": {
       "read": {
         "title": "Lire la théorie",
@@ -144,6 +147,60 @@
       }
     }
   },
+  "em": {
+    "index": {
+      "heading": "Électromagnétisme",
+      "intro": "La lumière comme onde : comment elle se propage, ce que les obstacles en font, et ce qu'on peut en lire de loin.",
+      "readingOrder": "Les modules sont regroupés par étapes : chacun ne s'appuie que sur des modules d'étapes précédentes, indiqués sous sa carte."
+    },
+    "modules": {
+      "diffraction": {
+        "title": "Diffraction par des fentes",
+        "summary": "De la lumière à travers une ou plusieurs fentes : lire leur nombre, leur largeur et leur espacement dans le motif qu'elles envoient au loin.",
+        "tags": "diffraction, interférences, réseau, transformée de Fourier"
+      },
+      "propagation": {
+        "title": "Propagation du champ",
+        "summary": "Un faisceau est une somme d'ondes planes : pourquoi il s'étale, et quelle est la tache la plus fine qu'on puisse obtenir à une distance donnée.",
+        "tags": "propagation, onde plane, faisceau, transformée de Fourier, ondes évanescentes, Huygens"
+      },
+      "approximations": {
+        "title": "Approximations et leurs limites",
+        "summary": "Fresnel et Fraunhofer comparés au champ exact : ce que chacun néglige, et la distance à partir de laquelle on a le droit de le faire.",
+        "tags": "Fresnel, Fraunhofer, champ lointain, approximation paraxiale, petits angles"
+      },
+      "light": {
+        "title": "La lumière en tant que champs",
+        "summary": "Un champ qui oscille en chaque point, résumé par une amplitude et une phase. Additionner deux lumières, et parfois obtenir du noir.",
+        "tags": "champ électrique, onde plane, amplitude complexe, phase, interférences, intensité"
+      },
+      "polarisation": {
+        "title": "Polarisation",
+        "summary": "Le champ électrique a une direction, et cette direction bouge : lumière rectiligne, circulaire ou elliptique, et comment la transformer.",
+        "tags": "polarisation, loi de Malus, polariseur, lame quart d'onde, circulaire, rectiligne"
+      },
+      "maxwell": {
+        "title": "Équations de Maxwell, et les champs A, E et B",
+        "summary": "Suivre les champs le long d'une boucle pour voir ce que les équations disent, puis d'où viennent le potentiel vecteur et l'onde.",
+        "tags": "équations de Maxwell, champ magnétique, potentiel vecteur, Faraday, circulation, flux, équation d'onde"
+      },
+      "radiation": {
+        "title": "Champ émis par une source",
+        "summary": "Un courant qui oscille envoie de la lumière : le champ exact près et loin de lui, et les trois approximations qui le simplifient.",
+        "tags": "rayonnement, dipôle, antenne, champ proche, champ lointain, zone de rayonnement, approximation dipolaire"
+      },
+      "array": {
+        "title": "Réseau d'antennes",
+        "summary": "Plusieurs antennes côte à côte : comment leurs ondes forment un faisceau, et comment l'orienter sans rien bouger.",
+        "tags": "antennes, réseau, interférences, faisceau, retard de phase, radar, directivité, 5G"
+      },
+      "crystal": {
+        "title": "Diffraction par un cristal",
+        "summary": "Des atomes bien rangés ne renvoient la lumière que dans quelques directions : le réseau réciproque et le cercle d'Ewald disent lesquelles.",
+        "tags": "cristal, rayons X, loi de Bragg, réseau réciproque, Ewald, facteur de structure, diffraction"
+      }
+    }
+  },
   "tutorials": {
     "index": {
       "eyebrow": "Tutoriels",
@@ -253,6 +310,7 @@
     "hint": "Indice {n}/{total} :",
     "showHint": "Indice {n}/{total}",
     "yourAnswer": "Votre réponse",
+    "submit": "Vérifier",
     "check": {
       "title": "Vérification",
       "intro": "La même idée dans une situation voisine. Si la simulation a fait son travail, ce devrait être rapide."
@@ -455,6 +513,36 @@
       "gas": "gaz",
       "models": "solide : cristal d'Einstein · gaz : parfait"
     },
+    "slits": {
+      "canvas": "Lumière derrière {slits, plural, one {une fente de largeur {width}} other {# fentes de largeur {width}, espacées de {spacing}}}, en longueurs d'onde, et motif reçu sur un écran à la distance {z}. L'écran se déplace en le faisant glisser ou avec le curseur z.",
+      "count": "nombre de fentes",
+      "width": "largeur d'une fente",
+      "spacing": "espacement",
+      "far": "Le motif lointain s'établit au-delà de <l></l> = <value></value>, L étant la largeur de toute la zone éclairée.",
+      "onScreen": "sur l'écran, z = {z} λ",
+      "farAway": "très loin",
+      "oneSlit": "une seule fente",
+      "mystery": "motif mystère",
+      "yours": "vos fentes",
+      "intensity": "intensité (max = 1)",
+      "challenge": {
+        "title": "Défi : quelles fentes ont fait ce motif ?",
+        "intro": "Réglez les fentes jusqu'à recouvrir l'aire grise, puis vérifiez.",
+        "done": "Tous les motifs sont lus.",
+        "slits": {
+          "name": "nombre de fentes",
+          "hint": "comptez les petites bosses entre deux grands pics : il y en a N − 2"
+        },
+        "spacing": {
+          "name": "espacement",
+          "hint": "regardez où tombent les grands pics : le premier est vers sin θ = λ/d"
+        },
+        "width": {
+          "name": "largeur",
+          "hint": "comparez les hauteurs des grands pics : elles suivent la courbe en tirets"
+        }
+      }
+    },
     "gas": {
       "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitales",
       "live": "une chaîne, en direct",
@@ -541,6 +629,274 @@
       "increase": "Augmenter {what}",
       "title": "orbitale {label}"
     },
-    "unitsWith": "unités où"
+    "unitsWith": "unités où",
+    "wave": {
+      "wave": "L'onde",
+      "intensity": "L'intensité",
+      "distance": "distance de l'écran"
+    },
+    "challenge": {
+      "check": "Vérifier",
+      "show": "Voir la réponse",
+      "next": "Niveau suivant"
+    },
+    "beam": {
+      "canvas": "Lumière derrière une fente de largeur {width} longueurs d'onde. Deux lignes en tirets délimitent la tache, qui contient 80 % de la lumière.",
+      "sum": "Somme des ondes planes inclinées d'au plus {angle} degrés, prises dans la lumière d'une fente large d'une longueur d'onde. Deux lignes en tirets délimitent la tache, qui contient 80 % de la lumière.",
+      "width": "largeur de la fente",
+      "tilt": "inclinaison maximale",
+      "spot": "largeur de la tache à z = {z} λ (80 % de la lumière)",
+      "wider": "plus de {max} λ",
+      "angle": "direction θ (degrés)",
+      "light": "par onde plane (max = 1)",
+      "challenge": {
+        "title": "Défi : la tache la plus fine",
+        "intro": "L'écran est à {z} λ. Quelle largeur de fente y donne la tache la plus fine ?",
+        "blind": "L'écran est maintenant à {z} λ, et la carte est cachée. Prédisez la meilleure fente à partir des trois précédentes, puis vérifiez.",
+        "hidden": "La carte apparaît quand vous vérifiez.",
+        "name": "fente de {width} λ",
+        "narrow": "trop étroite : la lumière s'étale avant l'écran",
+        "wide": "trop large : la tache est déjà grande au départ",
+        "done": "Meilleures fentes : 2,4 λ, 3,5 λ, 4,7 λ et 5,9 λ, pour des écrans à 4, 9, 16 et 25 λ. La règle est expliquée juste en dessous."
+      }
+    },
+    "approx": {
+      "map": "Carte :",
+      "exact": "exact",
+      "fresnel": "Fresnel",
+      "fraunhofer": "Fraunhofer",
+      "canvas": "Lumière derrière une fente de largeur {width} longueurs d'onde, calcul {method}. L'écran se déplace en le faisant glisser ou avec le curseur z.",
+      "gapAt": "écart à z = {z} λ, au point le plus faux",
+      "light": "lumière sur l'écran",
+      "gap": "écart avec l'exact",
+      "challenge": {
+        "title": "Défi : à partir de quand est-on loin ?",
+        "intro": "Fente de {width} λ. Quel est l'écran le plus proche sur lequel Fraunhofer se trompe de moins de 5 % ?",
+        "blind": "Fente de {width} λ, sans l'écart affiché. Prédisez cette distance à partir des trois précédentes, puis vérifiez.",
+        "gap": "écart de Fraunhofer sur l'écran",
+        "hidden": "La comparaison apparaît quand vous vérifiez.",
+        "name": "écran à {z} λ",
+        "close": "trop près : l'écart dépasse 5 %",
+        "far": "l'écart est bien sous 5 %, mais un écran plus proche suffit",
+        "done": "5,3 λ, 10,7 λ, 18,1 λ et 27,7 λ, pour des fentes de 2, 3, 4 et 5 λ : un peu plus que a²/λ à chaque fois."
+      }
+    },
+    "phasors": {
+      "label": "À gauche, les amplitudes complexes au point choisi, dessinées comme des flèches qui tournent. À droite, leur hauteur au cours du temps : c'est le champ à cet endroit.",
+      "time": "temps ({count} périodes)"
+    },
+    "light": {
+      "canvas": "{count, plural, one {Une onde plane} other {# ondes planes qui se croisent}}, et le champ au point x = {x}, z = {z}, en longueurs d'onde. Le point se déplace en le faisant glisser.",
+      "direction": "direction",
+      "directions": "directions des deux ondes",
+      "amplitude": "amplitude",
+      "phase": "phase au départ",
+      "intensityAt": "intensité au point choisi",
+      "alone": "onde {n}",
+      "together": "les deux ensemble",
+      "wave": "onde",
+      "sum": "somme",
+      "challenge": {
+        "title": "Défi : éteindre un point",
+        "intro": "{count, plural, one {Une onde éclaire} other {# ondes éclairent}} déjà la scène. Réglez la vôtre pour que le point entouré reste noir en permanence.",
+        "canvas": "Les ondes en place et la vôtre. Le point à éteindre est en x = {x}, z = {z}, en longueurs d'onde.",
+        "amplitude": {
+          "name": "amplitude",
+          "hint": "votre flèche n'a pas la longueur de celle à compenser"
+        },
+        "phase": {
+          "name": "phase",
+          "hint": "votre flèche n'est pas opposée à celle à compenser"
+        },
+        "there": "déjà là",
+        "yours": "votre onde",
+        "done": "Les trois points sont éteints. Regardez la carte en intensité : la lumière est allée ailleurs."
+      }
+    },
+    "polarisation": {
+      "canvas": "Lumière qui avance de gauche à droite, avec le mouvement du champ électrique vu de face entre les éléments. {summary}",
+      "faceOn": "le champ vu de face, en recevant la lumière",
+      "polariser": "polariseur",
+      "plate": "lame",
+      "kind": {
+        "dark": "éteinte",
+        "linear": "rectiligne",
+        "left": "circulaire gauche",
+        "right": "circulaire droite",
+        "ellipticLeft": "elliptique gauche",
+        "ellipticRight": "elliptique droite"
+      },
+      "alongX": "amplitude selon x",
+      "alongY": "amplitude selon y",
+      "delay": "retard de y sur x",
+      "last": "axe du polariseur",
+      "middle": "axe du polariseur ajouté",
+      "addMiddle": "ajouter un polariseur avant",
+      "axisOfPolariser": "axe du polariseur",
+      "axisOfPlate": "axe rapide de la lame",
+      "challenge": {
+        "title": "Défi : fabriquer une polarisation",
+        "result": "lumière obtenue : {kind}",
+        "done": "Une lame quart d'onde passe du rectiligne au circulaire et inversement, une lame demi-onde fait tourner le rectiligne, et les deux ne perdent aucune lumière.",
+        "circular": {
+          "intro": "La lumière arrive polarisée selon x. Tournez la lame quart d'onde pour obtenir une circulaire gauche, dessinée en tirets.",
+          "hint": "il faut deux parts égales sur les axes de la lame, et le bon sens de rotation"
+        },
+        "turn": {
+          "intro": "La lumière arrive polarisée selon x. Tournez la lame demi-onde pour la faire sortir rectiligne à 60° de x.",
+          "hint": "une lame demi-onde renvoie la polarisation de l'autre côté de son axe, comme un miroir"
+        },
+        "straighten": {
+          "intro": "La lumière arrive circulaire gauche. Tournez la lame quart d'onde pour la faire sortir rectiligne à 30° de x.",
+          "hint": "la sortie est toujours rectiligne, à 45° de l'axe de la lame"
+        },
+        "dark": {
+          "intro": "La lumière arrive circulaire gauche. Avec la lame quart d'onde et le polariseur, éteignez-la complètement.",
+          "hint": "regardez la polarisation entre les deux éléments, puis croisez le polariseur avec elle"
+        }
+      },
+      "view": {
+        "oblique": "De biais",
+        "side": "De côté",
+        "front": "De face"
+      }
+    },
+    "loop": {
+      "canvas": "Un champ autour d'une petite antenne, et une boucle rectangulaire centrée en x = {x}, z = {z}, en longueurs d'onde. La boucle se déplace en la faisant glisser.",
+      "width": "largeur, selon z",
+      "height": "hauteur, selon x",
+      "amplitudes": "amplitudes (maximum au cours du temps)",
+      "challenge": {
+        "title": "Défi : régler la boucle",
+        "name": "boucle large de {width} λ",
+        "most": {
+          "intro": "La boucle est centrée à 5 λ de l'antenne. Quelle est la plus petite largeur pour laquelle la circulation de E passe par un maximum ?",
+          "hint": "les deux côtés verticaux doivent recevoir des champs opposés"
+        },
+        "none": {
+          "intro": "Quelle est la plus petite largeur qui annule presque la circulation de E ?",
+          "hint": "il faut autant de bleu que d'orange dans la boucle"
+        },
+        "again": {
+          "intro": "Et la largeur suivante qui l'annule presque ? Cette fois, les valeurs sont cachées.",
+          "hint": "combien de longueurs d'onde faut-il ajouter ?"
+        },
+        "hidden": "Les valeurs apparaissent quand vous vérifiez.",
+        "done": "Maximum à λ/2, presque rien à λ, puis à 2 λ. Il reste un peu de circulation, car l'onde faiblit entre les deux côtés."
+      }
+    },
+    "radiation": {
+      "pointCanvas": "Un champ autour d'une petite antenne placée à l'origine, et un point en x = {x}, z = {z}, en longueurs d'onde. Le point se déplace en le faisant glisser.",
+      "wireCanvas": "Un champ autour d'un fil de longueur {length} longueurs d'onde, placé le long de l'axe x.",
+      "drag": "Faites glisser le cercle sur la carte pour choisir le point.",
+      "amplitudes": "amplitudes (maximum au cours du temps) au point choisi, à {r} λ de l'antenne",
+      "allowed": "écart toléré",
+      "atPoint": "au point choisi",
+      "distance": "distance à l'antenne",
+      "gap": "écart à l'onde plane",
+      "law": "1/r",
+      "ahead": "distance r / λ, droit devant",
+      "amplitude": "amplitude",
+      "worst": "écart entre les deux courbes, au plus",
+      "length": "longueur du fil",
+      "dipole": "dipôle",
+      "wire": "fil",
+      "challenge": {
+        "title": "Défi : la longueur du fil",
+        "name": "fil de {length} λ",
+        "small": "Quel est le fil le plus long que l'on peut remplacer par un dipôle, si l'on tolère un écart de 10 % ?",
+        "dark": "Quel est le fil le plus court qui n'envoie rien à 30° de l'axe z ?",
+        "blind": "Et à 45° ? Cette fois, prédisez la longueur sans la figure.",
+        "short": "le fil cherché est plus long",
+        "long": "le fil cherché est plus court",
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "0,36 λ, puis 2 λ et 1,41 λ. Dans les deux derniers cas, L sin θ vaut une longueur d'onde."
+      },
+      "dark": "direction θ sans lumière",
+      "none": "aucune",
+      "scale": "Échelle :",
+      "linear": "linéaire",
+      "log": "logarithmique",
+      "circles": "d'un cercle au suivant : 10 fois plus de lumière"
+    },
+    "array": {
+      "pointCanvas": "Le champ devant une rangée de {count} antennes, et un point en x = {x}, z = {z}, en longueurs d'onde. Le point se déplace en le faisant glisser.",
+      "canvas": "Le champ devant une rangée de {count} antennes espacées de {spacing} longueur d'onde, chacune en retard de {phase}° sur la précédente.",
+      "count": "antennes",
+      "spacing": "espacement",
+      "phase": "retard entre voisines",
+      "drag": "Faites glisser le cercle sur la carte pour choisir le point.",
+      "atPoint": "au point choisi",
+      "together": "lumière reçue, comparée à des ondes en phase",
+      "each": "une flèche par antenne",
+      "sum": "champ total",
+      "beams": "direction des faisceaux",
+      "none": "aucune",
+      "width": "largeur du faisceau, à mi-hauteur",
+      "gain": "lumière au centre, comparée à une seule antenne",
+      "challenge": {
+        "title": "Défi : viser",
+        "name": "espacement {spacing} λ, retard {phase}°",
+        "aim": {
+          "intro": "Huit antennes espacées de λ/2. Réglez le retard pour envoyer le faisceau à 30° de l'axe z, vers le haut.",
+          "hint": "il faut d sin θ = φλ/2π"
+        },
+        "second": {
+          "intro": "Six antennes en phase. Trouvez l'espacement qui crée un second faisceau à 45°, en plus de celui qui part tout droit.",
+          "hint": "dans cette direction, deux antennes voisines doivent avoir exactement une longueur d'onde de décalage"
+        },
+        "up": {
+          "intro": "Deux antennes seulement. Trouvez un espacement et un retard qui envoient le maximum de lumière vers le haut (+90°), et rien du tout vers le bas (−90°). Cette fois, prédisez sans la figure.",
+          "hint": "vers le haut, le retard doit compenser le trajet entre les deux antennes ; vers le bas, les deux décalages s'ajoutent et doivent faire un demi-tour"
+        },
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "Un quart de longueur d'onde et un quart de tour : vers le haut, ils se compensent ; vers le bas, ils font un demi-tour. Deux antennes suffisent à choisir un côté."
+      },
+      "plane": "position du plan",
+      "against": "En fonction de :",
+      "polar": "direction (polaire, en lumière)",
+      "far": "très loin",
+      "onPlane": "sur le plan, à z = {z} λ",
+      "lobe": "lobe principal",
+      "angleAxis": "θ (degrés)",
+      "amplitude": "amplitude (une antenne = 1)"
+    },
+    "crystal": {
+      "canvas": "La lumière renvoyée par un cristal de {side} atomes de côté, éclairé dans la direction {incidence}° et observé dans la direction {direction}°.",
+      "ewaldCanvas": "Les taches du réseau réciproque et le cercle des directions possibles. La lumière arrive à {incidence}° et on regarde à {direction}°. Le bout de k_d et le centre du cercle se déplacent en les faisant glisser.",
+      "reciprocal": "Espace réciproque, en unités de 2π/a",
+      "drag": "Faites glisser le bout de la flèche verte, ou le point d'où partent les deux flèches.",
+      "direction": "direction observée",
+      "incidence": "lumière incidente",
+      "spacing": "côté de la maille",
+      "side": "atomes de côté",
+      "received": "lumière reçue, comparée à des ondes en phase",
+      "atoms": "nombre d'atomes",
+      "each": "une flèche par atome, une couleur par rangée",
+      "sum": "champ total",
+      "cell": "Maille :",
+      "simple": "simple",
+      "centred": "centrée",
+      "challenge": {
+        "title": "Défi : allumer une tache",
+        "spot": {
+          "intro": "Le côté de la maille vaut 1,2 λ. Allumez la tache entourée en rouge : tournez la lumière incidente jusqu'à ce que le cercle passe dessus, puis amenez-y la flèche verte.",
+          "name": "lumière à {incidence}°, observée à {direction}°",
+          "hint": "la flèche verte doit finir au centre du cercle rouge"
+        },
+        "none": {
+          "intro": "Quelle est la plus grande maille pour laquelle il ne reste que le faisceau transmis, quelle que soit la direction de la lumière incidente ?",
+          "name": "maille de {spacing} λ",
+          "hint": "tournez la lumière incidente : le bord du cercle le plus éloigné du centre des taches ne doit jamais en atteindre une autre"
+        },
+        "mirror": {
+          "intro": "La maille vaut exactement λ. On veut que les rangées horizontales renvoient la lumière comme un miroir : elle arrive à l'angle θi et repart à −θi. Quel est le plus petit angle, à part 0, pour lequel cela marche ? Prédisez-le sans la figure.",
+          "name": "lumière à {incidence}°",
+          "hint": "2 a sin θ = λ"
+        },
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "25°, puis λ/2, puis 30°. Les trois réponses viennent de la même règle : le cercle doit passer par une tache."
+      }
+    }
   }
 }

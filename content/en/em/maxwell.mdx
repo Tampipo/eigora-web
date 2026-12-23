@@ -1,0 +1,157 @@
+## Maxwell's equations, and the fields A, E and B
+
+<Prerequisites chapter="em" module="maxwell" />
+
+<Quiz module="maxwell" part="entry" />
+
+<Quiz module="maxwell" part="trap" />
+
+So far, light was an electric field $\vec E$. It also contains a magnetic field $\vec B$, and the two are not independent: four equations tie them to each other and to the matter that produces them.
+
+### What the four equations say
+
+There are two ways to sum up a vector field in a region:
+
+- its **flux** through a surface: add up, over the whole surface, the component of the field perpendicular to it;
+- its **circulation** around a loop: add up, along the whole contour, the component of the field along the path.
+
+The divergence ($\mathrm{div}$) is the flux that leaves a very small volume, divided by this volume. The curl ($\overrightarrow{\mathrm{curl}}$) is the circulation around a very small loop, divided by its area. We write $\rho$ for the charge density, $\vec j$ for the current density and $c$ for the speed of light. $\varepsilon_0$ and $\mu_0$ are two constants of the vacuum, with $\varepsilon_0\mu_0 c^2 = 1$.
+
+| Equation | What it says |
+|---|---|
+| $\mathrm{div}\,\vec E = \rho/\varepsilon_0$ | the electric field leaves positive charges and enters negative ones |
+| $\mathrm{div}\,\vec B = 0$ | there is no magnetic charge: whatever enters comes out |
+| $\overrightarrow{\mathrm{curl}}\,\vec E = -\dfrac{\partial \vec B}{\partial t}$ | a field $\vec B$ that changes makes $\vec E$ circulate |
+| $\overrightarrow{\mathrm{curl}}\,\vec B = \mu_0\,\vec j + \dfrac{1}{c^2}\dfrac{\partial \vec E}{\partial t}$ | a current, or a field $\vec E$ that changes, makes $\vec B$ circulate |
+
+### A loop in the field
+
+A very small antenna sits at the origin. A current oscillates in it along the $x$ axis, vertical in the figure. The $z$ axis goes to the right and the $y$ axis towards you. In this plane, $\vec E$ only has components $E_x$ and $E_z$, and $\vec B$ only has the component $B_y$: it goes through the figure.
+
+The figure compares three numbers, for a rectangular loop that you can move:
+
+- $\Phi_B$, the flux of $\vec B$ through the loop;
+- the circulation of $\vec E$ around the loop, in the direction of the arrows, written $\oint \vec E\cdot d\vec\ell$, where $d\vec\ell$ is a small step on the loop;
+- the circulation of the **vector potential** $\vec A$, a third field that is defined just below.
+
+Lengths are in wavelengths $\lambda$. Fields are measured in a unit where $c = 1$. The angular frequency $\omega$ is then $2\pi$, and two of the three numbers are multiplied by $\omega$ to compare them with the last one.
+
+<LoopFields
+  caption={
+    <>
+      The map shows a field around the antenna, in red on the left: blue for a
+      positive value, orange for a negative one. Below, the flux and the
+      circulations for the loop on the map, each computed on its own. The
+      thick grey curve and the thin one lying on it are the flux of B and the
+      circulation of A.
+    </>
+  }
+/>
+
+- **Move and stretch the loop.** The three amplitudes change, but they stay equal to each other. The circulation of $\vec E$ is always a quarter of a period behind the flux. This is Faraday's equation, applied to a whole loop:
+
+$$
+\oint \vec E\cdot d\vec\ell = -\frac{d\Phi_B}{dt}
+$$
+
+- **Widen the loop up to $\lambda/2$.** It then holds a single colour at some instants, and the flux is large. Near $\lambda$, it always holds as much blue as orange, and almost nothing is left.
+
+Why a quarter of a period? Taking the derivative of an oscillation $e^{-i\omega t}$ and changing its sign multiplies it by $i\omega$. The factor $\omega$ gives the amplitude, and the factor $i$ a delay of a quarter of a period.
+
+<Quiz module="maxwell" part="check" />
+
+<LoopChallenge />
+
+### The vector potential
+
+Since $\mathrm{div}\,\vec B = 0$, one can always write $\vec B$ as the curl of another field, the vector potential $\vec A$. For a loop, this means that the circulation of $\vec A$ equals the flux of $\vec B$: this is what the figure shows.
+
+Replacing $\vec B$ in Faraday's equation, one finds that $\vec E + \partial\vec A/\partial t$ never circulates. It is therefore the gradient of a number, $-V$, where $V$ is the electric potential created by the charges:
+
+$$
+\vec E = -\frac{\partial \vec A}{\partial t} - \overrightarrow{\mathrm{grad}}\,V, \qquad \vec B = \overrightarrow{\mathrm{curl}}\,\vec A
+$$
+
+Why add one more field? Because it is simpler than the other two. Each piece of current creates a potential $\vec A$ parallel to itself. Here the current is along $x$: $\vec A$ only has the component $A_x$, everywhere.
+
+<ThreeFields
+  caption={
+    <>
+      The four components around the same antenna, to choose above the map.
+      Below, three of them at the circled point, as time passes. The dial is
+      set on the largest of the amplitudes.
+    </>
+  }
+/>
+
+- **Far away, straight ahead** (the starting point). $\vec E$ and $\vec B$ have the same amplitude and reach their maximum at the same instant. The potential is a quarter of a period ahead of them: $V$ hardly matters any more, and $E_x \approx i\omega A_x$.
+- **Far away, above the antenna** ($x = 2.5$, $z = 0$). $\omega A_x$ is 0.40, but $\vec E$ is only 0.05 and $\vec B$ is zero. The term of the charges almost cancels the one of $\vec A$. An antenna sends no light along its axis.
+- **Choose the $E_z$ map.** It is empty on the $z$ axis and filled on the sides: $\vec E$ tilts to stay perpendicular to the direction in which the wave moves away.
+
+### The plane wave
+
+Far from the source, the waves no longer look curved. Let $\vec u$ be the vector of length 1 in the direction in which the wave moves. The equations then give:
+
+$$
+\vec B = \frac{1}{c}\,\vec u\times\vec E, \qquad \vec E\cdot\vec u = 0
+$$
+
+The two fields are perpendicular to each other and to the direction of the wave. They oscillate in phase, and the ratio of their amplitudes is $c$.
+
+<Theory title="Where the wave comes from">
+
+In vacuum, without charges or currents, take the curl of Faraday's equation and replace $\overrightarrow{\mathrm{curl}}\,\vec B$ by $\frac{1}{c^2}\partial\vec E/\partial t$:
+
+$$
+\overrightarrow{\mathrm{curl}}\,(\overrightarrow{\mathrm{curl}}\,\vec E) = -\frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2}
+$$
+
+The double curl is $\overrightarrow{\mathrm{grad}}(\mathrm{div}\,\vec E) - \Delta\vec E$, where $\Delta$, the Laplacian, is the sum of the second derivatives along $x$, $y$ and $z$. Since $\mathrm{div}\,\vec E = 0$, what remains is the wave equation:
+
+$$
+\Delta\vec E = \frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2}
+$$
+
+The term $\frac{1}{c^2}\partial\vec E/\partial t$ is the one Maxwell added. Without it, there would be no wave. And $c = 1/\sqrt{\varepsilon_0\mu_0}$ follows from two constants measured on charges and magnets: this is how Maxwell understood that light is an electromagnetic wave.
+
+</Theory>
+
+<Theory title="Why the fields are perpendicular to the direction">
+
+For a plane wave $\vec E\,e^{i(\vec k\cdot\vec r - \omega t)}$, where $\vec k = k\,\vec u$ and $k = \omega/c$, taking a derivative with respect to position amounts to multiplying by $i\vec k$. The equations become products of vectors:
+
+$$
+\vec k\cdot\vec E = 0, \qquad \vec k\times\vec E = \omega\vec B
+$$
+
+The first one says that $\vec E$ is perpendicular to $\vec k$. The second one gives $\vec B$, perpendicular to both, with amplitude $kE/\omega = E/c$. There is no factor $i$: the two fields are in phase.
+
+</Theory>
+
+<Theory title="Several potentials give the same fields">
+
+Let $\chi$ be any function of position and time. Replacing $\vec A$ by $\vec A + \overrightarrow{\mathrm{grad}}\,\chi$ and $V$ by $V - \partial\chi/\partial t$ changes neither $\vec E$ nor $\vec B$. Choosing one of these potentials is called choosing a **gauge**.
+
+The figures use the Lorenz gauge, $\mathrm{div}\,\vec A + \frac{1}{c^2}\partial V/\partial t = 0$. It is the one that makes $\vec A$ simple: each component obeys its own wave equation, with the same component of the current as its source.
+
+$$
+\Delta\vec A - \frac{1}{c^2}\frac{\partial^2\vec A}{\partial t^2} = -\mu_0\,\vec j
+$$
+
+The map of $A_x$ therefore depends on this choice. Those of $\vec E$ and $\vec B$, and the circulation of $\vec A$ around a closed loop, do not.
+
+</Theory>
+
+<Quiz module="maxwell" part="exercises" />
+
+<Pitfall>
+
+Picturing $\vec E$ and $\vec B$ as creating each other in turn, one being largest when the other is zero. In a plane wave, they are largest at the same place and at the same instant. Faraday's equation ties the change of $\vec B$ in time to the change of $\vec E$ in space, not the value of one to the value of the other a little later. And both come from the same current, the one in the source.
+
+</Pitfall>
+
+<Bridge chapter="em" module="maxwell">
+
+The field of the antenna was taken as given. It remains to compute it from the current, for a source of any shape, and to know from which distance it can be made simpler.
+
+</Bridge>

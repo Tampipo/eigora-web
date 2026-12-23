@@ -1,0 +1,144 @@
+## Light as fields
+
+<Prerequisites chapter="em" module="light" />
+
+<Quiz module="light" part="entry" />
+
+<Quiz module="light" part="trap" />
+
+Light is an electric field and a magnetic field that oscillate and travel together. At each point the electric field takes a value, now positive, now negative. Two numbers are enough to describe this oscillation: an amplitude and a phase. Here we learn to read them, then to add two lights.
+
+### One wave
+
+<OneWave
+  caption={
+    <>
+      The map shows the electric field over the whole plane: blue where it is
+      positive, orange where it is negative, black where it is zero. The
+      arrow on the left gives the direction of the wave: θ is its angle with
+      the z axis, the horizontal of the map. Drag the white circle to choose a point. Below, the field at this point: an arrow
+      that turns, and its height as time passes. Lengths are in wavelengths.
+    </>
+  }
+/>
+
+Three things to try:
+
+- **Move the point along a crest.** Nothing changes: all the points of a crest oscillate together.
+- **Move it in the direction of the wave.** The curve shifts. After half a wavelength it is opposite; after one wavelength it is back to where it was.
+- **Change the starting phase.** Every crest moves, but the intensity does not.
+
+### One oscillation, two numbers
+
+At a given point the field oscillates with time $t$ as $A\cos(\omega t - \varphi)$, where the angular frequency $\omega$ is $2\pi$ times the frequency. The amplitude $A$ says by how much, the phase $\varphi$ with what delay. Both are stored in a single complex number, $E = A\,e^{i\varphi}$, from which the real field follows at any instant:
+
+$$
+E(t) = \mathrm{Re}\!\left[E\, e^{-i\omega t}\right] = A\cos(\omega t - \varphi)
+$$
+
+This is the arrow of the figure. Its length is $A$, its angle at the start, counted from the vertical, is $\varphi$, and the factor $e^{-i\omega t}$ makes it turn. Time is thus set aside: all we need is the number $E$ at each point.
+
+For a plane wave travelling along the vector $\vec k$, this number has the same modulus everywhere, and its phase grows steadily along the way:
+
+$$
+E(\vec r) = A\, e^{i(\vec k\cdot\vec r + \varphi_0)}, \qquad k = \frac{\omega}{c} = \frac{2\pi}{\lambda}
+$$
+
+Here $\vec r$ is the position of the point, $\varphi_0$ the phase at the origin, $k$ the length of $\vec k$, $c$ the speed of light and $\lambda$ the wavelength.
+
+<Quiz module="light" part="check" />
+
+### What the eye sees
+
+Green light oscillates about $6\times10^{14}$ times per second. Neither the eye nor a camera follows this motion. They measure an energy, hence the average of the square of the field, which is proportional to $|E|^2$. Here we call **intensity** the quantity
+
+$$
+I = |E|^2
+$$
+
+The phase does not appear in it. For a wave on its own, it is invisible. With two waves, everything changes.
+
+### Two waves
+
+Let two waves of the same frequency cross. One goes up, the other goes down, both by the same angle θ from the $z$ axis, the horizontal of the map. In some places they cancel at all times: dark lines appear there, parallel to this axis.
+
+<TwoWaves
+  caption={
+    <>
+      On the map, the green and pink arrows give the directions of the two
+      waves, at +θ and −θ from the z axis. Below, the same colours stand for
+      their fields at the chosen point, placed tip to tail; the white arrow is
+      the sum. Switch the map to intensity to see
+      what a detector would record.
+    </>
+  }
+/>
+
+- **Move the point up and down.** The two arrows turn relative to each other. When they are opposite, the field is zero at every instant: the point is on a dark line.
+- **Lower the amplitude $A_2$.** The dark lines get brighter: two arrows of different lengths can no longer cancel.
+- **Change $\varphi_2$.** The lines move without changing shape. This is how the phase becomes visible.
+- **Increase θ.** The lines get closer.
+
+Fields add up, and the intensity is the squared modulus of the sum. We write $E_1$ and $E_2$ for the complex numbers of the two waves, $I_1$ and $I_2$ for their intensities when alone, and $\Delta\varphi$ for the angle between the two arrows:
+
+$$
+I = |E_1 + E_2|^2 = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi
+$$
+
+Two waves of intensity 1 can thus give anything between 0 and 4. The last term is the one of **interference**.
+
+The distance between the dark lines follows. At the point $(x, z)$ the phases of the two waves are $k(z\cos\theta + x\sin\theta)$ and $k(z\cos\theta - x\sin\theta)$, if $\varphi_2 = 0$. Their difference, $2kx\sin\theta$, depends only on the height $x$: this is why the lines are parallel to the $z$ axis. One goes from a dark line to the next when this difference grows by a full turn, $2\pi$, that is when moving up by
+
+$$
+d = \frac{\lambda}{2\sin\theta}
+$$
+
+### Your turn to put out the light
+
+<DarkPoint />
+
+Two conditions are needed at once: the same amplitude, and opposite phases. Noise-cancelling headphones do exactly this with sound. In optics, the antireflection coating of a pair of glasses creates a second reflection, tuned to oppose the first.
+
+The energy is not lost. Averaged over a bright and a dark fringe, the cosine vanishes and $I_1 + I_2$ remains. The light missing from the dark lines is in the bright ones.
+
+<Theory title="What about the magnetic field?">
+
+Both fields are vectors. In a plane wave, $\vec E$, $\vec B$ and the direction of travel are perpendicular to one another. $\vec B$ oscillates in phase with $\vec E$, and its amplitude is $E/c$. Knowing one therefore gives the other.
+
+On this page the electric field is perpendicular to the figure. All the waves then have the same field direction, and they can be added as plain numbers. When the fields do not have the same direction, they must be added as vectors, and two perpendicular ones no longer interfere: this is the subject of polarisation.
+
+</Theory>
+
+<Theory title="Why the frequency sets the wavelength">
+
+In vacuum, Maxwell's equations combine into a wave equation:
+
+$$
+\frac{\partial^2 E}{\partial x^2} + \frac{\partial^2 E}{\partial z^2} = \frac{1}{c^2}\frac{\partial^2 E}{\partial t^2}
+$$
+
+Let us try $e^{i(\vec k\cdot\vec r - \omega t)}$. Each derivative brings out a factor: $-k^2$ on the left, $-\omega^2/c^2$ on the right. The plane wave is a solution provided that $k = \omega/c$. The equation is linear, so a sum of solutions is again a solution. This is what allows us to add waves.
+
+</Theory>
+
+<Theory title="Why two lamps make no fringes">
+
+The light of a lamp comes from a very large number of atoms, each emitting with no relation to the others. Its phase changes at random, at least billions of times per second. Between two lamps, $\Delta\varphi$ takes every value during the measurement, $\cos\Delta\varphi$ averages to zero, and we find $I = I_1 + I_2$. The fringes exist at every instant, but they move too fast to be seen.
+
+To observe them, the two waves must keep a fixed phase between them. For this, one splits the same light in two, with two slits for example.
+
+</Theory>
+
+<Quiz module="light" part="exercises" />
+
+<Pitfall>
+
+Thinking that the phase is a detail, since no detector measures it. It cannot be seen on a single wave, but as soon as there are two, it decides where there is light and where there is none. Almost all of this chapter is about keeping track of phases.
+
+</Pitfall>
+
+<Bridge chapter="em" module="light">
+
+Two plane waves give regular lines. With infinitely many plane waves, of well chosen directions and amplitudes, any field can be built, a beam for example. This is also the simplest way to know what this beam becomes further on.
+
+</Bridge>

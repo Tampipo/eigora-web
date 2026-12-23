@@ -31,6 +31,15 @@ export const SUMMARY_PICKS: Record<ModuleId, string[]> = {
     "\\frac{d\\log P}{d(1/T)}"],
   "statphys/ising": ["E = -J", "T_c ="],
   "statphys/monte-carlo": ["\\bar n(\\varepsilon) =", "\\mu \\approx T_F"],
+  "em/light": ["E(t) =", "I = |E_1 + E_2|^2"],
+  "em/propagation": ["E(x, z) = \\int F", "a \\approx"],
+  "em/approximations": ["r = \\sqrt", "F\\!\\left("],
+  "em/polarisation": ["\\vec E = \\begin{pmatrix} E_x", "I = I_0\\cos^2"],
+  "em/maxwell": ["\\oint \\vec E", "\\vec E = -\\frac{\\partial \\vec A}"],
+  "em/radiation": ["\\vec A(\\vec r) =", "\\frac{I(\\theta)}"],
+  "em/diffraction": ["I(\\theta) =", "z \\gg"],
+  "em/array": ["\\frac{I(\\theta)}", "\\sin\\theta_0"],
+  "em/crystal": ["\\vec k_d - \\vec k_i", "2a\\sin"],
 };
 
 function displayEquations(source: string): string[] {

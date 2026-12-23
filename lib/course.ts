@@ -9,18 +9,21 @@
 // derived (the reverse edges), so the two can never disagree. Building the
 // steps below throws on a cycle or an unknown module, which fails the build.
 
+import { EM_MODULES } from "@/lib/em-modules";
 import { QM_MODULES } from "@/lib/qm-modules";
 import { STATPHYS_MODULES } from "@/lib/statphys-modules";
 import type { Localized } from "@/lib/quiz";
 
 export type QmModule = (typeof QM_MODULES)[number];
 export type StatphysModule = (typeof STATPHYS_MODULES)[number];
-export type Chapter = "qm" | "statphys";
-export type ModuleId = `qm/${QmModule}` | `statphys/${StatphysModule}`;
+export type EmModule = (typeof EM_MODULES)[number];
+export type Chapter = "qm" | "statphys" | "em";
+export type ModuleId = `qm/${QmModule}` | `statphys/${StatphysModule}` | `em/${EmModule}`;
 
 export const CHAPTER_MODULES: Record<Chapter, readonly string[]> = {
   qm: QM_MODULES,
   statphys: STATPHYS_MODULES,
+  em: EM_MODULES,
 };
 
 /** Direct prerequisites, following the reading order argued in qm-modules.ts
@@ -54,6 +57,18 @@ export const REQUIRES: Record<ModuleId, ModuleId[]> = {
   "statphys/ising": ["statphys/ensembles"],
   // The same sampler, on a quantum gas.
   "statphys/monte-carlo": ["statphys/ising"],
+
+  "em/light": [],
+  "em/propagation": ["em/light"],
+  "em/approximations": ["em/propagation"],
+  "em/polarisation": ["em/light"],
+  "em/maxwell": ["em/polarisation"],
+  "em/radiation": ["em/maxwell", "em/approximations"],
+  // The far pattern is where the plane waves of the slits come apart.
+  "em/diffraction": ["em/propagation"],
+  "em/array": ["em/radiation"],
+  // Atoms are antennas whose delays are set by the light that reaches them.
+  "em/crystal": ["em/array"],
 };
 
 export function chapterOf(id: ModuleId): Chapter {
@@ -105,6 +120,7 @@ export function chapterSteps(chapter: Chapter): ModuleId[][] {
 // Fail at import, hence at build time, rather than on a visitor's page.
 chapterSteps("qm");
 chapterSteps("statphys");
+chapterSteps("em");
 
 /** Extra data for the pages that follow the lesson template. */
 export interface TemplatePage {
@@ -145,6 +161,99 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
       },
     ],
     next: "qm/well-2d",
+  },
+  "em/light": {
+    background: [
+      {
+        fr: "Nombres complexes : module, argument, exponentielle",
+        en: "Complex numbers: modulus, argument, exponential",
+      },
+    ],
+    next: "em/propagation",
+  },
+  "em/propagation": {
+    background: [
+      {
+        fr: "Transformée de Fourier : écrire une fonction comme une somme d'exponentielles",
+        en: "Fourier transform: writing a function as a sum of exponentials",
+      },
+    ],
+    next: "em/approximations",
+  },
+  "em/approximations": {
+    background: [
+      {
+        fr: "Développement limité d'une racine carrée",
+        en: "Expansion of a square root",
+      },
+    ],
+    next: "em/diffraction",
+  },
+  "em/polarisation": {
+    background: [
+      {
+        fr: "Projection d'un vecteur, matrice de rotation",
+        en: "Projection of a vector, rotation matrix",
+      },
+    ],
+    next: "em/maxwell",
+  },
+  "em/maxwell": {
+    background: [
+      {
+        fr: "Flux d'un champ à travers une surface, circulation le long d'une boucle",
+        en: "Flux of a field through a surface, circulation around a loop",
+      },
+      {
+        fr: "Divergence, rotationnel et gradient",
+        en: "Divergence, curl and gradient",
+      },
+    ],
+    next: "em/radiation",
+  },
+  "em/radiation": {
+    background: [
+      {
+        fr: "Transformée de Fourier d'une porte",
+        en: "Fourier transform of a rectangular function",
+      },
+    ],
+    next: "em/array",
+  },
+  "em/diffraction": {
+    background: [
+      {
+        fr: "Interférences de deux ondes : différence de marche et phase",
+        en: "Interference of two waves: path difference and phase",
+      },
+      {
+        fr: "Transformée de Fourier d'une porte",
+        en: "Fourier transform of a rectangular function",
+      },
+    ],
+    next: "em/crystal",
+  },
+  "em/array": {
+    background: [
+      {
+        fr: "Interférences de deux ondes : différence de marche et phase",
+        en: "Interference of two waves: path difference and phase",
+      },
+      {
+        fr: "Somme d'une suite géométrique",
+        en: "Sum of a geometric series",
+      },
+    ],
+    next: "em/crystal",
+  },
+  "em/crystal": {
+    background: [
+      {
+        fr: "Produit scalaire, différence de deux vecteurs",
+        en: "Dot product, difference of two vectors",
+      },
+    ],
+    next: null,
   },
 };
 

@@ -1,0 +1,110 @@
+## Approximations and their limits
+
+<Prerequisites chapter="em" module="approximations" />
+
+<Quiz module="approximations" part="entry" />
+
+<Quiz module="approximations" part="trap" />
+
+The sum of plane waves gives the exact field, but rarely a formula one can read. In practice it is often replaced by one of two approximations, Fresnel's or Fraunhofer's. Both simplify the phase of the waves. The question is from when this is allowed.
+
+### Exact, Fresnel, Fraunhofer
+
+<FieldApproximations
+  caption={
+    <>
+      The same slit, computed in three ways. Under the map, the light received
+      on the orange screen: an approximation is right when its curve stays
+      inside the grey band. At the bottom, the gap with the exact field at each
+      distance, at the point of the screen where it is largest, as a fraction
+      of the exact maximum. The dotted line marks 5%.
+    </>
+  }
+/>
+
+Three things to try:
+
+- **Move the screen away** from 1 λ to 40 λ with the slit of 3 λ. Fresnel's curve meets the exact one near 4 λ, Fraunhofer's near 11 λ.
+- **Widen the slit** to 6 λ. Fraunhofer only becomes good near 40 λ: the distance is four times longer.
+- **Narrow the slit** to 1 λ. Neither approximation goes below 5%, even at 40 λ.
+
+### What is dropped
+
+The slit has a width $a$ and the screen is at the distance $z$. We use Huygens' description here: each point $x'$ of the slit sends a wavelet, which travels the distance $r$ to the point $x$ of the screen and takes the phase $kr$, with $k = 2\pi/\lambda$. If the screen is far compared with $x - x'$, the root can be expanded:
+
+$$
+r = \sqrt{z^2 + (x - x')^2} \approx z + \frac{x^2}{2z} - \frac{x x'}{z} + \frac{x'^2}{2z} - \frac{(x - x')^4}{8z^3}
+$$
+
+Each approximation removes terms from this sum. It is good if the matching phase, $k$ times the term removed, is small compared with 1 radian.
+
+| | Terms removed | Condition |
+|---|---|---|
+| **Fresnel** | the last one | small angles, $z\theta^4 \ll \lambda$ |
+| **Fraunhofer** | the last one and $x'^2/2z$ | small angles, and a far screen: $z \gg a^2/\lambda$ |
+
+Here $\theta$ is the angle between the $z$ axis and the line from a point of the slit to the point of the screen.
+
+Fraunhofer thus asks for two separate things: being far, and looking close to the axis. Only one term is then left that depends on both $x$ and $x'$, and the sum of the wavelets becomes the Fourier transform $F$ of the slit:
+
+$$
+E(x, z) \propto \int_{\text{slit}} e^{-ikxx'/z}\, dx' = F\!\left(\frac{kx}{z}\right)
+$$
+
+From there on the pattern keeps the same shape. It only grows, in proportion to $z$.
+
+<Quiz module="approximations" part="check" />
+
+### Far, but how far?
+
+<FarChallenge />
+
+The term removed by Fraunhofer, $x'^2/2z$, is largest at the edges of the slit, where $x' = a/2$. The phase left out there is
+
+$$
+\frac{k}{2z}\left(\frac{a}{2}\right)^2 = \frac{\pi}{4}\,\frac{a^2}{\lambda z}
+$$
+
+At the distance $a^2/\lambda$ this is an eighth of a turn, and the light is still off by 6 to 9%. The gap goes below 5% just after, which is what you have just measured. A slit twice as wide needs a screen four times further. Neither the wavelength alone nor the width alone tells where "far" begins:
+
+| | $a$ | $\lambda$ | $a^2/\lambda$ |
+|---|---|---|---|
+| a slit in the lab | 0.1 mm | 0.5 µm | 2 cm |
+| an expanded laser beam | 1 cm | 0.5 µm | 200 m |
+| a dish antenna | 1 m | 3 cm | 33 m |
+
+It is the same distance as on the previous page, the one where a beam of width $a$ starts to spread. Before it, the screen shows the shadow of the slit. After it, the screen shows its Fourier transform.
+
+<Theory title="Why a narrow slit defeats both">
+
+A slit of 1 λ sends light up to about 90°. Both approximations replace $\sin\theta$ by $x/z$, which is in fact $\tan\theta$. At 10° the difference is 1.5%. At 45° it is 41%. Moving away changes nothing: the light always leaves at the same angles. This is why the gap on the figure stays near 7% as the screen moves back.
+
+Very far away, one can do better at no extra cost, by reading the Fourier transform in the true direction, at $\alpha = k\sin\theta$ instead of $kx/z$. This is what the page on diffraction does: its patterns are drawn against $\sin\theta$. It only needs the condition $z \gg a^2/\lambda$.
+
+</Theory>
+
+<Theory title="Fresnel and the Schrödinger equation">
+
+On the previous page, each plane wave was written $e^{i(\alpha x + \gamma z)}$. For it, Fresnel's approximation expands $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Let us write $E = u\,e^{ikz}$ to set the fast oscillation aside. Each plane wave of $u$ then evolves as $e^{-i\alpha^2 z/2k}$, which means that $u$ obeys
+
+$$
+i\,\frac{\partial u}{\partial z} = -\frac{1}{2k}\,\frac{\partial^2 u}{\partial x^2}
+$$
+
+This is the Schrödinger equation of a free particle, where $z$ plays the part of time and $k$ that of $m/\hbar$. A beam that spreads and a wave packet that spreads are the same calculation. Heisenberg's inequality thus has its counterpart in optics: a narrow slit gives large angles.
+
+</Theory>
+
+<Quiz module="approximations" part="exercises" />
+
+<Pitfall>
+
+Judging an approximation by the relative error on the distance. Being off by $\lambda/2$ out of 1000 λ is an error of 0.05% on $r$, with no effect on the amplitude of the wave. But the phase is wrong by half a turn, and a wave that should have been added is subtracted. A path must be known to within a small fraction of $\lambda$, however long it is.
+
+</Pitfall>
+
+<Bridge chapter="em" module="approximations">
+
+Fraunhofer's regime links the shape of an opening directly to the pattern it sends far away. With several slits, this pattern becomes rich enough to read their number, width and spacing.
+
+</Bridge>

@@ -1,0 +1,146 @@
+## Field of a source
+
+<Prerequisites chapter="em" module="radiation" />
+
+<Quiz module="radiation" part="entry" />
+
+<Quiz module="radiation" part="trap" />
+
+A current that oscillates sends out a wave. This happens in a radio antenna as well as in an atom. The exact field of any source can be computed, but this is seldom needed: far enough, or for a small enough source, it becomes much simpler. This page says when that is allowed.
+
+### Each piece of current sends a wave
+
+The source is a current of density $\vec j$, which oscillates at the angular frequency $\omega$. We write $\lambda$ for the wavelength and $k = 2\pi/\lambda$. Each small piece of the source, at $\vec r\,'$ and of volume $d^3r'$, sends a spherical wave. At the point $\vec r$ where we look, at the distance $R = |\vec r - \vec r\,'|$ from the piece, this wave has weakened as $1/R$ and its phase has turned by $kR$. The vector potential is the sum of all these waves:
+
+$$
+\vec A(\vec r) = \frac{\mu_0}{4\pi}\int \vec j(\vec r\,')\,\frac{e^{ikR}}{R}\,d^3r'
+$$
+
+$\vec B$ and then $\vec E$ follow from it, as on the previous page. Nothing is neglected: the formula is exact everywhere outside the source.
+
+Three lengths come into play: the distance $r$ to the source, the wavelength $\lambda$ and the size $L$ of the source. Each approximation compares some of them.
+
+### Near and far from a small source
+
+Take first a source much smaller than $\lambda$, with a current along the $x$ axis, vertical in the figure. It is called a **dipole**. In the direction given by the angle $\theta$, measured from the horizontal $z$ axis, its field is compared with that of a plane wave moving away from the source.
+
+<NearAndFar
+  caption={
+    <>
+      The dipole is in red, on the left. Between the two dashed lines, the
+      field is that of a plane wave, up to the allowed gap. Below, the
+      amplitude of both fields on the z axis, that is straight ahead, in a
+      unit where c = 1.
+    </>
+  }
+/>
+
+- **Far away**, the two fields have the same amplitude, and it decreases as $1/r$. The energy that crosses a sphere, proportional to $|\vec E|^2\times 4\pi r^2$, is therefore the same at every distance: it leaves and does not come back.
+- **Close by**, below $\lambda/2\pi \approx 0.16\,\lambda$, the curves leave the straight line. The field becomes that of the charges and the current of the antenna, as if they were not moving. Very close, $\vec E$ varies as $1/r^3$ and $\vec B$ as $1/r^2$.
+- **On the side**, the dashed zone widens with distance, but never reaches the $x$ axis. This is because $\vec E$ keeps a component along the direction $\theta$, which decreases as $1/r^2$. Compared with the rest of the field, it is about $\dfrac{2\tan\theta}{kr}$.
+
+How far is "far" therefore depends on the direction. For a gap of 10%, $0.6\,\lambda$ is enough straight ahead, but about $3\,\lambda$ are needed at 45°.
+
+<Quiz module="radiation" part="check" />
+
+### Far from an extended source
+
+Now take a source of any size $L$, seen from far away in the direction of the vector $\vec u$, of length 1. The distance to each piece is nearly $R \approx r - \vec u\cdot\vec r\,'$. We keep it in the phase and simply write $1/r$ for the amplitude:
+
+$$
+\vec A(\vec r) \approx \frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\int \vec j(\vec r\,')\,e^{-ik\,\vec u\cdot\vec r\,'}\,d^3r', \qquad \vec E \approx i\omega\,\vec A_\perp
+$$
+
+$\vec A_\perp$ is the part of $\vec A$ perpendicular to $\vec u$. The integral is a **Fourier transform** of the current. This is Fraunhofer's formula, with the same condition: $r \gg L^2/\lambda$.
+
+The figure shows a wire of length $L$, with the same current everywhere. The curve below is the intensity sent in each direction, compared with that of a dipole.
+
+<WireRadiation
+  caption={
+    <>
+      Above, the exact field around the wire, in red on the left. Below, the
+      intensity sent far away in each direction: the further the curve is
+      from the centre, the more light there is. The z axis is horizontal, as
+      on the map.
+    </>
+  }
+/>
+
+- **Small $L$.** The two curves coincide. The intensity varies as $\cos^2\theta$: it is largest perpendicular to the wire, and zero along the wire.
+- **Large $L$.** Light concentrates straight ahead. The pieces of the wire are in phase for $\theta = 0$, and less and less so away from it.
+- **$L > \lambda$.** One direction no longer receives anything, the one where $L\sin\theta = \lambda$. This is the orange arrow: for $L = 2\lambda$, it is at 30° from the $z$ axis, and there is another one at −30°. On the map, choose the intensity: a dark trail extends the arrow. Very close to the wire some light is left, because this direction only goes dark far away.
+- **Beyond this direction**, a little light comes back, 2% of the maximum. This is too little to be seen on the curve below. Switch to the logarithmic scale, where each circle stands for ten times more light than the previous one: the curve goes in to the centre at 30°, then draws a small lobe.
+
+The intensity in the direction $\theta$, divided by the one sent straight ahead, is, with $\beta$ for half of the phase shift between the two ends of the wire:
+
+$$
+\frac{I(\theta)}{I(0)} = \cos^2\theta\left(\frac{\sin\beta}{\beta}\right)^2, \qquad \beta = \frac{\pi L\sin\theta}{\lambda}
+$$
+
+The second factor is that of a slit of width $L$. A wire and a slit spread light in the same way, because the sum of waves is the same.
+
+<WireChallenge />
+
+### The three approximations
+
+| Condition | What it brings |
+|---|---|
+| $r \gg \lambda$ | locally, each wave is plane: $\vec E$, $\vec B$ and the direction are perpendicular |
+| $r \gg L$ and $r \gg L^2/\lambda$ | the field is a Fourier transform of the current |
+| $L \ll \lambda$ and $r \gg L$ | the whole source comes down to one vector, its dipole moment |
+
+They are independent. An atom is a dipole even at a distance much smaller than $\lambda$. An antenna ten wavelengths long never is one, even when seen from very far.
+
+<Theory title="The dipole">
+
+If $L \ll \lambda$, the exponential in the integral is 1 for all the pieces. What remains is the sum of the currents, written $\int \vec j\,d^3r' = -i\omega\,\vec p$. The vector $\vec p$ is the **dipole moment**: for two charges $+q$ and $-q$ separated by $\vec d$, it is $q\,\vec d$. Far from it:
+
+$$
+\vec E = \frac{\mu_0\,\omega^2}{4\pi}\,\frac{e^{ikr}}{r}\,\vec p_\perp
+$$
+
+The field is proportional to $\vec p_\perp$, the part of $\vec p$ that is seen from the point where we look. Seen along its axis, a dipole shows nothing, and sends nothing.
+
+Adding up the energy sent in all directions gives the radiated power, or Larmor's formula:
+
+$$
+P = \frac{\mu_0\,\omega^4\,|\vec p\,|^2}{12\pi c}
+$$
+
+For the same moment, doubling the frequency multiplies the power by 16.
+
+</Theory>
+
+<Theory title="Why a wire of one wavelength sends nothing at its end">
+
+Cut a wire into two halves. In the direction $\theta$, two pieces $L/2$ apart send waves shifted by $\frac{L}{2}\sin\theta$. If $L\sin\theta = \lambda$, this shift is half a wavelength. Each piece of the first half is then cancelled by its counterpart in the second one.
+
+This is the argument for the dark zones of a slit, on the diffraction page. It needs $\sin\theta = \lambda/L \le 1$: a wire shorter than one wavelength lights every direction, except its axis.
+
+</Theory>
+
+<Theory title="What about a real antenna?">
+
+The current cannot be the same everywhere in an isolated wire, since it must vanish at both ends. In an antenna of length $\lambda/2$, the most common one, it has the shape of an arch: largest in the middle, zero at the ends. The intensity becomes
+
+$$
+\frac{I(\theta)}{I(0)} = \left(\frac{\cos\left(\frac{\pi}{2}\sin\theta\right)}{\cos\theta}\right)^2
+$$
+
+It differs from that of a dipole by about 10%, against 17% for the uniform wire of the same length: the ends, which are furthest from the centre, count for less.
+
+</Theory>
+
+<Quiz module="radiation" part="exercises" />
+
+<Pitfall>
+
+Believing that "far" means a single thing. At $20\,\lambda$ from an antenna $10\,\lambda$ long, one is far from each of its pieces, and the wave of each one is plane. But $L^2/\lambda$ is $100\,\lambda$: the Fourier transform does not give the right field yet. It is the distance $L^2/\lambda$ that must be exceeded to measure the pattern of a large antenna.
+
+</Pitfall>
+
+<Bridge chapter="em" module="radiation">
+
+A short antenna sends light in almost all directions, and a long one only straight ahead. Several short antennas placed side by side make a narrow beam that can be sent anywhere, without moving anything.
+
+</Bridge>

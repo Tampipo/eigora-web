@@ -7,6 +7,7 @@
     "home": "Home",
     "qm": "Quantum mechanics",
     "statphys": "Statistical physics",
+    "em": "Electromagnetism",
     "about": "About",
     "search": "Search",
     "showMore": "Show more",
@@ -24,9 +25,11 @@
     "intro": "A pedagogical platform for physics, blending clearly written course notes with simulations you can tune and watch evolve in real time.",
     "exploreQm": "Explore quantum mechanics",
     "exploreStatphys": "Explore statistical physics",
+    "exploreEm": "Explore electromagnetism",
     "ctaSecondary": "Start with the harmonic oscillator",
     "modulesKicker": "Modules",
     "modulesKickerStatphys": "Statistical physics",
+    "modulesKickerEm": "Electromagnetism",
     "steps": {
       "read": {
         "title": "Read the theory",
@@ -144,6 +147,60 @@
       }
     }
   },
+  "em": {
+    "index": {
+      "heading": "Electromagnetism",
+      "intro": "Light as a wave: how it travels, what obstacles do to it, and what can be read from far away.",
+      "readingOrder": "Modules are grouped in steps: each one only builds on modules from earlier steps, named under its card."
+    },
+    "modules": {
+      "diffraction": {
+        "title": "Diffraction by slits",
+        "summary": "Light through one or several slits: reading their number, width and spacing in the pattern they send far away.",
+        "tags": "diffraction, interference, grating, Fourier transform"
+      },
+      "propagation": {
+        "title": "Propagation of the field",
+        "summary": "A beam is a sum of plane waves: why it spreads, and the thinnest spot one can get at a given distance.",
+        "tags": "propagation, plane wave, beam, Fourier transform, evanescent waves, Huygens"
+      },
+      "approximations": {
+        "title": "Approximations and their limits",
+        "summary": "Fresnel and Fraunhofer against the exact field: what each one drops, and the distance from which it is allowed.",
+        "tags": "Fresnel, Fraunhofer, far field, paraxial approximation, small angles"
+      },
+      "light": {
+        "title": "Light as fields",
+        "summary": "A field that oscillates at every point, summed up by an amplitude and a phase. Adding two lights, and sometimes getting darkness.",
+        "tags": "electric field, plane wave, complex amplitude, phase, interference, intensity"
+      },
+      "polarisation": {
+        "title": "Polarisation",
+        "summary": "The electric field has a direction, and this direction moves: linear, circular or elliptic light, and how to turn one into another.",
+        "tags": "polarisation, Malus's law, polariser, quarter-wave plate, circular, linear"
+      },
+      "maxwell": {
+        "title": "Maxwell's equations, and the fields A, E and B",
+        "summary": "Following the fields around a loop to see what the equations say, then where the vector potential and the wave come from.",
+        "tags": "Maxwell's equations, magnetic field, vector potential, Faraday, circulation, flux, wave equation"
+      },
+      "radiation": {
+        "title": "Field of a source",
+        "summary": "A current that oscillates sends light: the exact field near it and far from it, and the three approximations that make it simpler.",
+        "tags": "radiation, dipole, antenna, near field, far field, dipole approximation"
+      },
+      "array": {
+        "title": "Antenna array",
+        "summary": "Several antennas side by side: how their waves form a beam, and how to aim it without moving anything.",
+        "tags": "antennas, array, interference, beam, phase delay, radar, directivity, 5G"
+      },
+      "crystal": {
+        "title": "Diffraction by a crystal",
+        "summary": "Atoms in good order only scatter light in a few directions: the reciprocal lattice and Ewald's circle say which ones.",
+        "tags": "crystal, X-rays, Bragg's law, reciprocal lattice, Ewald, structure factor, diffraction"
+      }
+    }
+  },
   "tutorials": {
     "index": {
       "eyebrow": "Tutorials",
@@ -253,6 +310,7 @@
     "hint": "Hint {n}/{total}:",
     "showHint": "Hint {n}/{total}",
     "yourAnswer": "Your answer",
+    "submit": "Check",
     "check": {
       "title": "Check",
       "intro": "The same idea in a slightly different situation. If the simulation did its job, this should be quick."
@@ -455,6 +513,36 @@
       "gas": "gas",
       "models": "solid: Einstein crystal · gas: ideal"
     },
+    "slits": {
+      "canvas": "Light behind {slits, plural, one {one slit of width {width}} other {# slits of width {width}, spaced by {spacing}}}, in wavelengths, and the pattern received on a screen at distance {z}. Drag the screen, or use the z slider, to move it.",
+      "count": "number of slits",
+      "width": "width of one slit",
+      "spacing": "spacing",
+      "far": "The far pattern settles beyond <l></l> = <value></value>, L being the width of the whole lit region.",
+      "onScreen": "on the screen, z = {z} λ",
+      "farAway": "far away",
+      "oneSlit": "a single slit",
+      "mystery": "mystery pattern",
+      "yours": "your slits",
+      "intensity": "intensity (max = 1)",
+      "challenge": {
+        "title": "Challenge: which slits made this pattern?",
+        "intro": "Set the slits until you cover the grey area, then check.",
+        "done": "Every pattern has been read.",
+        "slits": {
+          "name": "number of slits",
+          "hint": "count the small bumps between two large peaks: there are N − 2"
+        },
+        "spacing": {
+          "name": "spacing",
+          "hint": "look where the large peaks fall: the first is near sin θ = λ/d"
+        },
+        "width": {
+          "name": "width",
+          "hint": "compare the heights of the large peaks: they follow the dashed curve"
+        }
+      }
+    },
     "gas": {
       "kind": "{statistics, select, fermi {fermions} other {bosons}}, {orbitals} orbitals",
       "live": "one chain, live",
@@ -541,6 +629,274 @@
       "increase": "Increase {what}",
       "title": "{label} orbital"
     },
-    "unitsWith": "units with"
+    "unitsWith": "units with",
+    "wave": {
+      "wave": "Wave",
+      "intensity": "Intensity",
+      "distance": "distance to the screen"
+    },
+    "challenge": {
+      "check": "Check",
+      "show": "Show the answer",
+      "next": "Next level"
+    },
+    "beam": {
+      "canvas": "Light behind a slit {width} wavelengths wide. Two dashed lines mark the spot, which holds 80% of the light.",
+      "sum": "Sum of the plane waves tilted by at most {angle} degrees, taken from the light of a slit one wavelength wide. Two dashed lines mark the spot, which holds 80% of the light.",
+      "width": "width of the slit",
+      "tilt": "largest tilt",
+      "spot": "width of the spot at z = {z} λ (80% of the light)",
+      "wider": "over {max} λ",
+      "angle": "direction θ (degrees)",
+      "light": "per plane wave (max = 1)",
+      "challenge": {
+        "title": "Challenge: the thinnest spot",
+        "intro": "The screen is at {z} λ. Which slit width gives the thinnest spot there?",
+        "blind": "The screen is now at {z} λ, and the map is hidden. Predict the best slit from the previous three, then check.",
+        "hidden": "The map appears when you check.",
+        "name": "slit of {width} λ",
+        "narrow": "too narrow: the light spreads before the screen",
+        "wide": "too wide: the spot is already large at the start",
+        "done": "Best slits: 2.4 λ, 3.5 λ, 4.7 λ and 5.9 λ, for screens at 4, 9, 16 and 25 λ. The rule is explained just below."
+      }
+    },
+    "approx": {
+      "map": "Map:",
+      "exact": "exact",
+      "fresnel": "Fresnel",
+      "fraunhofer": "Fraunhofer",
+      "canvas": "Light behind a slit {width} wavelengths wide, {method} calculation. Drag the screen, or use the z slider, to move it.",
+      "gapAt": "gap at z = {z} λ, at the worst point",
+      "light": "light on the screen",
+      "gap": "gap with the exact field",
+      "challenge": {
+        "title": "Challenge: when is it far?",
+        "intro": "Slit of {width} λ. Which is the closest screen on which Fraunhofer is off by less than 5%?",
+        "blind": "Slit of {width} λ, with the gap hidden. Predict this distance from the previous three, then check.",
+        "gap": "gap of Fraunhofer on the screen",
+        "hidden": "The comparison appears when you check.",
+        "name": "screen at {z} λ",
+        "close": "too close: the gap is above 5%",
+        "far": "the gap is well below 5%, but a closer screen is enough",
+        "done": "5.3 λ, 10.7 λ, 18.1 λ and 27.7 λ, for slits of 2, 3, 4 and 5 λ: a little more than a²/λ each time."
+      }
+    },
+    "phasors": {
+      "label": "On the left, the complex amplitudes at the chosen point, drawn as arrows that turn. On the right, their height as time passes: this is the field at that place.",
+      "time": "time ({count} periods)"
+    },
+    "light": {
+      "canvas": "{count, plural, one {A plane wave} other {# plane waves that cross}}, and the field at the point x = {x}, z = {z}, in wavelengths. Drag the point to move it.",
+      "direction": "direction",
+      "directions": "directions of the two waves",
+      "amplitude": "amplitude",
+      "phase": "starting phase",
+      "intensityAt": "intensity at the chosen point",
+      "alone": "wave {n}",
+      "together": "both together",
+      "wave": "wave",
+      "sum": "sum",
+      "challenge": {
+        "title": "Challenge: put out a point",
+        "intro": "{count, plural, one {One wave already lights} other {# waves already light}} the scene. Set yours so that the circled point stays dark at all times.",
+        "canvas": "The waves already there and yours. The point to put out is at x = {x}, z = {z}, in wavelengths.",
+        "amplitude": {
+          "name": "amplitude",
+          "hint": "your arrow is not as long as the one to cancel"
+        },
+        "phase": {
+          "name": "phase",
+          "hint": "your arrow is not opposite to the one to cancel"
+        },
+        "there": "already there",
+        "yours": "your wave",
+        "done": "All three points are dark. Look at the map in intensity: the light has gone elsewhere."
+      }
+    },
+    "polarisation": {
+      "canvas": "Light travelling from left to right, with the motion of the electric field seen face on between the elements. {summary}",
+      "faceOn": "the field seen face on, receiving the light",
+      "polariser": "polariser",
+      "plate": "plate",
+      "kind": {
+        "dark": "dark",
+        "linear": "linear",
+        "left": "left circular",
+        "right": "right circular",
+        "ellipticLeft": "left elliptic",
+        "ellipticRight": "right elliptic"
+      },
+      "alongX": "amplitude along x",
+      "alongY": "amplitude along y",
+      "delay": "delay of y after x",
+      "last": "axis of the polariser",
+      "middle": "axis of the added polariser",
+      "addMiddle": "add a polariser before it",
+      "axisOfPolariser": "axis of the polariser",
+      "axisOfPlate": "fast axis of the plate",
+      "challenge": {
+        "title": "Challenge: make a polarisation",
+        "result": "light obtained: {kind}",
+        "done": "A quarter-wave plate goes from linear to circular and back, a half-wave plate turns linear light, and neither loses any light.",
+        "circular": {
+          "intro": "The light arrives polarised along x. Turn the quarter-wave plate to get the left circular light drawn with dashes.",
+          "hint": "the two axes of the plate need equal shares, and the rotation must go the right way"
+        },
+        "turn": {
+          "intro": "The light arrives polarised along x. Turn the half-wave plate so that it leaves linear, at 60° from x.",
+          "hint": "a half-wave plate sends the polarisation to the other side of its axis, like a mirror"
+        },
+        "straighten": {
+          "intro": "The light arrives left circular. Turn the quarter-wave plate so that it leaves linear, at 30° from x.",
+          "hint": "the output is always linear, at 45° from the axis of the plate"
+        },
+        "dark": {
+          "intro": "The light arrives left circular. With the quarter-wave plate and the polariser, put it out completely.",
+          "hint": "look at the polarisation between the two elements, then cross the polariser with it"
+        }
+      },
+      "view": {
+        "oblique": "At an angle",
+        "side": "From the side",
+        "front": "Face on"
+      }
+    },
+    "loop": {
+      "canvas": "A field around a small antenna, and a rectangular loop centred at x = {x}, z = {z}, in wavelengths. Drag the loop to move it.",
+      "width": "width, along z",
+      "height": "height, along x",
+      "amplitudes": "amplitudes (largest value over time)",
+      "challenge": {
+        "title": "Challenge: set the loop",
+        "name": "loop {width} λ wide",
+        "most": {
+          "intro": "The loop is centred 5 λ away from the antenna. What is the smallest width for which the circulation of E goes through a maximum?",
+          "hint": "the two vertical sides must receive opposite fields"
+        },
+        "none": {
+          "intro": "What is the smallest width that almost cancels the circulation of E?",
+          "hint": "the loop must hold as much blue as orange"
+        },
+        "again": {
+          "intro": "And the next width that almost cancels it? This time, the values are hidden.",
+          "hint": "how many wavelengths must be added?"
+        },
+        "hidden": "The values appear when you check.",
+        "done": "A maximum at λ/2, almost nothing at λ, then at 2 λ. A little circulation is left, because the wave gets weaker between the two sides."
+      }
+    },
+    "radiation": {
+      "pointCanvas": "A field around a small antenna at the origin, and a point at x = {x}, z = {z}, in wavelengths. Drag the point to move it.",
+      "wireCanvas": "A field around a wire {length} wavelengths long, along the x axis.",
+      "drag": "Drag the circle on the map to choose the point.",
+      "amplitudes": "amplitudes (largest value over time) at the chosen point, {r} λ from the antenna",
+      "allowed": "allowed gap",
+      "atPoint": "at the chosen point",
+      "distance": "distance to the antenna",
+      "gap": "gap with a plane wave",
+      "law": "1/r",
+      "ahead": "distance r / λ, straight ahead",
+      "amplitude": "amplitude",
+      "worst": "largest gap between the two curves",
+      "length": "length of the wire",
+      "dipole": "dipole",
+      "wire": "wire",
+      "challenge": {
+        "title": "Challenge: the length of the wire",
+        "name": "wire of {length} λ",
+        "small": "What is the longest wire that can be replaced by a dipole, if a gap of 10% is allowed?",
+        "dark": "What is the shortest wire that sends nothing at 30° from the z axis?",
+        "blind": "And at 45°? This time, predict the length without the figure.",
+        "short": "the wire to find is longer",
+        "long": "the wire to find is shorter",
+        "hidden": "The figure appears when you check.",
+        "done": "0.36 λ, then 2 λ and 1.41 λ. In the last two cases, L sin θ is one wavelength."
+      },
+      "dark": "direction θ without light",
+      "none": "none",
+      "scale": "Scale:",
+      "linear": "linear",
+      "log": "logarithmic",
+      "circles": "from one circle to the next: 10 times more light"
+    },
+    "array": {
+      "pointCanvas": "The field in front of a row of {count} antennas, and a point at x = {x}, z = {z}, in wavelengths. The point can be dragged.",
+      "canvas": "The field in front of a row of {count} antennas, {spacing} wavelength apart, each one {phase}° late on the previous one.",
+      "count": "antennas",
+      "spacing": "spacing",
+      "phase": "delay between neighbours",
+      "drag": "Drag the circle on the map to choose the point.",
+      "atPoint": "at the chosen point",
+      "together": "light received, compared with waves in phase",
+      "each": "one arrow per antenna",
+      "sum": "total field",
+      "beams": "direction of the beams",
+      "none": "none",
+      "width": "width of the beam, at half its height",
+      "gain": "light at the centre, compared with a single antenna",
+      "challenge": {
+        "title": "Challenge: take aim",
+        "name": "spacing {spacing} λ, delay {phase}°",
+        "aim": {
+          "intro": "Eight antennas, λ/2 apart. Set the delay that sends the beam 30° from the z axis, upwards.",
+          "hint": "d sin θ = φλ/2π is needed"
+        },
+        "second": {
+          "intro": "Six antennas in phase. Find the spacing that creates a second beam at 45°, besides the one that goes straight ahead.",
+          "hint": "in that direction, two neighbouring antennas must be exactly one wavelength apart"
+        },
+        "up": {
+          "intro": "Only two antennas. Find a spacing and a delay that send as much light as possible upwards (+90°), and none at all downwards (−90°). This time, predict it without the figure.",
+          "hint": "upwards, the delay must make up for the path between the two antennas; downwards, the two shifts add up and must make half a turn"
+        },
+        "hidden": "The figure appears when you check.",
+        "done": "A quarter of a wavelength and a quarter of a turn: upwards they cancel out, downwards they make half a turn. Two antennas are enough to choose a side."
+      },
+      "plane": "position of the plane",
+      "against": "Against:",
+      "polar": "direction (polar, as light)",
+      "far": "very far away",
+      "onPlane": "on the plane, at z = {z} λ",
+      "lobe": "main lobe",
+      "angleAxis": "θ (degrees)",
+      "amplitude": "amplitude (one antenna = 1)"
+    },
+    "crystal": {
+      "canvas": "The light scattered by a crystal {side} atoms wide, lit in the direction {incidence}° and observed in the direction {direction}°.",
+      "ewaldCanvas": "The spots of the reciprocal lattice and the circle of possible directions. The light arrives at {incidence}° and is observed at {direction}°. The tip of k_d and the centre of the circle can be dragged.",
+      "reciprocal": "Reciprocal space, in units of 2π/a",
+      "drag": "Drag the tip of the green arrow, or the point where both arrows start.",
+      "direction": "observed direction",
+      "incidence": "incoming light",
+      "spacing": "side of the cell",
+      "side": "atoms per side",
+      "received": "light received, compared with waves in phase",
+      "atoms": "number of atoms",
+      "each": "one arrow per atom, one colour per row",
+      "sum": "total field",
+      "cell": "Cell:",
+      "simple": "simple",
+      "centred": "centred",
+      "challenge": {
+        "title": "Challenge: light a spot",
+        "spot": {
+          "intro": "The side of the cell is 1.2 λ. Light the spot circled in red: turn the incoming light until the circle goes through it, then bring the green arrow there.",
+          "name": "light at {incidence}°, observed at {direction}°",
+          "hint": "the green arrow must end at the centre of the red circle"
+        },
+        "none": {
+          "intro": "What is the largest cell for which only the transmitted beam is left, whatever the direction of the incoming light?",
+          "name": "cell of {spacing} λ",
+          "hint": "turn the incoming light: the edge of the circle furthest from the central spot must never reach another one"
+        },
+        "mirror": {
+          "intro": "The side of the cell is exactly λ. The horizontal rows should reflect the light like a mirror: it arrives at an angle θi and leaves at −θi. What is the smallest angle, other than 0, for which this works? Predict it without the figure.",
+          "name": "light at {incidence}°",
+          "hint": "2 a sin θ = λ"
+        },
+        "hidden": "The figure appears when you check.",
+        "done": "25°, then λ/2, then 30°. The three answers come from the same rule: the circle must go through a spot."
+      }
+    }
   }
 }

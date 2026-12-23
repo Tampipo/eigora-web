@@ -1,0 +1,113 @@
+## Diffraction by slits
+
+<Prerequisites chapter="em" module="diffraction" />
+
+<Quiz module="diffraction" part="entry" />
+
+<Quiz module="diffraction" part="trap" />
+
+A narrow slit does not cut out a narrow ray of light: it spreads it. And several slits together only send light in a few directions. The pattern received far away therefore keeps a trace of the slits, precise enough to measure them without seeing them.
+
+### In practice
+
+<SlitDiffraction
+  initial={{ slits: 2, width: 1, spacing: 3 }}
+  caption={
+    <>
+      A plane wave comes from the left onto a plate with slits. Drag the orange
+      screen: the strip shows what you would see on it, and the profile next to
+      it gives the intensity. Below, the same profile is compared with the far
+      pattern, direction by direction. Lengths are in wavelengths. The colours
+      of the map enhance weak fields; the curves are exact, and scaled to their
+      maximum.
+    </>
+  }
+/>
+
+Three things to try:
+
+- **Move the screen back** from 1 λ to 25 λ. Just behind the plate, you see the shadow of the slits. Then the two waves mix, and the orange curve settles on the blue one. A gap remains on the sides, because the screen is flat: its edges are further from the slits and receive the light at a slant.
+- **Narrow the slits** without changing their spacing. The dashed curve widens, the dark fringes do not move.
+- **Add slits.** The large peaks stay in place and become thinner.
+
+### Reading the pattern
+
+In the direction at an angle $\theta$ from the $z$ axis, the light from two neighbouring slits, $d$ apart, has a path difference $d\sin\theta$. When it equals a whole number of wavelengths, all the slits are in phase and there is a large peak:
+
+$$
+\sin\theta_m = m\,\frac{\lambda}{d}, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+Each feature of the slits is read in a different place of the pattern:
+
+| What to look at | What it gives |
+|---|---|
+| the gap between two large peaks, $\lambda/d$ | the spacing $d$ |
+| the heights of these peaks, which vanish near $\lambda/a$ | the width $a$ of one slit |
+| how thin the peaks are, $\lambda/(Nd)$, and the $N-2$ small bumps between them | the number $N$ of slits |
+
+Everything is reversed: what is small in the plate is large in the pattern. This is the basic property of the Fourier transform, and it is indeed what light computes as it travels away.
+
+### When are we far enough?
+
+For a point of the screen on the axis at distance $z$, light from the edge of the lit region, of width $L$, travels slightly further than light from its centre: $L^2/8z$ more. The far pattern settles when this difference is small compared with the wavelength, that is for
+
+$$
+z \gg \frac{L^2}{\lambda}
+$$
+
+With the initial settings, $L = 4\lambda$ and this distance is 16 λ: the screen of the figure can reach it. With six slits at the same spacing it becomes 256 λ, and no position of the screen shows the far pattern any more. The number of slits is what makes the peaks thin, and it is also what forces you to go further to find them.
+
+<Quiz module="diffraction" part="check" />
+
+<Theory title="Where the formula of the pattern comes from">
+
+Each point $x$ of the opening sends out again the wave it receives. Towards a direction $\theta$, very far away, its path is shorter by $x\sin\theta$ than that of the point $x = 0$: its contribution is ahead by $kx\sin\theta$, with $k = 2\pi/\lambda$. The field sent in this direction is the sum of these contributions:
+
+$$
+E(\theta) \propto \int_{\text{opening}} e^{-ikx\sin\theta}\,dx
+$$
+
+This is the Fourier transform of the opening, read at $\alpha = k\sin\theta$. For $N$ identical slits, write $x = nd + u$, where $n$ is the number of the slit and $u$ runs over a single slit. The exponential splits into a product, and so does the sum: a geometric sum over the slits, and the integral over one slit. Taking the squared modulus, and setting the forward intensity to 1:
+
+$$
+I(\theta) = \left[\frac{\sin(\pi a\sin\theta/\lambda)}{\pi a\sin\theta/\lambda}\right]^2 \left[\frac{\sin(N\pi d\sin\theta/\lambda)}{N\sin(\pi d\sin\theta/\lambda)}\right]^2
+$$
+
+The first factor is the dashed curve of the figure, that of a single slit. The second only depends on where the slits are. When a zero of the first falls on a large peak of the second, this peak disappears: it is a **missing order**. Try $a = 1.5$ and $d = 3$.
+
+</Theory>
+
+<Theory title="Why more slits give thinner peaks">
+
+In the direction of a large peak, the $N$ waves are in phase. Move slightly away: each slit falls behind the previous one by a small phase $\varphi$, and the last one has accumulated $(N-1)\varphi$ with respect to the first. The sum vanishes as soon as these delays are spread over a full turn, that is for $\varphi = 2\pi/N$. In terms of direction, this is a shift of
+
+$$
+\Delta(\sin\theta) = \frac{\lambda}{Nd}
+$$
+
+With two slits, it takes half a turn between them to put the light out. With a thousand, a thousandth of a turn is enough.
+
+</Theory>
+
+### What it is used for
+
+Since the direction of the peaks depends on $\lambda$, a grating separates colours: it is the central part of most spectrometers. Two close wavelengths can be told apart if their peaks of order $m$ do not overlap, which gives $\Delta\lambda \approx \lambda/(mN)$. A thousand lit lines are enough to separate 500 nm from 500.5 nm.
+
+Read the other way, with a known wavelength, the same pattern measures the slits. Your turn.
+
+<MysterySlits />
+
+<Quiz module="diffraction" part="exercises" />
+
+<Pitfall>
+
+Thinking that opening a second slit can only add light. In the direction $\sin\theta = \lambda/2d$, one slit alone gives light, and two slits send nothing: their waves arrive there opposite to each other. Fields add up, not intensities. The energy is not lost, it is found in the peaks, where the intensity is four times that of one slit instead of twice.
+
+</Pitfall>
+
+<Bridge chapter="em" module="diffraction">
+
+Diffraction by a crystal, where atoms play the role of the slits in all three directions of space. And optics: since "far" can mean hundreds of metres, one would rather place a lens behind the slits, which brings the far pattern into its focal plane.
+
+</Bridge>

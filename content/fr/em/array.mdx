@@ -1,0 +1,133 @@
+## Réseau d'antennes
+
+<Prerequisites chapter="em" module="array" />
+
+<Quiz module="array" part="entry" />
+
+<Quiz module="array" part="trap" />
+
+Une antenne courte éclaire presque toutes les directions. Pour parler à un satellite, on voudrait au contraire un faisceau étroit, et pouvoir l'orienter. On y arrive en plaçant plusieurs antennes identiques côte à côte : leurs ondes s'ajoutent dans la direction voulue, et s'annulent presque partout ailleurs.
+
+### Des ondes en phase, ou pas
+
+On place $N$ antennes le long de l'axe $x$, vertical sur la figure. Deux voisines sont séparées de la distance $d$. Elles émettent la même longueur d'onde $\lambda$, et oscillent toutes ensemble. Elles sont perpendiculaires à la figure : dans ce plan, chacune envoie donc autant de lumière dans toutes les directions.
+
+On repère un point par sa distance $r$ au centre du réseau, et par l'angle $\theta$ compté à partir de l'axe $z$, horizontal. L'onde de chaque antenne y arrive avec une phase qui dépend du chemin parcouru. Dessinons chaque onde comme une flèche, et mettons les flèches bout à bout : la flèche blanche qui va du début à la fin est le champ total.
+
+<ArrayPoint
+  caption={
+    <>
+      Les antennes sont les points rouges, à gauche. En bas, une flèche par
+      antenne : sa longueur est l'amplitude de l'onde reçue, son angle est la
+      phase. La flèche blanche remplit le cercle quand toutes les ondes sont en
+      phase.
+    </>
+  }
+/>
+
+- **Droit devant, loin.** Les flèches sont presque alignées, car les chemins sont presque égaux. Les amplitudes s'ajoutent.
+- **De côté.** Montez le point jusqu'à $x = 3{,}6\,\lambda$, à $z = 14\,\lambda$. Chaque flèche tourne d'un quart de tour par rapport à la précédente : les quatre forment presque un carré, et le champ est presque nul.
+- **Droit devant, mais près.** À $z = 3\,\lambda$, les flèches ne sont plus alignées : les antennes des bords sont nettement plus loin du point que celles du centre. Pour parler d'une direction, il faut être loin du réseau, à $r \gg L^2/\lambda$, où $L = (N-1)\,d$ est sa largeur. Ici, $L^2/\lambda = 9\,\lambda$.
+
+<Quiz module="array" part="check" />
+
+### Les directions éclairées
+
+Loin du réseau, dans la direction $\theta$, le chemin depuis une antenne est plus court de $d\sin\theta$ que depuis sa voisine du dessous. Toutes les ondes sont en phase quand ce décalage est un nombre entier $m$ de longueurs d'onde :
+
+$$
+d\sin\theta = m\lambda, \qquad m = 0, \pm 1, \pm 2, \dots
+$$
+
+C'est la condition des grands pics derrière des fentes. Les antennes jouent le même rôle, avec une liberté de plus : on choisit l'instant où chacune oscille.
+
+### Orienter le faisceau sans rien bouger
+
+Donnons à chaque antenne un retard $\varphi$ sur sa voisine du dessous. Entre leurs deux ondes, dans la direction $\theta$, le déphasage devient
+
+$$
+\psi = \frac{2\pi d\sin\theta}{\lambda} - \varphi
+$$
+
+Le premier terme est l'avance due au chemin plus court, le second est le retard que l'on impose. Les ondes sont en phase quand les deux se compensent, donc le faisceau part dans la direction $\theta_0$ telle que
+
+$$
+\sin\theta_0 = \frac{\varphi}{2\pi}\,\frac{\lambda}{d}
+$$
+
+<ArrayPattern
+  caption={
+    <>
+      En haut, le champ autour des antennes ; les flèches jaunes montrent les
+      directions où toutes les ondes sont en phase. Faites glisser le plan orange ;
+      le curseur z l'emmène plus loin que la carte, jusqu'à 1000 λ. En bas, l'amplitude du champ dans chaque direction, vue du centre du
+      réseau : sur ce plan en orange, très loin en bleu. On l'a multipliée par la
+      distance, pour retirer la baisse en 1/r. Les antennes envoient autant de
+      lumière vers la gauche, qui n'est pas dessinée.
+    </>
+  }
+/>
+
+- **Éloignez le plan.** À $z = 1\,\lambda$, il n'y a pas de faisceau : le champ est même plus faible droit devant que sur les côtés. Vers $z = 10\,\lambda$, la courbe orange rejoint presque la bleue : on a dépassé $L^2/\lambda \approx 6\,\lambda$. Le faisceau n'existe donc pas à la sortie des antennes, il se forme en chemin.
+- **Élargissez le réseau.** Avec $N = 9$ et $d = 1{,}5\,\lambda$, on a $L^2/\lambda = 144\,\lambda$. À $z = 20\,\lambda$, la courbe orange est encore très loin de la bleue. Il faut aller vers $1000\,\lambda$ pour que les deux se confondent presque : plus un réseau est large, plus son faisceau se forme loin.
+- **Regardez la courbe bleue.** Le pic coloré est le **lobe principal**. De chaque côté, des **lobes secondaires** bien plus faibles : pour six antennes, leur amplitude ne dépasse pas 24 % du maximum. Entre deux lobes, le champ est nul.
+- **Changez $\varphi$.** Avec $d = \lambda/2$, un retard de 90° envoie le faisceau à 30°, vers les antennes en retard. Rien ne bouge, seuls les retards changent : c'est ce que font certains radars et les antennes de la 5G.
+- **Affichez la courbe en fonction de $\sin\theta$, puis changez encore $\varphi$.** Elle glisse sans se déformer, car $\psi$ ne dépend de la direction que par $\sin\theta$. En fonction de $\theta$, au contraire, le lobe s'élargit quand il s'incline : 17° droit devant, 20° à 30°.
+- **Changez $N$.** Le faisceau devient plus étroit. Pour $d = \lambda/2$, sa largeur passe de 26° avec quatre antennes à 13° avec huit. En son centre, le champ est $N$ fois celui d'une antenne, et la lumière $N^2$ fois plus intense.
+- **Écartez les antennes, avec $\varphi = 0$.** Le faisceau devient aussi plus étroit, mais à partir de $d = \lambda$ d'autres apparaissent, les **lobes de réseau**. Ils sont aussi intenses que le premier. Un radar ne saurait plus d'où vient ce qu'il reçoit.
+
+Quand le faisceau est incliné, le second apparaît plus tôt : il faut $d < \lambda/(1+|\sin\theta_0|)$ pour l'éviter. Avec $d \le \lambda/2$, on peut viser partout sans risque. C'est l'espacement le plus courant.
+
+<ArrayChallenge />
+
+<Theory title="La lumière envoyée dans chaque direction">
+
+L'onde de l'antenne numéro $n$, en partant de $n = 0$ en bas, est en avance de $n\psi$ sur la première. On additionne donc des flèches de même longueur, chacune tournée de $\psi$ par rapport à la précédente. C'est une suite géométrique :
+
+$$
+\sum_{n=0}^{N-1} e^{-in\psi} = \frac{1 - e^{-iN\psi}}{1 - e^{-i\psi}}
+$$
+
+En prenant le carré du module, et en divisant par le maximum $N^2$ :
+
+$$
+\frac{I(\theta)}{I_{\max}} = \left[\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right]^2
+$$
+
+L'amplitude tracée sur la figure est la racine carrée de cette expression, multipliée par $N$. Elle vaut $N$ au sommet d'un lobe principal.
+
+Le premier noir est à $\psi = 2\pi/N$ : les $N$ flèches font alors exactement un tour, et se referment en un polygone régulier. Près de l'axe, cela correspond à un angle de $\lambda/(Nd)$. Plus le réseau est large, plus le faisceau est étroit.
+
+</Theory>
+
+<Theory title="Et si chaque antenne préfère certaines directions ?">
+
+Toutes les antennes sont identiques, donc le champ d'une antenne se met en facteur dans la somme :
+
+$$
+I(\theta) = I_{\text{une antenne}}(\theta) \times N^2\left[\frac{\sin(N\psi/2)}{N\sin(\psi/2)}\right]^2
+$$
+
+Le premier facteur dépend de la forme de l'antenne, le second seulement de la façon dont elles sont placées et retardées. Un réseau ne peut donc rien envoyer dans une direction où une antenne seule n'envoie rien. C'est la même séparation que sur la page de diffraction, entre la courbe d'une fente et celle de leurs positions.
+
+</Theory>
+
+<Theory title="Écouter dans une direction">
+
+Tout marche aussi à l'envers. Pour recevoir ce qui vient de la direction $\theta_0$, on retarde le signal de chaque antenne avant de les additionner. Les radiotélescopes font cela avec des antennes réparties sur des kilomètres. Avec $L = 36\ \text{km}$ et $\lambda = 21\ \text{cm}$, on distingue deux sources séparées de $\lambda/L \approx 6\times 10^{-6}$ radian, soit environ une seconde d'arc.
+
+</Theory>
+
+<Quiz module="array" part="exercises" />
+
+<Pitfall>
+
+Croire que $N$ antennes émettent $N^2$ fois plus d'énergie, parce que le centre du faisceau est $N^2$ fois plus lumineux. Le faisceau est aussi environ $N$ fois plus étroit. Pour des antennes espacées de $\lambda/2$, l'énergie totale est à peu près $N$ fois celle d'une antenne, ce que fournissent les $N$ générateurs. Le réseau ne crée pas de lumière, il la concentre.
+
+</Pitfall>
+
+<Bridge chapter="em" module="array">
+
+Ici, on choisit le retard de chaque antenne. Dans un cristal, les antennes sont les atomes, et c'est la lumière qui les éclaire qui fixe leurs retards.
+
+</Bridge>
