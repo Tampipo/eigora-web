@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.12](https://github.com/Tampipo/eigora-web/compare/v0.1.11...v0.1.12) (2026-12-23)
+
+
+### Bug Fixes
+
+* simplify the crystal figures and vary the wavelength ([84edc7f](https://github.com/Tampipo/eigora-web/commit/84edc7faf34664c3d01d8d18cf222091901fb5b1))
+* simplify the crystal figures and vary the wavelength ([6cf043a](https://github.com/Tampipo/eigora-web/commit/6cf043a64926b77a06d1a9b18dc028c3bda3cee4))
+
 ## [0.1.11](https://github.com/Tampipo/eigora-web/compare/v0.1.10...v0.1.11) (2026-12-23)
 
 
