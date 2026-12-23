@@ -188,6 +188,16 @@
         "title": "Field of a source",
         "summary": "A current that oscillates sends light: the exact field near it and far from it, and the three approximations that make it simpler.",
         "tags": "radiation, dipole, antenna, near field, far field, dipole approximation"
+      },
+      "array": {
+        "title": "Antenna array",
+        "summary": "Several antennas side by side: how their waves form a beam, and how to aim it without moving anything.",
+        "tags": "antennas, array, interference, beam, phase delay, radar, directivity, 5G"
+      },
+      "crystal": {
+        "title": "Diffraction by a crystal",
+        "summary": "Atoms in good order only scatter light in a few directions: the reciprocal lattice and Ewald's circle say which ones.",
+        "tags": "crystal, X-rays, Bragg's law, reciprocal lattice, Ewald, structure factor, diffraction"
       }
     }
   },
@@ -808,6 +818,85 @@
       "linear": "linear",
       "log": "logarithmic",
       "circles": "from one circle to the next: 10 times more light"
+    },
+    "array": {
+      "pointCanvas": "The field in front of a row of {count} antennas, and a point at x = {x}, z = {z}, in wavelengths. The point can be dragged.",
+      "canvas": "The field in front of a row of {count} antennas, {spacing} wavelength apart, each one {phase}° late on the previous one.",
+      "count": "antennas",
+      "spacing": "spacing",
+      "phase": "delay between neighbours",
+      "drag": "Drag the circle on the map to choose the point.",
+      "atPoint": "at the chosen point",
+      "together": "light received, compared with waves in phase",
+      "each": "one arrow per antenna",
+      "sum": "total field",
+      "beams": "direction of the beams",
+      "none": "none",
+      "width": "width of the beam, at half its height",
+      "gain": "light at the centre, compared with a single antenna",
+      "challenge": {
+        "title": "Challenge: take aim",
+        "name": "spacing {spacing} λ, delay {phase}°",
+        "aim": {
+          "intro": "Eight antennas, λ/2 apart. Set the delay that sends the beam 30° from the z axis, upwards.",
+          "hint": "d sin θ = φλ/2π is needed"
+        },
+        "second": {
+          "intro": "Six antennas in phase. Find the spacing that creates a second beam at 45°, besides the one that goes straight ahead.",
+          "hint": "in that direction, two neighbouring antennas must be exactly one wavelength apart"
+        },
+        "up": {
+          "intro": "Only two antennas. Find a spacing and a delay that send as much light as possible upwards (+90°), and none at all downwards (−90°). This time, predict it without the figure.",
+          "hint": "upwards, the delay must make up for the path between the two antennas; downwards, the two shifts add up and must make half a turn"
+        },
+        "hidden": "The figure appears when you check.",
+        "done": "A quarter of a wavelength and a quarter of a turn: upwards they cancel out, downwards they make half a turn. Two antennas are enough to choose a side."
+      },
+      "plane": "position of the plane",
+      "against": "Against:",
+      "polar": "direction (polar, as light)",
+      "far": "very far away",
+      "onPlane": "on the plane, at z = {z} λ",
+      "lobe": "main lobe",
+      "angleAxis": "θ (degrees)",
+      "amplitude": "amplitude (one antenna = 1)"
+    },
+    "crystal": {
+      "canvas": "The light scattered by a crystal {side} atoms wide, lit in the direction {incidence}° and observed in the direction {direction}°.",
+      "ewaldCanvas": "The spots of the reciprocal lattice and the circle of possible directions. The light arrives at {incidence}° and is observed at {direction}°. The tip of k_d and the centre of the circle can be dragged.",
+      "reciprocal": "Reciprocal space, in units of 2π/a",
+      "drag": "Drag the tip of the green arrow, or the point where both arrows start.",
+      "direction": "observed direction",
+      "incidence": "incoming light",
+      "spacing": "side of the cell",
+      "side": "atoms per side",
+      "received": "light received, compared with waves in phase",
+      "atoms": "number of atoms",
+      "each": "one arrow per atom, one colour per row",
+      "sum": "total field",
+      "cell": "Cell:",
+      "simple": "simple",
+      "centred": "centred",
+      "challenge": {
+        "title": "Challenge: light a spot",
+        "spot": {
+          "intro": "The side of the cell is 1.2 λ. Light the spot circled in red: turn the incoming light until the circle goes through it, then bring the green arrow there.",
+          "name": "light at {incidence}°, observed at {direction}°",
+          "hint": "the green arrow must end at the centre of the red circle"
+        },
+        "none": {
+          "intro": "What is the largest cell for which only the transmitted beam is left, whatever the direction of the incoming light?",
+          "name": "cell of {spacing} λ",
+          "hint": "turn the incoming light: the edge of the circle furthest from the central spot must never reach another one"
+        },
+        "mirror": {
+          "intro": "The side of the cell is exactly λ. The horizontal rows should reflect the light like a mirror: it arrives at an angle θi and leaves at −θi. What is the smallest angle, other than 0, for which this works? Predict it without the figure.",
+          "name": "light at {incidence}°",
+          "hint": "2 a sin θ = λ"
+        },
+        "hidden": "The figure appears when you check.",
+        "done": "25°, then λ/2, then 30°. The three answers come from the same rule: the circle must go through a spot."
+      }
     }
   }
 }

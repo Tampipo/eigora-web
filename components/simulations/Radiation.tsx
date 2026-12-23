@@ -341,21 +341,50 @@ function darkDirection({ angle, exact }: RadiationPatternSchema) {
 const DECADES = 4;
 const logarithmic = (v: number) => Math.max(0, 1 + Math.log10(Math.max(v, 1e-9)) / DECADES);
 
-/** Light sent in each direction, laid out like the map: z to the right, x up. */
+const PALE = "rgba(232,235,242,0.4)";
+
+/** Light sent in each direction by a wire and by a dipole. */
 export function PatternPlot({
-  id,
   pattern,
-  target,
+  ...plot
 }: {
   id: string;
   pattern: RadiationPatternSchema;
+  target?: number;
+}) {
+  const t = useTranslations("sims.radiation");
+  return (
+    <PolarPlot
+      {...plot}
+      curves={[
+        { angle: pattern.angle, light: pattern.dipole, name: t("dipole"), color: PALE, width: 6 },
+        {
+          angle: pattern.angle,
+          light: pattern.exact,
+          name: t("wire"),
+          color: COLORS.series[0],
+          width: 2,
+        },
+      ]}
+    />
+  );
+}
+
+/** Light sent in each direction, laid out like the map: z to the right, x up. */
+export function PolarPlot({
+  id,
+  curves,
+  target,
+}: {
+  id: string;
+  /** Angles are from the z axis, in radians. */
+  curves: { angle: number[]; light: number[]; name: string; color: string; width: number }[];
   /** A direction to point at, in degrees. */
   target?: number;
 }) {
   const t = useTranslations("sims.radiation");
   const [log, setLog] = useState(false);
   const radius = (light: number[]) => (log ? light.map(logarithmic) : light);
-  const theta = pattern.angle.map((v) => (v * 180) / Math.PI);
   const line = (r: number[], angles: number[], look: { color: string; width: number; dash?: "dash" }) => ({
     r,
     theta: angles,
@@ -376,16 +405,23 @@ export function PatternPlot({
         </Toggle>
         {log && <span className="text-muted">{t("circles")}</span>}
       </div>
-      <PlotLegend
-        items={[
-          { name: t("dipole"), style: "6px solid rgba(232,235,242,0.4)" },
-          { name: t("wire"), style: `2px solid ${COLORS.series[0]}` },
-        ]}
-      />
+      {curves.length > 1 && (
+        <PlotLegend
+          items={curves.map(({ name, color, width }) => ({
+            name,
+            style: `${width}px solid ${color}`,
+          }))}
+        />
+      )}
       <Plot
         data={[
-          line(radius(pattern.dipole), theta, { color: "rgba(232,235,242,0.4)", width: 6 }),
-          line(radius(pattern.exact), theta, { color: COLORS.series[0], width: 2 }),
+          ...curves.map(({ angle, light, color, width }) =>
+            line(
+              radius(light),
+              angle.map((v) => (v * 180) / Math.PI),
+              { color, width },
+            ),
+          ),
           ...(target === undefined
             ? []
             : [line([0, 1], [target, target], { color: DARK, width: 2, dash: "dash" })]),

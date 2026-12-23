@@ -27,6 +27,10 @@ import { SeparableStateViewer } from "@/components/simulations/SeparableStateVie
 import { LoopChallenge, LoopFields } from "@/components/simulations/MaxwellLoop";
 import { NearAndFar, ThreeFields, WireRadiation } from "@/components/simulations/Radiation";
 import { WireChallenge } from "@/components/simulations/WireChallenge";
+import { ArrayPattern, ArrayPoint } from "@/components/simulations/AntennaArray";
+import { ArrayChallenge } from "@/components/simulations/ArrayChallenge";
+import { EwaldCrystal, LitCrystal } from "@/components/simulations/Crystal";
+import { CrystalChallenge } from "@/components/simulations/CrystalChallenge";
 import { PlaneWaveBeam } from "@/components/simulations/PlaneWaveBeam";
 import { OneWave, TwoWaves } from "@/components/simulations/PlaneWaves";
 import { Polarisers, TwoOscillations } from "@/components/simulations/Polarisation";
@@ -82,6 +86,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     NearAndFar,
     WireRadiation,
     WireChallenge,
+    ArrayPoint,
+    ArrayPattern,
+    ArrayChallenge,
+    LitCrystal,
+    EwaldCrystal,
+    CrystalChallenge,
     FieldApproximations,
     FarChallenge,
     SlitDiffraction,

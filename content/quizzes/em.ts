@@ -7,7 +7,7 @@
 
 import type { PageQuiz } from "@/lib/quiz";
 
-export type EmQuizModule = "light" | "propagation" | "approximations" | "polarisation" | "maxwell" | "radiation" | "diffraction";
+export type EmQuizModule = "light" | "propagation" | "approximations" | "polarisation" | "maxwell" | "radiation" | "array" | "crystal" | "diffraction";
 
 export const EM_QUIZZES: Record<EmQuizModule, PageQuiz> = {
   light: {
@@ -1487,6 +1487,498 @@ export const EM_QUIZZES: Record<EmQuizModule, PageQuiz> = {
         explanation: {
           en: "The atom is $5000$ times smaller than the wavelength, and $50$ times smaller than the distance: it is a dipole. But $5\\ \\text{nm}$ is well below $\\lambda/2\\pi \\approx 80\\ \\text{nm}$: there, the field is that of the charges, and it varies as $1/r^3$.",
           fr: "L'atome est $5000$ fois plus petit que la longueur d'onde, et $50$ fois plus petit que la distance : c'est un dipôle. Mais $5\\ \\text{nm}$ est bien en dessous de $\\lambda/2\\pi \\approx 80\\ \\text{nm}$ : à cet endroit, le champ est celui des charges, et il varie comme $1/r^3$.",
+        },
+      },
+    ],
+  },
+  array: {
+    entry: [
+      {
+        id: "em-array-entry-1",
+        statement: {
+          en: "Two waves of the same amplitude reach a point. One has travelled half a wavelength more than the other, and they left in phase. What is the field there?",
+          fr: "Deux ondes de même amplitude arrivent en un point. L'une a parcouru une demi-longueur d'onde de plus que l'autre, et elles sont parties en phase. Que vaut le champ à cet endroit ?",
+        },
+        choices: [
+          { text: { en: "Zero at all times", fr: "Zéro à tout instant" }, correct: true },
+          { text: { en: "Twice that of one wave", fr: "Le double de celui d'une onde" } },
+          { text: { en: "The same as one wave", fr: "Le même que pour une onde" } },
+          {
+            text: {
+              en: "It goes from zero to twice, depending on time",
+              fr: "Il passe de zéro au double selon l'instant",
+            },
+          },
+        ],
+        explanation: {
+          en: "Half a wavelength is half a turn of phase: the two fields are opposite at every instant, and their sum is always zero.",
+          fr: "Une demi-longueur d'onde correspond à un demi-tour de phase : les deux champs sont opposés à chaque instant, et leur somme est toujours nulle.",
+        },
+      },
+      {
+        id: "em-array-entry-2",
+        statement: {
+          en: "Four arrows of the same length are put tip to tail. Each one is turned by 90° from the previous one. What is the distance between the start of the first and the tip of the last?",
+          fr: "On met bout à bout quatre flèches de même longueur. Chacune est tournée de 90° par rapport à la précédente. Quelle est la distance entre le début de la première et le bout de la dernière ?",
+        },
+        choices: [
+          { text: { en: "Zero", fr: "Zéro" }, correct: true },
+          { text: { en: "The length of one arrow", fr: "La longueur d'une flèche" } },
+          {
+            text: {
+              en: "Four times the length of one arrow",
+              fr: "Quatre fois la longueur d'une flèche",
+            },
+          },
+          {
+            text: { en: "Twice the length of one arrow", fr: "Deux fois la longueur d'une flèche" },
+          },
+        ],
+        explanation: {
+          en: "They draw a square and come back to the start. On this page, each arrow is a wave: these four waves cancel out.",
+          fr: "Elles dessinent un carré et reviennent au point de départ. Sur cette page, chaque flèche est une onde : ces quatre ondes s'annulent.",
+        },
+      },
+      {
+        id: "em-array-entry-3",
+        statement: {
+          en: "Ten identical waves arrive in phase at a point. How much more intense is the light than with a single one?",
+          fr: "Dix ondes identiques arrivent en phase en un point. Combien de fois la lumière est-elle plus intense qu'avec une seule ?",
+        },
+        choices: [
+          { text: { en: "100 times", fr: "100 fois" }, correct: true },
+          { text: { en: "10 times", fr: "10 fois" } },
+          { text: { en: "20 times", fr: "20 fois" } },
+          { text: { en: "1000 times", fr: "1000 fois" } },
+        ],
+        explanation: {
+          en: "The amplitudes add up, so the field is 10 times larger. The intensity is its square: 100 times more. Other places receive less in return.",
+          fr: "Les amplitudes s'ajoutent, donc le champ est 10 fois plus grand. L'intensité est son carré : 100 fois plus. D'autres endroits reçoivent moins en échange.",
+        },
+      },
+    ],
+    trap: {
+      id: "em-array-trap",
+      statement: {
+        en: "A row of identical antennas, all in phase, sends a beam straight ahead. More antennas are added at both ends, with the same distance between neighbours. What happens to the beam far away?",
+        fr: "Une rangée d'antennes identiques, toutes en phase, envoie un faisceau droit devant. On ajoute des antennes aux deux bouts, avec la même distance entre voisines. Que devient le faisceau au loin ?",
+      },
+      choices: [
+        { text: { en: "It becomes narrower", fr: "Il devient plus étroit" }, correct: true },
+        {
+          text: {
+            en: "It becomes wider, since the source is wider",
+            fr: "Il devient plus large, puisque la source est plus large",
+          },
+        },
+        {
+          text: {
+            en: "It only becomes brighter, with the same width",
+            fr: "Il devient seulement plus intense, avec la même largeur",
+          },
+        },
+        { text: { en: "It splits into several beams", fr: "Il se sépare en plusieurs faisceaux" } },
+      ],
+      explanation: {
+        en: "The wider the source, the narrower its beam. The antennas at the ends are the first to fall out of phase when moving aside, so the light goes out at a smaller angle. The same happens with a wide slit.",
+        fr: "Plus la source est large, plus son faisceau est étroit. Les antennes des bouts sont les premières à ne plus être en phase quand on s'écarte, donc la lumière s'éteint à un angle plus petit. C'est la même chose avec une fente large.",
+      },
+    },
+    check: {
+      id: "em-array-check",
+      statement: {
+        en: "Six identical antennas are in a row. Far away, in a certain direction, each wave is shifted by the same angle from the previous one. What is the smallest shift for which the total field is zero?",
+        fr: "Six antennes identiques sont en rang. Au loin, dans une certaine direction, chaque onde est décalée du même angle par rapport à la précédente. Quel est le plus petit décalage pour lequel le champ total est nul ?",
+      },
+      choices: [
+        { text: { en: "60°", fr: "60°" }, correct: true },
+        { text: { en: "180°", fr: "180°" } },
+        { text: { en: "90°", fr: "90°" } },
+        { text: { en: "30°", fr: "30°" } },
+      ],
+      explanation: {
+        en: "The six arrows must close up, and make one full turn: 360°/6 = 60°. With 180°, the waves cancel two by two, which works too, but further from the beam.",
+        fr: "Les six flèches doivent se refermer, en faisant un tour complet : 360°/6 = 60°. Avec 180°, les ondes s'annulent deux à deux, ce qui marche aussi, mais plus loin du faisceau.",
+      },
+    },
+    exercises: [
+      {
+        id: "em-array-1",
+        kind: "numeric",
+        statement: {
+          en: "A radar uses antennas half a wavelength apart. Which delay between two neighbouring antennas, in degrees, sends the beam 20° from the perpendicular to the row?",
+          fr: "Un radar utilise des antennes espacées d'une demi-longueur d'onde. Quel retard entre deux antennes voisines, en degrés, envoie le faisceau à 20° de la perpendiculaire à la rangée ?",
+        },
+        answer: 61.6,
+        tolerance: 1,
+        hints: [
+          {
+            en: "The path difference between two neighbours is $d\\sin\\theta$.",
+            fr: "La différence de chemin entre deux voisines est $d\\sin\\theta$.",
+          },
+        ],
+        explanation: {
+          en: "$\\varphi = 360°\\times\\frac{d}{\\lambda}\\sin\\theta = 180°\\times\\sin 20° \\approx 61.6°$. The delay makes up exactly for the shorter path of the next antenna.",
+          fr: "$\\varphi = 360°\\times\\frac{d}{\\lambda}\\sin\\theta = 180°\\times\\sin 20° \\approx 61{,}6°$. Le retard compense exactement le chemin plus court de l'antenne suivante.",
+        },
+      },
+      {
+        id: "em-array-2",
+        kind: "numeric",
+        statement: {
+          en: "Eight antennas in phase are half a wavelength apart. At which angle from the perpendicular to the row, in degrees, is the first direction that receives nothing?",
+          fr: "Huit antennes en phase sont espacées d'une demi-longueur d'onde. À quel angle de la perpendiculaire à la rangée, en degrés, se trouve la première direction qui ne reçoit rien ?",
+        },
+        answer: 14.5,
+        tolerance: 0.3,
+        hints: [
+          {
+            en: "The eight arrows make one full turn.",
+            fr: "Les huit flèches font un tour complet.",
+          },
+        ],
+        explanation: {
+          en: "The shift between neighbours must be $1/8$ of a turn: $d\\sin\\theta = \\lambda/8$, hence $\\sin\\theta = 0.25$ and $\\theta \\approx 14.5°$. In general, $\\sin\\theta = \\lambda/(Nd)$.",
+          fr: "Le décalage entre voisines doit être de $1/8$ de tour : $d\\sin\\theta = \\lambda/8$, donc $\\sin\\theta = 0{,}25$ et $\\theta \\approx 14{,}5°$. En général, $\\sin\\theta = \\lambda/(Nd)$.",
+        },
+      },
+      {
+        id: "em-array-3",
+        kind: "numeric",
+        statement: {
+          en: "An array works at a wavelength of $10\\ \\text{cm}$. Its beam must go up to 30° on either side, without a second beam of the same intensity ever appearing. What is the largest spacing between two antennas, in centimetres?",
+          fr: "Un réseau fonctionne à une longueur d'onde de $10\\ \\text{cm}$. Son faisceau doit pouvoir aller jusqu'à 30° de chaque côté, sans qu'un second faisceau de même intensité n'apparaisse jamais. Quel est le plus grand espacement entre deux antennes, en centimètres ?",
+        },
+        answer: 6.67,
+        tolerance: 0.1,
+        hints: [
+          {
+            en: "The second beam appears at $-90°$ first: the path difference between the two beams is then $d\\sin 30° + d$.",
+            fr: "Le second faisceau apparaît d'abord à $-90°$ : entre les deux faisceaux, la différence de chemin vaut alors $d\\sin 30° + d$.",
+          },
+        ],
+        explanation: {
+          en: "The two beams are one wavelength of path apart: $d\\,(1+\\sin 30°) = \\lambda$, hence $d = 10/1.5 \\approx 6.7\\ \\text{cm}$. Without tilting the beam, $10\\ \\text{cm}$ would have been allowed.",
+          fr: "Les deux faisceaux sont séparés d'une longueur d'onde de chemin : $d\\,(1+\\sin 30°) = \\lambda$, donc $d = 10/1{,}5 \\approx 6{,}7\\ \\text{cm}$. Sans incliner le faisceau, on aurait pu aller jusqu'à $10\\ \\text{cm}$.",
+        },
+      },
+      {
+        id: "em-array-4",
+        statement: {
+          en: "An array goes from four antennas to eight, with the same current in each one and the same spacing. How do the light at the centre of the beam and the width of the beam change?",
+          fr: "Un réseau passe de quatre à huit antennes, avec le même courant dans chacune et le même espacement. Comment changent la lumière au centre du faisceau et la largeur du faisceau ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "4 times more light, half the width",
+              fr: "4 fois plus de lumière, largeur divisée par 2",
+            },
+            correct: true,
+          },
+          {
+            text: {
+              en: "2 times more light, half the width",
+              fr: "2 fois plus de lumière, largeur divisée par 2",
+            },
+          },
+          {
+            text: {
+              en: "4 times more light, same width",
+              fr: "4 fois plus de lumière, même largeur",
+            },
+          },
+          {
+            text: {
+              en: "2 times more light, twice the width",
+              fr: "2 fois plus de lumière, largeur doublée",
+            },
+          },
+        ],
+        explanation: {
+          en: "The field at the centre doubles, so the intensity is multiplied by 4. The width goes as $1/N$. In total, 4 times more light over half the width: twice the energy, for twice as many antennas.",
+          fr: "Le champ au centre double, donc l'intensité est multipliée par 4. La largeur varie comme $1/N$. Au total, 4 fois plus de lumière sur une largeur moitié : deux fois plus d'énergie, pour deux fois plus d'antennes.",
+        },
+      },
+      {
+        id: "em-array-5",
+        statement: {
+          en: "Two antennas are a quarter of a wavelength apart, one above the other. The upper one is a quarter of a period late. What does the pair send straight down?",
+          fr: "Deux antennes sont l'une au-dessus de l'autre, à un quart de longueur d'onde. Celle du haut a un quart de période de retard. Qu'envoie la paire vers le bas ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "Nothing: the two waves are opposite",
+              fr: "Rien : les deux ondes sont opposées",
+            },
+            correct: true,
+          },
+          {
+            text: {
+              en: "The maximum: the two waves are in phase",
+              fr: "Le maximum : les deux ondes sont en phase",
+            },
+          },
+          {
+            text: {
+              en: "Twice the light of one antenna",
+              fr: "Deux fois la lumière d'une antenne",
+            },
+          },
+          { text: { en: "As much as upwards", fr: "Autant que vers le haut" } },
+        ],
+        explanation: {
+          en: "Downwards, the wave of the upper antenna has a quarter of a wavelength more to travel, and it left a quarter of a period late: half a turn in total. Upwards, it has a quarter of a wavelength less to travel, which makes up for its delay, and the two waves add up.",
+          fr: "Vers le bas, l'onde de l'antenne du haut a un quart de longueur d'onde de plus à parcourir, et elle est partie un quart de période en retard : un demi-tour au total. Vers le haut, elle a un quart de longueur d'onde de moins à parcourir, ce qui compense son retard, et les deux ondes s'ajoutent.",
+        },
+      },
+    ],
+  },
+  crystal: {
+    entry: [
+      {
+        id: "em-crystal-entry-1",
+        statement: {
+          en: "Which light can reveal the arrangement of atoms a few tenths of a nanometre apart by interference?",
+          fr: "Quelle lumière peut révéler, par interférences, l'arrangement d'atomes séparés de quelques dixièmes de nanomètre ?",
+        },
+        choices: [
+          { text: { en: "X-rays, around 0.1 nm", fr: "Les rayons X, vers 0,1 nm" }, correct: true },
+          { text: { en: "Visible light, around 500 nm", fr: "La lumière visible, vers 500 nm" } },
+          { text: { en: "Microwaves, around 1 cm", fr: "Les micro-ondes, vers 1 cm" } },
+          {
+            text: {
+              en: "Any light, if it is bright enough",
+              fr: "N'importe laquelle, si elle est assez intense",
+            },
+          },
+        ],
+        explanation: {
+          en: "Between two neighbouring atoms, the path difference is at most twice their distance. If the wavelength is a thousand times longer, all the waves are almost in phase in every direction, and nothing stands out.",
+          fr: "Entre deux atomes voisins, la différence de chemin vaut au plus deux fois leur distance. Si la longueur d'onde est mille fois plus grande, toutes les ondes sont presque en phase dans toutes les directions, et rien ne ressort.",
+        },
+      },
+      {
+        id: "em-crystal-entry-2",
+        statement: {
+          en: "Two vectors of the same length $k$ make an angle of 60°. What is the length of their difference?",
+          fr: "Deux vecteurs de même longueur $k$ font un angle de 60°. Quelle est la longueur de leur différence ?",
+        },
+        choices: [
+          { text: { en: "$k$", fr: "$k$" }, correct: true },
+          { text: { en: "$0$", fr: "$0$" } },
+          { text: { en: "$2k$", fr: "$2k$" } },
+          { text: { en: "$k\\sqrt{2}$", fr: "$k\\sqrt{2}$" } },
+        ],
+        explanation: {
+          en: "The two vectors and their difference form an equilateral triangle. In general, the difference has a length $2k\\sin(\\text{angle}/2)$, at most $2k$ when the vectors are opposite.",
+          fr: "Les deux vecteurs et leur différence forment un triangle équilatéral. En général, la différence a pour longueur $2k\\sin(\\text{angle}/2)$, au plus $2k$ quand les vecteurs sont opposés.",
+        },
+      },
+      {
+        id: "em-crystal-entry-3",
+        statement: {
+          en: "In an array of antennas, neighbouring waves are shifted by exactly one full turn in a certain direction. What does that direction receive?",
+          fr: "Dans un réseau d'antennes, les ondes de deux voisines sont décalées d'exactement un tour dans une certaine direction. Que reçoit cette direction ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "As much light as possible: all the waves are in phase",
+              fr: "Le maximum de lumière : toutes les ondes sont en phase",
+            },
+            correct: true,
+          },
+          { text: { en: "Nothing: the waves cancel", fr: "Rien : les ondes s'annulent" } },
+          { text: { en: "The light of one antenna", fr: "La lumière d'une seule antenne" } },
+          {
+            text: {
+              en: "It depends on the number of antennas",
+              fr: "Cela dépend du nombre d'antennes",
+            },
+          },
+        ],
+        explanation: {
+          en: "A full turn changes nothing to a wave: it is the same as no shift at all. The atoms of a crystal follow the same rule.",
+          fr: "Un tour complet ne change rien à une onde : c'est comme s'il n'y avait aucun décalage. Les atomes d'un cristal suivent la même règle.",
+        },
+      },
+    ],
+    trap: {
+      id: "em-crystal-trap",
+      statement: {
+        en: "Two crystals are lit by the same X-rays. In the second one, the atoms are further apart. How do its diffracted beams compare?",
+        fr: "Deux cristaux sont éclairés par les mêmes rayons X. Dans le second, les atomes sont plus éloignés les uns des autres. Comment sont ses faisceaux diffractés ?",
+      },
+      choices: [
+        {
+          text: {
+            en: "At smaller angles from one another",
+            fr: "Séparés par des angles plus petits",
+          },
+          correct: true,
+        },
+        {
+          text: {
+            en: "At larger angles from one another",
+            fr: "Séparés par des angles plus grands",
+          },
+        },
+        {
+          text: {
+            en: "In the same directions, since the light is the same",
+            fr: "Dans les mêmes directions, puisque la lumière est la même",
+          },
+        },
+        { text: { en: "Fewer in number", fr: "Moins nombreux" } },
+      ],
+      explanation: {
+        en: "Atoms further apart need a smaller change of direction to be shifted by a full turn. The beams get closer, and there are more of them. What is large in the crystal is small in the pattern.",
+        fr: "Des atomes plus éloignés demandent un plus petit changement de direction pour être décalés d'un tour complet. Les faisceaux se rapprochent, et ils sont plus nombreux. Ce qui est grand dans le cristal est petit dans le motif.",
+      },
+    },
+    check: {
+      id: "em-crystal-check",
+      statement: {
+        en: "Whatever the crystal and the angle of the light, the direction that prolongs the incoming light always receives as much as possible. Why?",
+        fr: "Quels que soient le cristal et l'angle de la lumière, la direction qui prolonge la lumière incidente reçoit toujours le maximum. Pourquoi ?",
+      },
+      choices: [
+        {
+          text: {
+            en: "The total path is the same for all the atoms",
+            fr: "Le chemin total est le même pour tous les atomes",
+          },
+          correct: true,
+        },
+        {
+          text: {
+            en: "The atoms do not scatter light in this direction",
+            fr: "Les atomes ne renvoient pas de lumière dans cette direction",
+          },
+        },
+        {
+          text: {
+            en: "The rows of atoms act as mirrors",
+            fr: "Les rangées d'atomes agissent comme des miroirs",
+          },
+        },
+        { text: { en: "The crystal is regular", fr: "Le cristal est régulier" } },
+      ],
+      explanation: {
+        en: "What an atom loses because the light reaches it later, it gains on the way out. This does not depend on where the atoms are: a disordered cloud does the same.",
+        fr: "Ce qu'un atome perd parce que la lumière l'atteint plus tard, il le regagne à la sortie. Cela ne dépend pas de la position des atomes : un nuage désordonné fait pareil.",
+      },
+    },
+    exercises: [
+      {
+        id: "em-crystal-1",
+        kind: "numeric",
+        statement: {
+          en: "In a crystal of salt, planes of atoms are $0.282\\ \\text{nm}$ apart. They are lit by X-rays of wavelength $0.154\\ \\text{nm}$. At which angle from these planes, in degrees, is the first reflection?",
+          fr: "Dans un cristal de sel, des plans d'atomes sont séparés de $0{,}282\\ \\text{nm}$. On les éclaire avec des rayons X de longueur d'onde $0{,}154\\ \\text{nm}$. À quel angle de ces plans, en degrés, se trouve la première réflexion ?",
+        },
+        answer: 15.8,
+        tolerance: 0.3,
+        hints: [
+          {
+            en: "Bragg's law, with $m = 1$.",
+            fr: "La loi de Bragg, avec $m = 1$.",
+          },
+        ],
+        explanation: {
+          en: "$\\sin\\theta_B = \\lambda/2a = 0.154/0.564 \\approx 0.273$, hence $\\theta_B \\approx 15.8°$. The light is deflected by twice this angle, about 32°.",
+          fr: "$\\sin\\theta_B = \\lambda/2a = 0{,}154/0{,}564 \\approx 0{,}273$, donc $\\theta_B \\approx 15{,}8°$. La lumière est déviée du double, environ 32°.",
+        },
+      },
+      {
+        id: "em-crystal-2",
+        kind: "numeric",
+        statement: {
+          en: "With X-rays of wavelength $0.154\\ \\text{nm}$, a beam is observed at 40° from the direction of the incoming light. It is a first-order reflection ($m = 1$). How far apart are the planes that reflect it, in nanometres?",
+          fr: "Avec des rayons X de longueur d'onde $0{,}154\\ \\text{nm}$, on observe un faisceau à 40° de la direction de la lumière incidente. C'est une réflexion d'ordre 1 ($m = 1$). Quelle est la distance entre les plans qui le renvoient, en nanomètres ?",
+        },
+        answer: 0.225,
+        tolerance: 0.004,
+        hints: [
+          {
+            en: "The angle with the planes is half of the deflection.",
+            fr: "L'angle avec les plans est la moitié de la déviation.",
+          },
+        ],
+        explanation: {
+          en: "The light is deflected by $2\\theta_B = 40°$, so $\\theta_B = 20°$, and the spacing is $\\lambda/(2\\sin 20°) \\approx 0.225\\ \\text{nm}$. This is how distances between atoms are measured.",
+          fr: "La lumière est déviée de $2\\theta_B = 40°$, donc $\\theta_B = 20°$, et l'espacement vaut $\\lambda/(2\\sin 20°) \\approx 0{,}225\\ \\text{nm}$. C'est ainsi que l'on mesure les distances entre atomes.",
+        },
+      },
+      {
+        id: "em-crystal-3",
+        kind: "numeric",
+        statement: {
+          en: "The cell of a flat square crystal has a side of $0.2\\ \\text{nm}$, with one atom per cell. Above which wavelength, in nanometres, is there no diffracted beam left, however the crystal is turned?",
+          fr: "La maille d'un cristal plan carré a un côté de $0{,}2\\ \\text{nm}$, avec un atome par maille. Au-delà de quelle longueur d'onde, en nanomètres, ne reste-t-il aucun faisceau diffracté, quelle que soit l'orientation du cristal ?",
+        },
+        answer: 0.4,
+        tolerance: 0.005,
+        explanation: {
+          en: "Ewald's circle has a radius $2\\pi/\\lambda$, and goes through the central spot. It cannot reach another one if its diameter is smaller than their distance: $4\\pi/\\lambda < 2\\pi/a$, that is $\\lambda > 2a = 0.4\\ \\text{nm}$.",
+          fr: "Le cercle d'Ewald a pour rayon $2\\pi/\\lambda$, et passe par la tache centrale. Il ne peut pas en atteindre une autre si son diamètre est plus petit que leur distance : $4\\pi/\\lambda < 2\\pi/a$, soit $\\lambda > 2a = 0{,}4\\ \\text{nm}$.",
+        },
+      },
+      {
+        id: "em-crystal-4",
+        statement: {
+          en: "A large crystal, perfectly still, is lit by X-rays of a single wavelength. No diffracted beam is seen. What is the most likely reason?",
+          fr: "Un grand cristal parfaitement immobile est éclairé par des rayons X d'une seule longueur d'onde. On ne voit aucun faisceau diffracté. Quelle est l'explication la plus probable ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "The crystal does not have the right orientation: Ewald's sphere goes through no spot",
+              fr: "Le cristal n'a pas la bonne orientation : la sphère d'Ewald ne passe par aucune tache",
+            },
+            correct: true,
+          },
+          {
+            text: {
+              en: "Its atoms do not scatter X-rays",
+              fr: "Ses atomes ne renvoient pas les rayons X",
+            },
+          },
+          { text: { en: "Its atoms are not in order", fr: "Ses atomes ne sont pas rangés" } },
+          {
+            text: {
+              en: "The light is not bright enough to make them interfere",
+              fr: "La lumière n'est pas assez intense pour les faire interférer",
+            },
+          },
+        ],
+        explanation: {
+          en: "In a large crystal, the spots are almost points, and a sphere seldom goes through one. Turning the crystal is enough to light them one after the other.",
+          fr: "Dans un grand cristal, les taches sont presque des points, et une sphère passe rarement par l'une d'elles. Il suffit de tourner le cristal pour les allumer l'une après l'autre.",
+        },
+      },
+      {
+        id: "em-crystal-5",
+        statement: {
+          en: "A flat square crystal has one atom at the corner of each cell. A second atom, identical, is added in the middle of each cell. Which spot $(m, n)$ of the reciprocal lattice disappears?",
+          fr: "Un cristal plan carré a un atome au coin de chaque maille. On ajoute un second atome, identique, au milieu de chaque maille. Quelle tache $(m, n)$ du réseau réciproque disparaît ?",
+        },
+        choices: [
+          { text: { en: "$(1, 0)$", fr: "$(1, 0)$" }, correct: true },
+          { text: { en: "$(1, 1)$", fr: "$(1, 1)$" } },
+          { text: { en: "$(2, 0)$", fr: "$(2, 0)$" } },
+          {
+            text: {
+              en: "None: adding atoms only adds light",
+              fr: "Aucune : ajouter des atomes ne fait qu'ajouter de la lumière",
+            },
+          },
+        ],
+        explanation: {
+          en: "The added atom is half a cell away along both axes: its wave is shifted by $\\pi(m+n)$. For $(1, 0)$, this is half a turn, and it cancels the wave of the corner. For $(1, 1)$ and $(2, 0)$, it is a full turn, and the light is four times more intense.",
+          fr: "L'atome ajouté est à une demi-maille le long des deux axes : son onde est décalée de $\\pi(m+n)$. Pour $(1, 0)$, c'est un demi-tour, et elle annule celle du coin. Pour $(1, 1)$ et $(2, 0)$, c'est un tour complet, et la lumière est quatre fois plus intense.",
         },
       },
     ],

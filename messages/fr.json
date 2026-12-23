@@ -188,6 +188,16 @@
         "title": "Champ émis par une source",
         "summary": "Un courant qui oscille envoie de la lumière : le champ exact près et loin de lui, et les trois approximations qui le simplifient.",
         "tags": "rayonnement, dipôle, antenne, champ proche, champ lointain, zone de rayonnement, approximation dipolaire"
+      },
+      "array": {
+        "title": "Réseau d'antennes",
+        "summary": "Plusieurs antennes côte à côte : comment leurs ondes forment un faisceau, et comment l'orienter sans rien bouger.",
+        "tags": "antennes, réseau, interférences, faisceau, retard de phase, radar, directivité, 5G"
+      },
+      "crystal": {
+        "title": "Diffraction par un cristal",
+        "summary": "Des atomes bien rangés ne renvoient la lumière que dans quelques directions : le réseau réciproque et le cercle d'Ewald disent lesquelles.",
+        "tags": "cristal, rayons X, loi de Bragg, réseau réciproque, Ewald, facteur de structure, diffraction"
       }
     }
   },
@@ -808,6 +818,85 @@
       "linear": "linéaire",
       "log": "logarithmique",
       "circles": "d'un cercle au suivant : 10 fois plus de lumière"
+    },
+    "array": {
+      "pointCanvas": "Le champ devant une rangée de {count} antennes, et un point en x = {x}, z = {z}, en longueurs d'onde. Le point se déplace en le faisant glisser.",
+      "canvas": "Le champ devant une rangée de {count} antennes espacées de {spacing} longueur d'onde, chacune en retard de {phase}° sur la précédente.",
+      "count": "antennes",
+      "spacing": "espacement",
+      "phase": "retard entre voisines",
+      "drag": "Faites glisser le cercle sur la carte pour choisir le point.",
+      "atPoint": "au point choisi",
+      "together": "lumière reçue, comparée à des ondes en phase",
+      "each": "une flèche par antenne",
+      "sum": "champ total",
+      "beams": "direction des faisceaux",
+      "none": "aucune",
+      "width": "largeur du faisceau, à mi-hauteur",
+      "gain": "lumière au centre, comparée à une seule antenne",
+      "challenge": {
+        "title": "Défi : viser",
+        "name": "espacement {spacing} λ, retard {phase}°",
+        "aim": {
+          "intro": "Huit antennes espacées de λ/2. Réglez le retard pour envoyer le faisceau à 30° de l'axe z, vers le haut.",
+          "hint": "il faut d sin θ = φλ/2π"
+        },
+        "second": {
+          "intro": "Six antennes en phase. Trouvez l'espacement qui crée un second faisceau à 45°, en plus de celui qui part tout droit.",
+          "hint": "dans cette direction, deux antennes voisines doivent avoir exactement une longueur d'onde de décalage"
+        },
+        "up": {
+          "intro": "Deux antennes seulement. Trouvez un espacement et un retard qui envoient le maximum de lumière vers le haut (+90°), et rien du tout vers le bas (−90°). Cette fois, prédisez sans la figure.",
+          "hint": "vers le haut, le retard doit compenser le trajet entre les deux antennes ; vers le bas, les deux décalages s'ajoutent et doivent faire un demi-tour"
+        },
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "Un quart de longueur d'onde et un quart de tour : vers le haut, ils se compensent ; vers le bas, ils font un demi-tour. Deux antennes suffisent à choisir un côté."
+      },
+      "plane": "position du plan",
+      "against": "En fonction de :",
+      "polar": "direction (polaire, en lumière)",
+      "far": "très loin",
+      "onPlane": "sur le plan, à z = {z} λ",
+      "lobe": "lobe principal",
+      "angleAxis": "θ (degrés)",
+      "amplitude": "amplitude (une antenne = 1)"
+    },
+    "crystal": {
+      "canvas": "La lumière renvoyée par un cristal de {side} atomes de côté, éclairé dans la direction {incidence}° et observé dans la direction {direction}°.",
+      "ewaldCanvas": "Les taches du réseau réciproque et le cercle des directions possibles. La lumière arrive à {incidence}° et on regarde à {direction}°. Le bout de k_d et le centre du cercle se déplacent en les faisant glisser.",
+      "reciprocal": "Espace réciproque, en unités de 2π/a",
+      "drag": "Faites glisser le bout de la flèche verte, ou le point d'où partent les deux flèches.",
+      "direction": "direction observée",
+      "incidence": "lumière incidente",
+      "spacing": "côté de la maille",
+      "side": "atomes de côté",
+      "received": "lumière reçue, comparée à des ondes en phase",
+      "atoms": "nombre d'atomes",
+      "each": "une flèche par atome, une couleur par rangée",
+      "sum": "champ total",
+      "cell": "Maille :",
+      "simple": "simple",
+      "centred": "centrée",
+      "challenge": {
+        "title": "Défi : allumer une tache",
+        "spot": {
+          "intro": "Le côté de la maille vaut 1,2 λ. Allumez la tache entourée en rouge : tournez la lumière incidente jusqu'à ce que le cercle passe dessus, puis amenez-y la flèche verte.",
+          "name": "lumière à {incidence}°, observée à {direction}°",
+          "hint": "la flèche verte doit finir au centre du cercle rouge"
+        },
+        "none": {
+          "intro": "Quelle est la plus grande maille pour laquelle il ne reste que le faisceau transmis, quelle que soit la direction de la lumière incidente ?",
+          "name": "maille de {spacing} λ",
+          "hint": "tournez la lumière incidente : le bord du cercle le plus éloigné du centre des taches ne doit jamais en atteindre une autre"
+        },
+        "mirror": {
+          "intro": "La maille vaut exactement λ. On veut que les rangées horizontales renvoient la lumière comme un miroir : elle arrive à l'angle θi et repart à −θi. Quel est le plus petit angle, à part 0, pour lequel cela marche ? Prédisez-le sans la figure.",
+          "name": "lumière à {incidence}°",
+          "hint": "2 a sin θ = λ"
+        },
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "25°, puis λ/2, puis 30°. Les trois réponses viennent de la même règle : le cercle doit passer par une tache."
+      }
     }
   }
 }

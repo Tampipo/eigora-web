@@ -6,6 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 import type {
+  ArrayPlaneRequest,
+  ArrayPlaneResponse,
+  ArrayRequest,
+  ArrayResponse,
+  ArrayWavesRequest,
+  CrystalRequest,
+  CrystalResponse,
+  CrystalWavesRequest,
   HTTPValidationError,
   LoopRequest,
   LoopResponse,
@@ -15,6 +23,9 @@ import type {
   PropagationResponse,
   RadiationRequest,
   RadiationResponse,
+  SeparateWavesResponse,
+  StructureRequest,
+  StructureResponse,
   WavesRequest,
   WavesResponse
 } from '.././schemas';
@@ -252,6 +263,277 @@ export const loopV1EmLoopPost = async (loopRequest: LoopRequest, options?: Reque
     headers: { 'Content-Type': 'application/json', ...options?.headers },
     body: JSON.stringify(
       loopRequest,)
+  }
+);}
+
+
+/**
+ * The wave of a row of antennas around them, and the light it sends far away.
+ * @summary Array
+ */
+export type arrayV1EmArrayPostResponse200 = {
+  data: ArrayResponse
+  status: 200
+}
+
+export type arrayV1EmArrayPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type arrayV1EmArrayPostResponseSuccess = (arrayV1EmArrayPostResponse200) & {
+  headers: Headers;
+};
+export type arrayV1EmArrayPostResponseError = (arrayV1EmArrayPostResponse422) & {
+  headers: Headers;
+};
+
+export type arrayV1EmArrayPostResponse = (arrayV1EmArrayPostResponseSuccess | arrayV1EmArrayPostResponseError)
+
+export const getArrayV1EmArrayPostUrl = () => {
+
+
+  
+
+  return `/v1/em/array`
+}
+
+export const arrayV1EmArrayPost = async (arrayRequest: ArrayRequest, options?: RequestInit): Promise<arrayV1EmArrayPostResponse> => {
+  
+  return customFetch<arrayV1EmArrayPostResponse>(getArrayV1EmArrayPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      arrayRequest,)
+  }
+);}
+
+
+/**
+ * The wave of each antenna at one point: their sum is the field there.
+ * @summary Array Waves
+ */
+export type arrayWavesV1EmArrayWavesPostResponse200 = {
+  data: SeparateWavesResponse
+  status: 200
+}
+
+export type arrayWavesV1EmArrayWavesPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type arrayWavesV1EmArrayWavesPostResponseSuccess = (arrayWavesV1EmArrayWavesPostResponse200) & {
+  headers: Headers;
+};
+export type arrayWavesV1EmArrayWavesPostResponseError = (arrayWavesV1EmArrayWavesPostResponse422) & {
+  headers: Headers;
+};
+
+export type arrayWavesV1EmArrayWavesPostResponse = (arrayWavesV1EmArrayWavesPostResponseSuccess | arrayWavesV1EmArrayWavesPostResponseError)
+
+export const getArrayWavesV1EmArrayWavesPostUrl = () => {
+
+
+  
+
+  return `/v1/em/array/waves`
+}
+
+export const arrayWavesV1EmArrayWavesPost = async (arrayWavesRequest: ArrayWavesRequest, options?: RequestInit): Promise<arrayWavesV1EmArrayWavesPostResponse> => {
+  
+  return customFetch<arrayWavesV1EmArrayWavesPostResponse>(getArrayWavesV1EmArrayWavesPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      arrayWavesRequest,)
+  }
+);}
+
+
+/**
+ * The field on a plane, next to which the far pattern can be drawn.
+
+A map only shows the directions close to the axis on a distant plane: this one
+goes as far sideways as needed.
+ * @summary Array Plane
+ */
+export type arrayPlaneV1EmArrayPlanePostResponse200 = {
+  data: ArrayPlaneResponse
+  status: 200
+}
+
+export type arrayPlaneV1EmArrayPlanePostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type arrayPlaneV1EmArrayPlanePostResponseSuccess = (arrayPlaneV1EmArrayPlanePostResponse200) & {
+  headers: Headers;
+};
+export type arrayPlaneV1EmArrayPlanePostResponseError = (arrayPlaneV1EmArrayPlanePostResponse422) & {
+  headers: Headers;
+};
+
+export type arrayPlaneV1EmArrayPlanePostResponse = (arrayPlaneV1EmArrayPlanePostResponseSuccess | arrayPlaneV1EmArrayPlanePostResponseError)
+
+export const getArrayPlaneV1EmArrayPlanePostUrl = () => {
+
+
+  
+
+  return `/v1/em/array/plane`
+}
+
+export const arrayPlaneV1EmArrayPlanePost = async (arrayPlaneRequest: ArrayPlaneRequest, options?: RequestInit): Promise<arrayPlaneV1EmArrayPlanePostResponse> => {
+  
+  return customFetch<arrayPlaneV1EmArrayPlanePostResponse>(getArrayPlaneV1EmArrayPlanePostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      arrayPlaneRequest,)
+  }
+);}
+
+
+/**
+ * The light that a small crystal scatters around it, without the incoming wave.
+
+Single scattering: the atoms do not feel each other.
+ * @summary Crystal
+ */
+export type crystalV1EmCrystalPostResponse200 = {
+  data: CrystalResponse
+  status: 200
+}
+
+export type crystalV1EmCrystalPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type crystalV1EmCrystalPostResponseSuccess = (crystalV1EmCrystalPostResponse200) & {
+  headers: Headers;
+};
+export type crystalV1EmCrystalPostResponseError = (crystalV1EmCrystalPostResponse422) & {
+  headers: Headers;
+};
+
+export type crystalV1EmCrystalPostResponse = (crystalV1EmCrystalPostResponseSuccess | crystalV1EmCrystalPostResponseError)
+
+export const getCrystalV1EmCrystalPostUrl = () => {
+
+
+  
+
+  return `/v1/em/crystal`
+}
+
+export const crystalV1EmCrystalPost = async (crystalRequest: CrystalRequest, options?: RequestInit): Promise<crystalV1EmCrystalPostResponse> => {
+  
+  return customFetch<crystalV1EmCrystalPostResponse>(getCrystalV1EmCrystalPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      crystalRequest,)
+  }
+);}
+
+
+/**
+ * The wave of each atom far away in one direction, |E| = 1 for each.
+ * @summary Crystal Waves
+ */
+export type crystalWavesV1EmCrystalWavesPostResponse200 = {
+  data: SeparateWavesResponse
+  status: 200
+}
+
+export type crystalWavesV1EmCrystalWavesPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type crystalWavesV1EmCrystalWavesPostResponseSuccess = (crystalWavesV1EmCrystalWavesPostResponse200) & {
+  headers: Headers;
+};
+export type crystalWavesV1EmCrystalWavesPostResponseError = (crystalWavesV1EmCrystalWavesPostResponse422) & {
+  headers: Headers;
+};
+
+export type crystalWavesV1EmCrystalWavesPostResponse = (crystalWavesV1EmCrystalWavesPostResponseSuccess | crystalWavesV1EmCrystalWavesPostResponseError)
+
+export const getCrystalWavesV1EmCrystalWavesPostUrl = () => {
+
+
+  
+
+  return `/v1/em/crystal/waves`
+}
+
+export const crystalWavesV1EmCrystalWavesPost = async (crystalWavesRequest: CrystalWavesRequest, options?: RequestInit): Promise<crystalWavesV1EmCrystalWavesPostResponse> => {
+  
+  return customFetch<crystalWavesV1EmCrystalWavesPostResponse>(getCrystalWavesV1EmCrystalWavesPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      crystalWavesRequest,)
+  }
+);}
+
+
+/**
+ * Light received for every q, once for all wavelengths and directions.
+
+In units of 2 pi / a, it only depends on how the atoms are arranged.
+ * @summary Crystal Structure
+ */
+export type crystalStructureV1EmCrystalStructurePostResponse200 = {
+  data: StructureResponse
+  status: 200
+}
+
+export type crystalStructureV1EmCrystalStructurePostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type crystalStructureV1EmCrystalStructurePostResponseSuccess = (crystalStructureV1EmCrystalStructurePostResponse200) & {
+  headers: Headers;
+};
+export type crystalStructureV1EmCrystalStructurePostResponseError = (crystalStructureV1EmCrystalStructurePostResponse422) & {
+  headers: Headers;
+};
+
+export type crystalStructureV1EmCrystalStructurePostResponse = (crystalStructureV1EmCrystalStructurePostResponseSuccess | crystalStructureV1EmCrystalStructurePostResponseError)
+
+export const getCrystalStructureV1EmCrystalStructurePostUrl = () => {
+
+
+  
+
+  return `/v1/em/crystal/structure`
+}
+
+export const crystalStructureV1EmCrystalStructurePost = async (structureRequest: StructureRequest, options?: RequestInit): Promise<crystalStructureV1EmCrystalStructurePostResponse> => {
+  
+  return customFetch<crystalStructureV1EmCrystalStructurePostResponse>(getCrystalStructureV1EmCrystalStructurePostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      structureRequest,)
   }
 );}
 

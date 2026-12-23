@@ -6,6 +6,12 @@
  * OpenAPI spec version: 0.2.2
  */
 
+export * from './arrayPatternSchema';
+export * from './arrayPlaneRequest';
+export * from './arrayPlaneResponse';
+export * from './arrayRequest';
+export * from './arrayResponse';
+export * from './arrayWavesRequest';
 export * from './barrierParams';
 export * from './coexistenceRequest';
 export * from './coexistenceResponse';
@@ -15,6 +21,9 @@ export * from './complexMatrixSchemaIm';
 export * from './complexSchema';
 export * from './complexVectorSchema';
 export * from './complexVectorSchemaIm';
+export * from './crystalRequest';
+export * from './crystalResponse';
+export * from './crystalWavesRequest';
 export * from './discreteEvolutionRequest';
 export * from './discreteEvolutionRequestReference';
 export * from './discreteEvolutionResponse';
@@ -57,6 +66,7 @@ export * from './outcomeSchema';
 export * from './outcomeSchemaCount';
 export * from './outcomeSchemaState';
 export * from './patternSchema';
+export * from './pointSchema';
 export * from './polarisationRequest';
 export * from './polarisationResponse';
 export * from './potentialSchema';
@@ -74,12 +84,15 @@ export * from './radiationRequest';
 export * from './radiationResponse';
 export * from './separableStateRequest';
 export * from './separableStateResponse';
+export * from './separateWavesResponse';
 export * from './singleAtomStateRequest';
 export * from './singleAtomStateResponse';
 export * from './singleAtomStateResponseNegative';
 export * from './singleAtomStateResponsePositive';
 export * from './stageSchema';
 export * from './stepParams';
+export * from './structureRequest';
+export * from './structureResponse';
 export * from './systemSchema';
 export * from './systemType';
 export * from './temperatureRange';

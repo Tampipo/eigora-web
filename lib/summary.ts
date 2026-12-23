@@ -38,6 +38,8 @@ export const SUMMARY_PICKS: Record<ModuleId, string[]> = {
   "em/maxwell": ["\\oint \\vec E", "\\vec E = -\\frac{\\partial \\vec A}"],
   "em/radiation": ["\\vec A(\\vec r) =", "\\frac{I(\\theta)}"],
   "em/diffraction": ["I(\\theta) =", "z \\gg"],
+  "em/array": ["\\frac{I(\\theta)}", "\\sin\\theta_0"],
+  "em/crystal": ["\\vec k_d - \\vec k_i", "2a\\sin"],
 };
 
 function displayEquations(source: string): string[] {

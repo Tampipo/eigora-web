@@ -66,6 +66,9 @@ export const REQUIRES: Record<ModuleId, ModuleId[]> = {
   "em/radiation": ["em/maxwell", "em/approximations"],
   // The far pattern is where the plane waves of the slits come apart.
   "em/diffraction": ["em/propagation"],
+  "em/array": ["em/radiation"],
+  // Atoms are antennas whose delays are set by the light that reaches them.
+  "em/crystal": ["em/array"],
 };
 
 export function chapterOf(id: ModuleId): Chapter {
@@ -215,7 +218,7 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
         en: "Fourier transform of a rectangular function",
       },
     ],
-    next: null,
+    next: "em/array",
   },
   "em/diffraction": {
     background: [
@@ -226,6 +229,28 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
       {
         fr: "Transformée de Fourier d'une porte",
         en: "Fourier transform of a rectangular function",
+      },
+    ],
+    next: "em/crystal",
+  },
+  "em/array": {
+    background: [
+      {
+        fr: "Interférences de deux ondes : différence de marche et phase",
+        en: "Interference of two waves: path difference and phase",
+      },
+      {
+        fr: "Somme d'une suite géométrique",
+        en: "Sum of a geometric series",
+      },
+    ],
+    next: "em/crystal",
+  },
+  "em/crystal": {
+    background: [
+      {
+        fr: "Produit scalaire, différence de deux vecteurs",
+        en: "Dot product, difference of two vectors",
       },
     ],
     next: null,

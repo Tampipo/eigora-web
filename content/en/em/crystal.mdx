@@ -1,0 +1,149 @@
+## Diffraction by a crystal
+
+<Prerequisites chapter="em" module="crystal" />
+
+<Quiz module="crystal" part="entry" />
+
+<Quiz module="crystal" part="trap" />
+
+In a crystal, atoms are arranged regularly, a few tenths of a nanometre from one another. Lit by X-rays, whose wavelength is about the same, it scatters light in a few directions only. Measuring these directions tells where the atoms are.
+
+### An array of antennas, lit from outside
+
+The incoming light makes the electrons of the atoms oscillate. Each atom then sends a small wave, of the same wavelength $\lambda$: it is an antenna. Its delay is not chosen. It depends on when the incoming light reaches it.
+
+We draw a flat crystal: a square of $N\times N$ atoms. Two neighbours are a distance $a$ apart, the **side of the cell**. The light arrives in the direction $\theta_i$, and we look at what is scattered very far away in the direction $\theta_d$. Both angles are measured from the horizontal $z$ axis, and positive upwards.
+
+<LitCrystal
+  caption={
+    <>
+      The map only shows the light scattered by the atoms, the red dots. The
+      orange arrow is the incoming light, the green arrow is the observed
+      direction: turn it on the map. Below, one arrow per atom, for the wave it
+      sends in that direction.
+    </>
+  }
+/>
+
+- **In most directions**, the arrows curl up and the total field is weak.
+- **At $\theta_d = \theta_i$**, they are always aligned. An atom that the light reaches later is also closer to the observer, and the two effects cancel exactly. This is the **transmitted beam**.
+- **Set $\theta_i = -25°$, then $\theta_d = 25°$.** The arrows line up again. The light is sent back as if the horizontal rows of atoms were mirrors. But this mirror is demanding: with $-15°$ and $15°$, it sends almost nothing back.
+- **Add atoms.** The beams become narrower and the directions in between darker.
+
+<Quiz module="crystal" part="check" />
+
+### The condition for all the atoms to be in phase
+
+We write $k = 2\pi/\lambda$. The incoming wave has the wave vector $\vec k_i$, and the observed wave $\vec k_d$. Both vectors have the same length $k$, because the wavelength does not change. Between one atom and another, placed at $\vec R$ from the first, the phase difference is $\vec q\cdot\vec R$, with
+
+$$
+\vec q = \vec k_d - \vec k_i
+$$
+
+The waves are in phase if this product is a multiple of $2\pi$ for every pair of atoms. In our crystal, $\vec R$ is made of a whole number of steps $a$ along $x$ and along $z$. So $\vec q$ must be one of the vectors
+
+$$
+\vec G = \frac{2\pi}{a}\,(m\,\vec e_x + n\,\vec e_z), \qquad m, n = 0, \pm 1, \pm 2, \dots
+$$
+
+where $\vec e_x$ and $\vec e_z$ are the unit vectors of the two axes. These vectors $\vec G$ form a lattice of points too, the **reciprocal lattice**. The larger the cell, the closer these points. The condition is simply:
+
+$$
+\vec k_d - \vec k_i = \vec G
+$$
+
+### Ewald's circle
+
+This condition can be read on a drawing. We draw $\vec k_i$ so that it ends on the point $\vec G = 0$ of the reciprocal lattice. We draw $\vec k_d$ from the same starting point. As its length is $k$, its tip is always on a circle. There is a beam each time this circle goes through a point of the reciprocal lattice.
+
+<EwaldCrystal
+  caption={
+    <>
+      On the left, reciprocal space: the spots are the values of q for which the
+      crystal scatters light. In orange, the incoming light; in green, the
+      observed direction; dashed, their difference q. The circle shines where it
+      meets a spot. On the right, the light scattered by the same crystal, in the
+      same directions.
+    </>
+  }
+/>
+
+- **Drag the tip of the green arrow** around the circle. When it reaches a spot, the arrows below line up, and the green arrow on the map falls on a beam.
+- **Drag the centre of the circle.** The incoming light turns, and the circle swings around the point $\vec G = 0$. It catches new spots and loses others. This is why the crystal is rotated during a measurement.
+- **Increase $a$.** The drawing is in units of $2\pi/a$: the spots do not move, but the circle, of radius $a/\lambda$, grows. It meets more spots.
+- **Change $N$.** A small crystal has wide spots, and the circle touches them even when it passes beside them. In a real crystal, thousands of atoms wide, they are almost points.
+- **Add an atom at the centre of each cell.** Half of the spots disappear, those where $m + n$ is odd. There, the central atom is in opposite phase with those at the corners.
+
+<CrystalChallenge />
+
+### Bragg's law
+
+Take the spot $\vec G = (2\pi/a)\,m\,\vec e_x$. It belongs to the horizontal rows, a distance $a$ apart. If the light makes an angle $\theta_B$ with these rows and leaves at the same angle, as on a mirror, then $|\vec q| = 2k\sin\theta_B$, and the condition becomes
+
+$$
+2a\sin\theta_B = m\lambda
+$$
+
+This is **Bragg's law**. For $a = 1.2\,\lambda$ and $m = 1$, it gives $24.6°$: this is the angle tried on the first figure. The same law holds for any other family of parallel rows, with their own spacing instead of $a$.
+
+As $\sin\theta_B \le 1$, we need $\lambda \le 2a$. Visible light, a thousand times longer than the distance between atoms, just goes through. X-rays are needed.
+
+### What the spots say about the crystal
+
+| What is measured | What it tells |
+|---|---|
+| the position of the spots | the shape and size of the cell |
+| their intensity | what a cell contains, and where |
+| their width | the size of the crystal |
+
+<Theory title="Where the phase difference comes from">
+
+The incoming wave $e^{i\vec k_i\cdot\vec r}$ reaches the atom at $\vec R$ with a phase $\vec k_i\cdot\vec R$ compared with the one at the origin. The wave it sends in the direction of $\vec k_d$ has a shorter way to go. It gains a lead $\vec k_d\cdot\vec R$, which is a phase $-\vec k_d\cdot\vec R$. Adding the two:
+
+$$
+(\vec k_i - \vec k_d)\cdot\vec R = -\vec q\cdot\vec R
+$$
+
+The field received is therefore proportional to
+
+$$
+S(\vec q) = \sum_j e^{-i\vec q\cdot\vec R_j}
+$$
+
+where $\vec R_j$ is the position of atom number $j$. This is the Fourier transform of the positions of the atoms. The picture on the left is $|S(\vec q)|^2$.
+
+</Theory>
+
+<Theory title="Several atoms per cell">
+
+Let us locate each atom by the position $\vec R$ of its cell and by its position $\vec u$ inside the cell. The exponential splits into a product, and so does the sum:
+
+$$
+S(\vec q) = \left[\sum_{\text{cells}} e^{-i\vec q\cdot\vec R}\right] \times \left[\sum_{\text{in the cell}} f\, e^{-i\vec q\cdot\vec u}\right]
+$$
+
+$f$ says how much light each kind of atom scatters. The first factor places the spots, the second sets their intensity: it is the **structure factor**. For two identical atoms, one at the corner and one at the centre, it is $f\,(1 + e^{-i\pi(m+n)})$ on the spot $(m, n)$: $2f$ if $m+n$ is even, zero otherwise.
+
+</Theory>
+
+<Theory title="In three dimensions">
+
+A real crystal is stacked in all three directions, and so is its reciprocal lattice. The circle becomes a sphere, **Ewald's sphere**. A sphere seldom goes through points: a crystal that does not move, lit in some direction, may well scatter nothing. There are three ways out. The crystal is rotated, or several wavelengths are used at once, or the crystal is ground into a powder so that grains face every way.
+
+</Theory>
+
+<Quiz module="crystal" part="exercises" />
+
+<Pitfall>
+
+Believing that rows of atoms are real mirrors. A mirror reflects light at any angle. Here, a single row would roughly do so, but the waves of all the rows must also be in phase with one another, which only happens at certain angles.
+
+This page also assumes that each atom only receives the incoming light, and not the light of the other atoms. This is right for X-rays in a small crystal, because each atom scatters very little of them.
+
+</Pitfall>
+
+<Bridge chapter="em" module="crystal">
+
+The picture on the left is a Fourier transform that light computes by itself. With visible light and a lens, it can be seen directly, and even altered: this is the subject of Fourier optics.
+
+</Bridge>

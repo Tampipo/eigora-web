@@ -38,7 +38,7 @@ interface Overlay {
   openings?: [number, number][];
   /** For each z, width of the spot, drawn as a dashed outline. */
   spot?: (number | null)[];
-  /** A screen, with the light it receives, 1 being its brightest point. */
+  /** A screen, with the light it receives, 1 being its brightest point. Not drawn off the map. */
   screen?: { z: number; light: number[] };
   /** A point the reader looks at. */
   probe?: { x: number; z: number };
@@ -48,6 +48,8 @@ interface Overlay {
   loop?: LoopRequest;
   /** Length of a wire along x at the origin, drawn as a dot when it is 0. */
   wire?: number;
+  /** Small sources, drawn as dots: antennas, or atoms. */
+  sources?: { x: number; z: number }[];
 }
 
 export interface Direction {
@@ -55,6 +57,9 @@ export interface Direction {
   color: string;
   /** Name of the angle, written next to it. */
   label?: string;
+  /** Where the arrow starts and ends, from the origin. A start below 0 is a wave arriving. */
+  from?: number;
+  to?: number;
 }
 
 export interface WaveMapProps extends Overlay {
@@ -68,6 +73,10 @@ export interface WaveMapProps extends Overlay {
   full?: number;
   /** Called with the phase of each picture, from 0 to 1. Must be stable. */
   onFrame?: (phase: number) => void;
+  /** As high as it is wide, for a map that goes as far on every side. */
+  square?: boolean;
+  /** What the map shows at first. */
+  start?: View;
 }
 
 /** Time shown for one oscillation of the wave. */
@@ -163,7 +172,7 @@ export function Toggle({
 /** The map alone, with its play button and the choice of what it shows. */
 export function WaveMap(props: WaveMapProps) {
   const t = useTranslations("sims");
-  const [view, setView] = useState<View>("wave");
+  const [view, setView] = useState<View>(props.start ?? "wave");
   const [playing, setPlaying] = useState(true);
 
   // Readers who ask for less motion start on a still wave.
@@ -179,7 +188,7 @@ export function WaveMap(props: WaveMapProps) {
             {t(`wave.${v}`)}
           </Toggle>
         ))}
-        {view === "wave" && (
+        {(view === "wave" || props.onFrame) && (
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
@@ -189,7 +198,7 @@ export function WaveMap(props: WaveMapProps) {
           </button>
         )}
       </div>
-      <div className="relative aspect-[8/5]">
+      <div className={cn("relative", props.square ? "aspect-square" : "aspect-[8/5]")}>
         {props.data ? (
           <WaveCanvas {...props} data={props.data} view={view} playing={playing} />
         ) : (
@@ -229,7 +238,7 @@ const WAVE_COLOURS = palette((s) => {
   const v = 2 * s - 1;
   return mix(DARK, v > 0 ? BLUE : ORANGE, Math.abs(v) ** 0.55);
 });
-const LIGHT_COLOURS = palette((s) => {
+export const LIGHT_COLOURS = palette((s) => {
   const v = s ** 0.8;
   return v < 0.6 ? mix(DARK, BLUE, v / 0.6) : mix(BLUE, WHITE, (v - 0.6) / 0.4);
 });
@@ -247,7 +256,7 @@ function WaveCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phase = useRef(0);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const { openings, spot, screen, probe, directions, loop, wire } = overlay;
+  const { openings, spot, screen, probe, directions, loop, wire, sources } = overlay;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -275,7 +284,8 @@ function WaveCanvas({
     return { re, im, canvas, image, pixels: new Uint32Array(image.data.buffer) };
   }, [data]);
 
-  const moving = playing && view === "wave";
+  // The light does not change with time, but what follows the clock does.
+  const moving = playing && (view === "wave" || onFrame !== undefined);
 
   useEffect(() => {
     if (size.w === 0) return;
@@ -292,6 +302,7 @@ function WaveCanvas({
         directions,
         loop,
         wire,
+        sources,
       });
       onFrame?.(phase.current);
       if (moving) raf = requestAnimationFrame(frame);
@@ -313,17 +324,18 @@ function WaveCanvas({
     directions,
     loop,
     wire,
+    sources,
   ]);
 
   const drag = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!onPoint) return;
     if (e.type === "pointerdown") e.currentTarget.setPointerCapture(e.pointerId);
     else if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    const { left, top, scale, half, depth } = frameOf(size, data, screen !== undefined);
+    const { left, top, scale, half, start, end } = frameOf(size, data, screen !== undefined);
     const box = e.currentTarget.getBoundingClientRect();
     onPoint({
       x: Math.min(half, Math.max(-half, half - (e.clientY - box.top - top) / scale)),
-      z: Math.min(depth, Math.max(0, (e.clientX - box.left - left) / scale)),
+      z: Math.min(end, Math.max(start, start + (e.clientX - box.left - left) / scale)),
     });
   };
 
@@ -336,7 +348,7 @@ function WaveCanvas({
       onPointerMove={drag}
       className={cn(
         "absolute inset-0 h-full w-full",
-        onPoint && (probe || loop ? "cursor-move touch-none" : "cursor-ew-resize touch-pan-y"),
+        onPoint && (screen ? "cursor-ew-resize touch-pan-y" : "cursor-move touch-none"),
       )}
     />
   );
@@ -394,10 +406,13 @@ function paintMap(
 function frameOf({ w, h }: { w: number; h: number }, data: WaveData, profile: boolean) {
   const [left, top, bottom] = [40, 12, 34];
   const half = data.x[data.x.length - 1];
-  const depth = data.z[data.z.length - 1];
+  // The first sample may be just behind the plate, which is at 0.
+  const start = Math.min(0, data.z[0]);
+  const end = data.z[data.z.length - 1];
+  const depth = end - start;
   const right = profile ? 70 : 12;
   const scale = Math.min((h - top - bottom) / (2 * half), (w - left - right) / depth);
-  return { left, top, scale, half, depth, width: depth * scale, height: 2 * half * scale };
+  return { left, top, scale, half, start, end, width: depth * scale, height: 2 * half * scale };
 }
 
 function draw(
@@ -405,7 +420,7 @@ function draw(
   size: { w: number; h: number },
   map: HTMLCanvasElement,
   data: WaveData,
-  { openings, spot, screen, probe, directions, loop, wire }: Overlay,
+  { openings, spot, screen, probe, directions, loop, wire, sources }: Overlay,
 ) {
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx) return;
@@ -418,8 +433,12 @@ function draw(
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, size.w, size.h);
 
-  const { left, top, scale, half, depth, width, height } = frameOf(size, data, screen !== undefined);
-  const toX = (z: number) => left + z * scale;
+  const { left, top, scale, half, start, end, width, height } = frameOf(
+    size,
+    data,
+    screen !== undefined,
+  );
+  const toX = (z: number) => left + (z - start) * scale;
   const toY = (x: number) => top + (half - x) * scale;
 
   ctx.imageSmoothingEnabled = true;
@@ -469,21 +488,36 @@ function draw(
 
   if (loop) drawLoop(ctx, toX(loop.z), toY(loop.x), loop.width * scale, loop.height * scale);
 
-  if (directions) drawDirections(ctx, directions, { x: left, y: toY(0), length: 3 * scale });
+  if (sources) {
+    const dots = new Path2D();
+    const radius = Math.min(4, Math.max(1.6, 0.16 * scale));
+    for (const { x, z } of sources) {
+      dots.moveTo(toX(z) + radius, toY(x));
+      dots.arc(toX(z), toY(x), radius, 0, 2 * Math.PI);
+    }
+    strokeOver(ctx, dots, COLORS.accent, 2);
+    ctx.fillStyle = COLORS.accent;
+    ctx.fill(dots);
+  }
 
-  if (screen) drawScreen(ctx, size, { left, top, width, height, at: toX(screen.z) }, screen.light);
+  if (directions) drawDirections(ctx, directions, { x: toX(0), y: toY(0), scale });
+
+  if (screen && screen.z <= end) drawScreen(ctx, size, { left, top, width, height, at: toX(screen.z) }, screen.light);
 
   ctx.fillStyle = COLORS.muted;
   // Canvas fonts do not read CSS variables: resolve the site's mono font here.
   const mono = getComputedStyle(canvas).getPropertyValue("--font-geist-mono") || "monospace";
   ctx.font = `10px ${mono}, monospace`;
   ctx.textAlign = "center";
-  const step = depth > 12 ? 5 : 2;
-  for (let z = 0; z <= depth; z += step) ctx.fillText(String(z), toX(z), top + height + 18);
+  const step = end > 12 ? 5 : 2;
+  const mark = (v: number) => String(v).replace("-", "−");
+  for (let z = step * Math.ceil(start / step); z <= end; z += step) {
+    ctx.fillText(mark(z), toX(z), top + height + 18);
+  }
   ctx.fillText("z / λ", left + width / 2, top + height + 31);
   ctx.textAlign = "right";
   for (let x = -step * Math.floor(half / step); x <= half; x += step) {
-    ctx.fillText(String(x).replace("-", "−"), left - 9, toY(x) + 3);
+    ctx.fillText(mark(x), left - 9, toY(x) + 3);
   }
   ctx.save();
   ctx.translate(10, top + height / 2);
@@ -531,25 +565,28 @@ function drawLoop(ctx: CanvasRenderingContext2D, x: number, y: number, w: number
   strokeOver(ctx, path, COLORS.reference, 2);
 }
 
-/** Arrows from the middle of the left side, and their angle with the z axis. */
+/** Arrows from the origin, unless they say otherwise, and their angle with the z axis. */
 function drawDirections(
   ctx: CanvasRenderingContext2D,
   directions: Direction[],
-  { x, y, length }: { x: number; y: number; length: number },
+  { x, y, scale }: { x: number; y: number; scale: number },
 ) {
   ctx.save();
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  const zAxis = new Path2D();
-  zAxis.moveTo(x, y);
-  zAxis.lineTo(x + 1.15 * length, y);
-  strokeOver(ctx, zAxis, COLORS.reference, 1);
+  if (directions.some(({ from }) => from === undefined)) {
+    const zAxis = new Path2D();
+    zAxis.moveTo(x, y);
+    zAxis.lineTo(x + 1.15 * 3 * scale, y);
+    strokeOver(ctx, zAxis, COLORS.reference, 1);
+  }
 
-  for (const { angle, color, label } of directions) {
+  for (const { angle, color, label, from = 0, to = 3 } of directions) {
+    const length = 3 * scale;
     const at = (r: number, a: number) => [x + r * Math.cos(a), y - r * Math.sin(a)] as const;
-    const tip = at(length, angle);
+    const tip = at(to * scale, angle);
     const arrow = new Path2D();
-    arrow.moveTo(x, y);
+    arrow.moveTo(...at(from * scale, angle));
     arrow.lineTo(...tip);
     for (const side of [2.65, -2.65]) {
       arrow.moveTo(...tip);

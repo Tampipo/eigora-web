@@ -14,7 +14,8 @@ import { PlotLegend } from "./PlotLegend";
 // that the height of the arrow is the field at that instant.
 
 export interface Phasor {
-  name: ReactNode;
+  /** Not needed in a chain. */
+  name?: ReactNode;
   re: number;
   im: number;
   /** Drawn wide and pale, for a line that another one should cover. */
@@ -23,9 +24,9 @@ export interface Phasor {
 
 type Tick = (phase: number) => void;
 
-const [W, H] = [520, 170];
-const [CX, CY, RADIUS] = [85, 85, 72];
-const [T0, T1] = [205, 505];
+const [W, T1] = [520, 505];
+/** Arrows of a chain are short: give them a larger dial. */
+const LARGE = 12;
 const PERIODS = 2;
 export const WAVE_LINES = [COLORS.series[2], COLORS.series[3]];
 const TOTAL = COLORS.reference;
@@ -45,6 +46,7 @@ export function Phasors({
   full,
   tick,
   apart,
+  chain,
 }: {
   /** The waves added at this point, drawn tip to tail. */
   waves: Phasor[];
@@ -54,12 +56,20 @@ export function Phasors({
   tick: RefObject<Tick>;
   /** Quantities to compare, not to add: every arrow starts from the centre. */
   apart?: boolean;
+  /**
+   * Many waves of the same kind: the colour changes every `every` arrows, the
+   * legend names them all at once, and only their sum is drawn against time.
+   */
+  chain?: { every: number; name: ReactNode };
 }) {
   const t = useTranslations("sims.phasors");
   const dial = useRef<SVGGElement | null>(null);
   const dot = useRef<SVGCircleElement | null>(null);
   const link = useRef<SVGLineElement | null>(null);
   const last = useRef(0);
+  const RADIUS = waves.length > LARGE ? 112 : 72;
+  const [CX, CY] = [RADIUS + 13, RADIUS + 13];
+  const [T0, H] = [CX + RADIUS + 48, 2 * CY];
   const scale = RADIUS / full;
   const { re, im } = total;
 
@@ -80,7 +90,7 @@ export function Phasors({
     };
     tick.current = move;
     move(last.current);
-  }, [tick, scale, re, im]);
+  }, [tick, scale, re, im, CX, CY, T0]);
 
   const trace = (p: Phasor) =>
     Array.from({ length: 121 }, (_, n) => {
@@ -102,7 +112,7 @@ export function Phasors({
     <div>
       <PlotLegend
         items={[
-          ...waves.map((w, n) => ({
+          ...(chain ? [{ name: chain.name, re: 0, im: 0 } as Phasor] : waves).map((w, n) => ({
             name: w.name,
             style: `${w.under ? 6 : 2}px solid ${lineOf(w, n)}`,
           })),
@@ -115,14 +125,14 @@ export function Phasors({
         <line x1={CX - RADIUS} x2={T1} y1={CY} y2={CY} stroke={COLORS.axis} />
         <line x1={T0} x2={T0} y1={CY - RADIUS} y2={CY + RADIUS} stroke={COLORS.axis} />
         {!apart && (
-          <text x={T0 + 6} y={CY - RADIUS + 8} fontSize={11} fill={COLORS.muted}>
+          <text x={T0 - 6} y={CY - RADIUS + 8} fontSize={11} fill={COLORS.muted} textAnchor="end">
             E(t)
           </text>
         )}
         <text x={T1} y={H - 4} fontSize={11} fill={COLORS.muted} textAnchor="end">
           {t("time", { count: PERIODS })}
         </text>
-        {waves.map((w, n) => (
+        {(chain ? [] : waves).map((w, n) => (
           <polyline
             key={n}
             points={trace(w)}
@@ -139,7 +149,7 @@ export function Phasors({
               key={n}
               from={place(starts[n])}
               to={place({ re: starts[n].re + w.re, im: starts[n].im + w.im })}
-              color={lineOf(w, n)}
+              color={chain ? WAVE_LINES[Math.floor(n / chain.every) % 2] : lineOf(w, n)}
               width={w.under ? 6 : 2}
             />
           ))}
@@ -163,7 +173,8 @@ function Arrow({
   width: number;
 }) {
   const length = Math.hypot(x2 - x1, y2 - y1);
-  if (length < 1) return null;
+  // Too short for a head: many of these, tip to tail, still draw a line.
+  if (length < 4) return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} />;
   const head = Math.min(9, length / 2);
   const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
   const [bx, by] = [x2 - head * ux, y2 - head * uy];
