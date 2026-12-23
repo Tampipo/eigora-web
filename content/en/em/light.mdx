@@ -30,7 +30,7 @@ Three things to try:
 
 ### One oscillation, two numbers
 
-At a given point the field oscillates as $A\cos(\omega t - \varphi)$. The amplitude $A$ says by how much, the phase $\varphi$ with what delay. Both are stored in a single complex number, $E = A\,e^{i\varphi}$, from which the real field follows at any instant:
+At a given point the field oscillates with time $t$ as $A\cos(\omega t - \varphi)$, where the angular frequency $\omega$ is $2\pi$ times the frequency. The amplitude $A$ says by how much, the phase $\varphi$ with what delay. Both are stored in a single complex number, $E = A\,e^{i\varphi}$, from which the real field follows at any instant:
 
 $$
 E(t) = \mathrm{Re}\!\left[E\, e^{-i\omega t}\right] = A\cos(\omega t - \varphi)
@@ -43,6 +43,8 @@ For a plane wave travelling along the vector $\vec k$, this number has the same 
 $$
 E(\vec r) = A\, e^{i(\vec k\cdot\vec r + \varphi_0)}, \qquad k = \frac{\omega}{c} = \frac{2\pi}{\lambda}
 $$
+
+Here $\vec r$ is the position of the point, $\varphi_0$ the phase at the origin, $k$ the length of $\vec k$, $c$ the speed of light and $\lambda$ the wavelength.
 
 <Quiz module="light" part="check" />
 
@@ -77,7 +79,7 @@ Let two waves of the same frequency cross. One goes up, the other goes down, bot
 - **Change $\varphi_2$.** The lines move without changing shape. This is how the phase becomes visible.
 - **Increase θ.** The lines get closer.
 
-Fields add up, and the intensity is the squared modulus of the sum. If $\Delta\varphi$ is the angle between the two arrows:
+Fields add up, and the intensity is the squared modulus of the sum. We write $E_1$ and $E_2$ for the complex numbers of the two waves, $I_1$ and $I_2$ for their intensities when alone, and $\Delta\varphi$ for the angle between the two arrows:
 
 $$
 I = |E_1 + E_2|^2 = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi

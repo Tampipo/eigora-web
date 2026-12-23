@@ -32,7 +32,7 @@ Trois choses à essayer :
 
 ### Une oscillation, deux nombres
 
-En un point donné, le champ oscille comme $A\cos(\omega t - \varphi)$. L'amplitude $A$ dit de combien, la phase $\varphi$ dit avec quel retard. On range les deux dans un seul nombre complexe, $E = A\,e^{i\varphi}$, et le champ réel s'en déduit à tout instant :
+En un point donné, le champ oscille au cours du temps $t$ comme $A\cos(\omega t - \varphi)$, où la pulsation $\omega$ vaut $2\pi$ fois la fréquence. L'amplitude $A$ dit de combien, la phase $\varphi$ dit avec quel retard. On range les deux dans un seul nombre complexe, $E = A\,e^{i\varphi}$, et le champ réel s'en déduit à tout instant :
 
 $$
 E(t) = \mathrm{Re}\!\left[E\, e^{-i\omega t}\right] = A\cos(\omega t - \varphi)
@@ -45,6 +45,8 @@ Pour une onde plane qui avance dans la direction du vecteur $\vec k$, ce nombre 
 $$
 E(\vec r) = A\, e^{i(\vec k\cdot\vec r + \varphi_0)}, \qquad k = \frac{\omega}{c} = \frac{2\pi}{\lambda}
 $$
+
+Ici, $\vec r$ est la position du point, $\varphi_0$ la phase à l'origine, $k$ la longueur de $\vec k$, $c$ la vitesse de la lumière et $\lambda$ la longueur d'onde.
 
 <Quiz module="light" part="check" />
 
@@ -79,7 +81,7 @@ Croisons deux ondes de même fréquence. L'une monte, l'autre descend, toutes le
 - **Changer $\varphi_2$.** Les lignes se déplacent sans se déformer. C'est ainsi que la phase devient visible.
 - **Augmenter θ.** Les lignes se resserrent.
 
-Les champs s'additionnent, et l'intensité est le carré du module de la somme. Si $\Delta\varphi$ est l'angle entre les deux flèches :
+Les champs s'additionnent, et l'intensité est le carré du module de la somme. On note $E_1$ et $E_2$ les nombres complexes des deux ondes, $I_1$ et $I_2$ leurs intensités quand elles sont seules, et $\Delta\varphi$ l'angle entre les deux flèches :
 
 $$
 I = |E_1 + E_2|^2 = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\Delta\varphi

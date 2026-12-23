@@ -30,7 +30,7 @@ Three things to try:
 
 ### What is dropped
 
-We use Huygens' description here: each point $x'$ of the slit sends a wavelet, which travels the distance $r$ to the point $x$ of the screen and takes the phase $kr$. If the screen is far compared with $x - x'$, the root can be expanded:
+The slit has a width $a$ and the screen is at the distance $z$. We use Huygens' description here: each point $x'$ of the slit sends a wavelet, which travels the distance $r$ to the point $x$ of the screen and takes the phase $kr$, with $k = 2\pi/\lambda$. If the screen is far compared with $x - x'$, the root can be expanded:
 
 $$
 r = \sqrt{z^2 + (x - x')^2} \approx z + \frac{x^2}{2z} - \frac{x x'}{z} + \frac{x'^2}{2z} - \frac{(x - x')^4}{8z^3}
@@ -45,7 +45,7 @@ Each approximation removes terms from this sum. It is good if the matching phase
 
 Here $\theta$ is the angle between the $z$ axis and the line from a point of the slit to the point of the screen.
 
-Fraunhofer thus asks for two separate things: being far, and looking close to the axis. Only one term is then left that depends on both $x$ and $x'$, and the sum of the wavelets becomes the Fourier transform of the slit:
+Fraunhofer thus asks for two separate things: being far, and looking close to the axis. Only one term is then left that depends on both $x$ and $x'$, and the sum of the wavelets becomes the Fourier transform $F$ of the slit:
 
 $$
 E(x, z) \propto \int_{\text{slit}} e^{-ikxx'/z}\, dx' = F\!\left(\frac{kx}{z}\right)
@@ -85,7 +85,7 @@ Very far away, one can do better at no extra cost, by reading the Fourier transf
 
 <Theory title="Fresnel and the Schrödinger equation">
 
-On the plane wave side, Fresnel's approximation expands $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Let us write $E = u\,e^{ikz}$ to set the fast oscillation aside. Each plane wave of $u$ then evolves as $e^{-i\alpha^2 z/2k}$, which means that $u$ obeys
+On the previous page, each plane wave was written $e^{i(\alpha x + \gamma z)}$. For it, Fresnel's approximation expands $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Let us write $E = u\,e^{ikz}$ to set the fast oscillation aside. Each plane wave of $u$ then evolves as $e^{-i\alpha^2 z/2k}$, which means that $u$ obeys
 
 $$
 i\,\frac{\partial u}{\partial z} = -\frac{1}{2k}\,\frac{\partial^2 u}{\partial x^2}

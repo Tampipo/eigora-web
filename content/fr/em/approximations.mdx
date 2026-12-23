@@ -30,7 +30,7 @@ Trois choses à essayer :
 
 ### Ce qu'on néglige
 
-On utilise ici la description de Huygens : chaque point $x'$ de la fente envoie une ondelette, qui parcourt la distance $r$ jusqu'au point $x$ de l'écran et prend la phase $kr$. Si l'écran est loin comparé à $x - x'$, on peut développer la racine :
+La fente a une largeur $a$ et l'écran est à la distance $z$. On utilise ici la description de Huygens : chaque point $x'$ de la fente envoie une ondelette, qui parcourt la distance $r$ jusqu'au point $x$ de l'écran et prend la phase $kr$, avec $k = 2\pi/\lambda$. Si l'écran est loin comparé à $x - x'$, on peut développer la racine :
 
 $$
 r = \sqrt{z^2 + (x - x')^2} \approx z + \frac{x^2}{2z} - \frac{x x'}{z} + \frac{x'^2}{2z} - \frac{(x - x')^4}{8z^3}
@@ -45,7 +45,7 @@ Chaque approximation retire des termes de cette somme. Elle est bonne si la phas
 
 Ici, $\theta$ est l'angle entre l'axe $z$ et la droite qui va d'un point de la fente au point de l'écran.
 
-Fraunhofer demande donc deux choses distinctes : être loin, et regarder près de l'axe. Il ne reste alors qu'un terme qui dépend à la fois de $x$ et de $x'$, et la somme des ondelettes devient la transformée de Fourier de la fente :
+Fraunhofer demande donc deux choses distinctes : être loin, et regarder près de l'axe. Il ne reste alors qu'un terme qui dépend à la fois de $x$ et de $x'$, et la somme des ondelettes devient la transformée de Fourier $F$ de la fente :
 
 $$
 E(x, z) \propto \int_{\text{fente}} e^{-ikxx'/z}\, dx' = F\!\left(\frac{kx}{z}\right)
@@ -85,7 +85,7 @@ Très loin, on peut faire mieux sans calcul supplémentaire : il suffit de lire 
 
 <Theory title="Fresnel et l'équation de Schrödinger">
 
-Du côté des ondes planes, l'approximation de Fresnel consiste à développer $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Écrivons $E = u\,e^{ikz}$ pour mettre de côté l'oscillation rapide. Chaque onde plane de $u$ évolue alors comme $e^{-i\alpha^2 z/2k}$, ce qui revient à dire que $u$ obéit à
+Sur la page précédente, chaque onde plane s'écrivait $e^{i(\alpha x + \gamma z)}$. Pour elle, l'approximation de Fresnel consiste à développer $\gamma = \sqrt{k^2 - \alpha^2} \approx k - \alpha^2/2k$. Écrivons $E = u\,e^{ikz}$ pour mettre de côté l'oscillation rapide. Chaque onde plane de $u$ évolue alors comme $e^{-i\alpha^2 z/2k}$, ce qui revient à dire que $u$ obéit à
 
 $$
 i\,\frac{\partial u}{\partial z} = -\frac{1}{2k}\,\frac{\partial^2 u}{\partial x^2}
