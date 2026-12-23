@@ -5,4 +5,4 @@
 // index page, the sidebar and the sitemap, like lib/statphys-modules.ts. Each
 // slug needs content/{locale}/em/{slug}.mdx and an em.modules.{slug} entry in
 // messages/{locale}.json.
-export const EM_MODULES = ["light", "propagation", "approximations", "diffraction"] as const;
+export const EM_MODULES = ["light", "propagation", "approximations", "polarisation", "maxwell", "radiation", "diffraction"] as const;

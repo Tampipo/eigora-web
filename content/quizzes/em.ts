@@ -7,7 +7,7 @@
 
 import type { PageQuiz } from "@/lib/quiz";
 
-export type EmQuizModule = "light" | "propagation" | "approximations" | "diffraction";
+export type EmQuizModule = "light" | "propagation" | "approximations" | "polarisation" | "maxwell" | "radiation" | "diffraction";
 
 export const EM_QUIZZES: Record<EmQuizModule, PageQuiz> = {
   light: {
@@ -813,6 +813,680 @@ export const EM_QUIZZES: Record<EmQuizModule, PageQuiz> = {
         explanation: {
           en: "$\\dfrac{(100\\ \\text{m})^2}{0.21\\ \\text{m}} = 47\\,600\\ \\text{m}$, that is $47.6\\ \\text{km}$. No mast can do it, so astronomers use distant radio sources in the sky, which are always far enough.",
           fr: "$\\dfrac{(100\\ \\text{m})^2}{0{,}21\\ \\text{m}} = 47\\,600\\ \\text{m}$, soit $47{,}6\\ \\text{km}$. Aucun mât ne convient : on utilise des sources radio du ciel, toujours assez lointaines.",
+        },
+      },
+    ],
+  },
+  polarisation: {
+    entry: [
+      {
+        id: "em-polarisation-entry-1",
+        statement: {
+          en: "A vector of length $E$ makes an angle $\\theta$ with an axis. What is its component along this axis?",
+          fr: "Un vecteur de longueur $E$ fait un angle $\\theta$ avec un axe. Quelle est sa composante le long de cet axe ?",
+        },
+        choices: [
+          { text: { en: "$E\\cos\\theta$", fr: "$E\\cos\\theta$" }, correct: true },
+          { text: { en: "$E\\sin\\theta$", fr: "$E\\sin\\theta$" } },
+          { text: { en: "$E\\cos^2\\theta$", fr: "$E\\cos^2\\theta$" } },
+          { text: { en: "$E/\\cos\\theta$", fr: "$E/\\cos\\theta$" } },
+        ],
+        explanation: {
+          en: "It is the length of the projection: all of $E$ for $\\theta = 0$, nothing for $\\theta = 90°$. The square of the cosine appears only when going to the intensity.",
+          fr: "C'est la longueur de la projection : tout $E$ pour $\\theta = 0$, rien pour $\\theta = 90°$. Le carré du cosinus n'apparaît que lorsqu'on passe à l'intensité.",
+        },
+      },
+      {
+        id: "em-polarisation-entry-2",
+        statement: {
+          en: "A point moves with $x = \\cos\\omega t$ and $y = \\sin\\omega t$. What path does it follow?",
+          fr: "Un point se déplace avec $x = \\cos\\omega t$ et $y = \\sin\\omega t$. Quel chemin suit-il ?",
+        },
+        choices: [
+          { text: { en: "A circle", fr: "Un cercle" }, correct: true },
+          { text: { en: "A line at 45°", fr: "Une droite à 45°" } },
+          { text: { en: "A sine curve", fr: "Une sinusoïde" } },
+          { text: { en: "A spiral", fr: "Une spirale" } },
+        ],
+        explanation: {
+          en: "$x^2 + y^2 = 1$ at every instant. The two oscillations have the same amplitude and are a quarter of a period apart. With $y = \\cos\\omega t$, without delay, the point would stay on a line at 45°.",
+          fr: "$x^2 + y^2 = 1$ à chaque instant. Les deux oscillations ont la même amplitude et un quart de période d'écart. Avec $y = \\cos\\omega t$, sans retard, le point resterait sur une droite à 45°.",
+        },
+      },
+      {
+        id: "em-polarisation-entry-3",
+        statement: {
+          en: "What does multiplying a complex amplitude by $i$ do to the oscillation $\\mathrm{Re}[E\\,e^{-i\\omega t}]$?",
+          fr: "Que fait la multiplication d'une amplitude complexe par $i$ à l'oscillation $\\mathrm{Re}[E\\,e^{-i\\omega t}]$ ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "It delays it by a quarter of a period",
+              fr: "Elle la retarde d'un quart de période",
+            },
+            correct: true,
+          },
+          { text: { en: "It reverses its sign", fr: "Elle change son signe" } },
+          {
+            text: {
+              en: "It stops it: the field becomes imaginary",
+              fr: "Elle l'arrête : le champ devient imaginaire",
+            },
+          },
+          {
+            text: { en: "It delays it by half a period", fr: "Elle la retarde d'une demi-période" },
+          },
+        ],
+        explanation: {
+          en: "$i = e^{i\\pi/2}$, so $E\\,e^{-i\\omega t}$ becomes $E\\,e^{-i(\\omega t - \\pi/2)}$: the same oscillation, a quarter of a turn late.",
+          fr: "$i = e^{i\\pi/2}$, donc $E\\,e^{-i\\omega t}$ devient $E\\,e^{-i(\\omega t - \\pi/2)}$ : la même oscillation, en retard d'un quart de tour.",
+        },
+      },
+    ],
+    trap: {
+      id: "em-polarisation-trap",
+      statement: {
+        en: "Two polarisers with perpendicular axes let no light through. A third one is slipped between them, with its axis at 45°. What happens?",
+        fr: "Deux polariseurs dont les axes sont perpendiculaires ne laissent rien passer. On en glisse un troisième entre les deux, avec son axe à 45°. Que se passe-t-il ?",
+      },
+      choices: [
+        { text: { en: "Some light gets through", fr: "De la lumière passe" }, correct: true },
+        {
+          text: {
+            en: "Still nothing: a polariser can only remove light",
+            fr: "Toujours rien : un polariseur ne peut qu'enlever de la lumière",
+          },
+        },
+        { text: { en: "All the light gets through", fr: "Toute la lumière passe" } },
+        { text: { en: "It depends on the wavelength", fr: "Cela dépend de la longueur d'onde" } },
+      ],
+      explanation: {
+        en: "A polariser does remove light, but it also changes the direction of the field that is left. Behind the middle one, the field is at 45°: it is no longer perpendicular to the last axis, and part of it gets through. A quarter of the light that left the first polariser comes out.",
+        fr: "Un polariseur enlève bien de la lumière, mais il change aussi la direction du champ qui reste. Derrière celui du milieu, le champ est à 45° : il n'est plus perpendiculaire au dernier axe, et une partie passe. Il sort le quart de la lumière qui avait franchi le premier polariseur.",
+      },
+    },
+    check: {
+      id: "em-polarisation-check",
+      statement: {
+        en: "Circular light goes through a polariser, which is slowly turned. How does the intensity behind it change?",
+        fr: "Une lumière circulaire traverse un polariseur que l'on tourne lentement. Comment varie l'intensité derrière lui ?",
+      },
+      choices: [
+        {
+          text: {
+            en: "It does not change: half of the light always gets through",
+            fr: "Elle ne varie pas : la moitié de la lumière passe toujours",
+          },
+          correct: true,
+        },
+        {
+          text: {
+            en: "It follows $\\cos^2\\theta$ and vanishes at some angle",
+            fr: "Elle suit $\\cos^2\\theta$ et s'annule pour un certain angle",
+          },
+        },
+        {
+          text: {
+            en: "It does not change: all the light always gets through",
+            fr: "Elle ne varie pas : toute la lumière passe toujours",
+          },
+        },
+        {
+          text: {
+            en: "Nothing ever gets through: the light has no axis",
+            fr: "Rien ne passe jamais : la lumière n'a pas d'axe",
+          },
+        },
+      ],
+      explanation: {
+        en: "The field turns, so it has the same amplitude along every axis, and it is the sum of two equal perpendicular parts. The polariser keeps one of them, whatever its angle: half of the intensity. The light behind it is linear.",
+        fr: "Le champ tourne : il a la même amplitude le long de tous les axes, et il est la somme de deux parts perpendiculaires égales. Le polariseur en garde une, quel que soit son angle : la moitié de l'intensité. La lumière qui sort est rectiligne.",
+      },
+    },
+    exercises: [
+      {
+        id: "em-polarisation-1",
+        kind: "numeric",
+        statement: {
+          en: "Linear light reaches a polariser whose axis is at $60°$ from the field. What percentage of the intensity gets through?",
+          fr: "Une lumière rectiligne arrive sur un polariseur dont l'axe est à $60°$ du champ. Quel pourcentage de l'intensité passe ?",
+        },
+        answer: 25,
+        tolerance: 0.5,
+        explanation: {
+          en: "Malus's law gives $\\cos^2 60° = 0.5^2 = 0.25$, that is $25\\,\\%$. Half of the amplitude gets through, but the intensity is its square.",
+          fr: "La loi de Malus donne $\\cos^2 60° = 0{,}5^2 = 0{,}25$, soit $25\\,\\%$. La moitié de l'amplitude passe, mais l'intensité en est le carré.",
+        },
+      },
+      {
+        id: "em-polarisation-2",
+        statement: {
+          en: "$E_x$ and $E_y$ have the same amplitude, and $E_y$ is late by $\\delta = 180°$. What is the polarisation?",
+          fr: "$E_x$ et $E_y$ ont la même amplitude, et $E_y$ a un retard $\\delta = 180°$. Quelle est la polarisation ?",
+        },
+        choices: [
+          {
+            text: { en: "Linear, at $-45°$ from $x$", fr: "Rectiligne, à $-45°$ de $x$" },
+            correct: true,
+          },
+          { text: { en: "Linear, at $+45°$ from $x$", fr: "Rectiligne, à $+45°$ de $x$" } },
+          { text: { en: "Left circular", fr: "Circulaire gauche" } },
+          {
+            text: {
+              en: "None: the two components cancel",
+              fr: "Aucune : les deux composantes se compensent",
+            },
+          },
+        ],
+        explanation: {
+          en: "Half a turn late means opposite sign: $E_y = -E_x$ at every instant, a line at $-45°$. The two components cannot cancel, since they are perpendicular.",
+          fr: "Un demi-tour de retard change le signe : $E_y = -E_x$ à chaque instant, soit une droite à $-45°$. Les deux composantes ne peuvent pas se compenser, puisqu'elles sont perpendiculaires.",
+        },
+      },
+      {
+        id: "em-polarisation-3",
+        kind: "numeric",
+        statement: {
+          en: "Light polarised along $x$ goes through nine polarisers in a row, at $10°$, $20°$, and so on up to $90°$. What percentage of the intensity comes out, polarised along $y$?",
+          fr: "Une lumière polarisée selon $x$ traverse neuf polariseurs à la suite, à $10°$, $20°$, et ainsi de suite jusqu'à $90°$. Quel pourcentage de l'intensité sort, polarisée selon $y$ ?",
+        },
+        answer: 75.9,
+        tolerance: 1,
+        hints: [
+          {
+            en: "Each polariser is at $10°$ from the light it receives.",
+            fr: "Chaque polariseur est à $10°$ de la lumière qu'il reçoit.",
+          },
+        ],
+        explanation: {
+          en: "Each one lets $\\cos^2 10° = 0.970$ through, and there are nine: $0.970^9 \\approx 0.76$, that is $76\\,\\%$. With a single polariser at $90°$, nothing would come out. The smaller the steps, the closer to $100\\,\\%$.",
+          fr: "Chacun transmet $\\cos^2 10° = 0{,}970$, et il y en a neuf : $0{,}970^9 \\approx 0{,}76$, soit $76\\,\\%$. Avec un seul polariseur à $90°$, rien ne sortirait. Plus les pas sont petits, plus on s'approche de $100\\,\\%$.",
+        },
+      },
+      {
+        id: "em-polarisation-4",
+        statement: {
+          en: "Linear light goes through a quarter-wave plate whose fast axis is parallel to the field. What comes out?",
+          fr: "Une lumière rectiligne traverse une lame quart d'onde dont l'axe rapide est parallèle au champ. Qu'obtient-on à la sortie ?",
+        },
+        choices: [
+          {
+            text: { en: "The same linear light", fr: "La même lumière rectiligne" },
+            correct: true,
+          },
+          { text: { en: "Circular light", fr: "Une lumière circulaire" } },
+          {
+            text: {
+              en: "Linear light turned by $90°$",
+              fr: "Une lumière rectiligne tournée de $90°$",
+            },
+          },
+          { text: { en: "Nothing", fr: "Rien" } },
+        ],
+        explanation: {
+          en: "The plate delays the component perpendicular to its axis, and here there is none. To get circular light, the field must have two equal components on the axes of the plate, hence $45°$.",
+          fr: "La lame retarde la composante perpendiculaire à son axe, et ici il n'y en a pas. Pour obtenir une circulaire, le champ doit avoir deux composantes égales sur les axes de la lame, donc être à $45°$.",
+        },
+      },
+      {
+        id: "em-polarisation-5",
+        statement: {
+          en: "A plate is half-wave for green light of wavelength $500\\ \\text{nm}$. What is it for infrared light of wavelength $1000\\ \\text{nm}$, if the speeds in the crystal are the same?",
+          fr: "Une lame est demi-onde pour une lumière verte de longueur d'onde $500\\ \\text{nm}$. Qu'est-elle pour un infrarouge de longueur d'onde $1000\\ \\text{nm}$, si les vitesses dans le cristal sont les mêmes ?",
+        },
+        choices: [
+          { text: { en: "A quarter-wave plate", fr: "Une lame quart d'onde" }, correct: true },
+          {
+            text: {
+              en: "A half-wave plate: it is a property of the plate",
+              fr: "Une lame demi-onde : c'est une propriété de la lame",
+            },
+          },
+          {
+            text: {
+              en: "A plate with no effect, a whole wave late",
+              fr: "Une lame sans effet, en retard d'une onde entière",
+            },
+          },
+          { text: { en: "A polariser", fr: "Un polariseur" } },
+        ],
+        explanation: {
+          en: "The slow component comes out late by a fixed distance, here $250\\ \\text{nm}$. That is half of $500\\ \\text{nm}$, but a quarter of $1000\\ \\text{nm}$. A plate is therefore made for one colour.",
+          fr: "La composante lente sort en retard d'une distance fixe, ici $250\\ \\text{nm}$. C'est la moitié de $500\\ \\text{nm}$, mais le quart de $1000\\ \\text{nm}$. Une lame est donc faite pour une couleur.",
+        },
+      },
+    ],
+  },
+  maxwell: {
+    entry: [
+      {
+        id: "em-maxwell-entry-1",
+        statement: {
+          en: "A field has the same value and the same direction everywhere. What is its circulation around a closed rectangle?",
+          fr: "Un champ a la même valeur et la même direction partout. Que vaut sa circulation le long d'un rectangle fermé ?",
+        },
+        choices: [
+          { text: { en: "Zero", fr: "Zéro" }, correct: true },
+          {
+            text: {
+              en: "The value of the field times the perimeter",
+              fr: "La valeur du champ multipliée par le périmètre",
+            },
+          },
+          {
+            text: {
+              en: "The value of the field times the area",
+              fr: "La valeur du champ multipliée par la surface",
+            },
+          },
+          {
+            text: {
+              en: "It depends on the direction of the field",
+              fr: "Cela dépend de la direction du champ",
+            },
+          },
+        ],
+        explanation: {
+          en: "Two opposite sides are followed in opposite directions in the same field: their contributions cancel. For a circulation, the field must change from one side to the other.",
+          fr: "Deux côtés opposés sont parcourus en sens contraires dans le même champ : leurs contributions se compensent. Pour qu'il y ait une circulation, le champ doit changer d'un côté à l'autre.",
+        },
+      },
+      {
+        id: "em-maxwell-entry-2",
+        statement: {
+          en: "What is the derivative of $e^{-i\\omega t}$ with respect to time?",
+          fr: "Quelle est la dérivée de $e^{-i\\omega t}$ par rapport au temps ?",
+        },
+        choices: [
+          {
+            text: { en: "$-i\\omega\\,e^{-i\\omega t}$", fr: "$-i\\omega\\,e^{-i\\omega t}$" },
+            correct: true,
+          },
+          { text: { en: "$i\\omega\\,e^{-i\\omega t}$", fr: "$i\\omega\\,e^{-i\\omega t}$" } },
+          { text: { en: "$-\\omega\\,e^{-i\\omega t}$", fr: "$-\\omega\\,e^{-i\\omega t}$" } },
+          { text: { en: "$e^{-i\\omega t}$", fr: "$e^{-i\\omega t}$" } },
+        ],
+        explanation: {
+          en: "The factor in front of $t$ comes down: $-i\\omega$. For a wave of a single frequency, a derivative with respect to time becomes a simple multiplication.",
+          fr: "Le facteur devant $t$ descend : $-i\\omega$. Pour une onde d'une seule fréquence, une dérivée par rapport au temps devient une simple multiplication.",
+        },
+      },
+      {
+        id: "em-maxwell-entry-3",
+        statement: {
+          en: "As much water enters a closed box as leaves it. What is the flux of the velocity of the water through the whole surface of the box?",
+          fr: "Il entre autant d'eau dans une boîte fermée qu'il en sort. Que vaut le flux de la vitesse de l'eau à travers toute la surface de la boîte ?",
+        },
+        choices: [
+          { text: { en: "Zero", fr: "Zéro" }, correct: true },
+          { text: { en: "Twice what enters", fr: "Deux fois ce qui entre" } },
+          { text: { en: "What enters", fr: "Ce qui entre" } },
+          {
+            text: {
+              en: "It depends on the shape of the box",
+              fr: "Cela dépend de la forme de la boîte",
+            },
+          },
+        ],
+        explanation: {
+          en: "The flux counts what leaves as positive and what enters as negative. It is not zero only if there is a source or a drain inside. The magnetic field behaves in this way everywhere.",
+          fr: "Le flux compte positivement ce qui sort et négativement ce qui entre. Il n'est différent de zéro que s'il y a une source ou un puits à l'intérieur. Le champ magnétique se comporte ainsi partout.",
+        },
+      },
+    ],
+    trap: {
+      id: "em-maxwell-trap",
+      statement: {
+        en: "At some place and at some instant, the electric field $\\vec E$ of a plane wave is zero. What is its magnetic field $\\vec B$, at the same place and at the same instant?",
+        fr: "En un endroit et à un instant donnés, le champ électrique $\\vec E$ d'une onde plane est nul. Que vaut son champ magnétique $\\vec B$, au même endroit et au même instant ?",
+      },
+      choices: [
+        { text: { en: "Zero too", fr: "Zéro aussi" }, correct: true },
+        {
+          text: {
+            en: "Its largest value: the two take turns",
+            fr: "Sa valeur maximale : les deux se relaient",
+          },
+        },
+        { text: { en: "Half of its largest value", fr: "La moitié de sa valeur maximale" } },
+        {
+          text: {
+            en: "Anything: the two are independent",
+            fr: "N'importe quoi : les deux sont indépendants",
+          },
+        },
+      ],
+      explanation: {
+        en: "The two fields oscillate in phase: they are zero together and largest together. They do not pass energy back and forth, as a pendulum does between height and speed. They move forward together.",
+        fr: "Les deux champs oscillent en phase : ils sont nuls ensemble et maximaux ensemble. Ils ne se renvoient pas l'énergie, comme le fait un pendule entre hauteur et vitesse. Ils avancent ensemble.",
+      },
+    },
+    check: {
+      id: "em-maxwell-check",
+      statement: {
+        en: "A strong magnetic field, constant in time, goes through a loop that does not move. What is the circulation of the electric field around this loop?",
+        fr: "Un champ magnétique intense, constant dans le temps, traverse une boucle immobile. Que vaut la circulation du champ électrique le long de cette boucle ?",
+      },
+      choices: [
+        { text: { en: "Zero", fr: "Zéro" }, correct: true },
+        { text: { en: "The flux of the magnetic field", fr: "Le flux du champ magnétique" } },
+        {
+          text: {
+            en: "The magnetic field times the length of the loop",
+            fr: "Le champ magnétique multiplié par la longueur de la boucle",
+          },
+        },
+        { text: { en: "It keeps growing", fr: "Elle augmente sans cesse" } },
+      ],
+      explanation: {
+        en: "Only the change of the flux in time matters, not its value. This is why a transformer works with an alternating current, and not with a battery.",
+        fr: "Seule compte la variation du flux dans le temps, pas sa valeur. C'est pour cela qu'un transformateur fonctionne avec un courant alternatif, et pas avec une pile.",
+      },
+    },
+    exercises: [
+      {
+        id: "em-maxwell-1",
+        kind: "numeric",
+        statement: {
+          en: "The electric field of a plane wave has an amplitude of $300\\ \\text{V/m}$. What is the amplitude of its magnetic field, in microteslas ($\\mu\\text{T}$)? Take $c = 3\\times 10^8\\ \\text{m/s}$.",
+          fr: "Le champ électrique d'une onde plane a une amplitude de $300\\ \\text{V/m}$. Quelle est l'amplitude de son champ magnétique, en microteslas ($\\mu\\text{T}$) ? On prend $c = 3\\times 10^8\\ \\text{m/s}$.",
+        },
+        answer: 1,
+        tolerance: 0.02,
+        explanation: {
+          en: "$B = E/c = 300/(3\\times 10^8) = 10^{-6}\\ \\text{T}$, that is $1\\ \\mu\\text{T}$. This is about fifty times less than the magnetic field of the Earth.",
+          fr: "$B = E/c = 300/(3\\times 10^8) = 10^{-6}\\ \\text{T}$, soit $1\\ \\mu\\text{T}$. C'est environ cinquante fois moins que le champ magnétique terrestre.",
+        },
+      },
+      {
+        id: "em-maxwell-2",
+        statement: {
+          en: "The $z$ axis goes to the right, $x$ upwards and $y$ towards you. A plane wave moves along $+z$. At some instant, its electric field points along $+x$. Where does its magnetic field point?",
+          fr: "L'axe $z$ va vers la droite, $x$ vers le haut et $y$ vers vous. Une onde plane avance selon $+z$. À un instant donné, son champ électrique est dirigé selon $+x$. Vers où est dirigé son champ magnétique ?",
+        },
+        choices: [
+          { text: { en: "$+y$", fr: "$+y$" }, correct: true },
+          { text: { en: "$-y$", fr: "$-y$" } },
+          { text: { en: "$+z$", fr: "$+z$" } },
+          { text: { en: "$-x$", fr: "$-x$" } },
+        ],
+        hints: [
+          {
+            en: "$\\vec B = \\vec u\\times\\vec E/c$, where $\\vec u$ is the direction in which the wave moves.",
+            fr: "$\\vec B = \\vec u\\times\\vec E/c$, où $\\vec u$ est la direction dans laquelle l'onde avance.",
+          },
+        ],
+        explanation: {
+          en: "$\\vec u\\times\\vec E$ is along $\\vec e_z\\times\\vec e_x = \\vec e_y$. Half a period later, both fields have changed sign, and $\\vec E\\times\\vec B$ still points along $+z$.",
+          fr: "$\\vec u\\times\\vec E$ est selon $\\vec e_z\\times\\vec e_x = \\vec e_y$. Une demi-période plus tard, les deux champs ont changé de signe, et $\\vec E\\times\\vec B$ est toujours dirigé selon $+z$.",
+        },
+      },
+      {
+        id: "em-maxwell-3",
+        kind: "numeric",
+        statement: {
+          en: "A radio wave of frequency $1\\ \\text{MHz}$ goes straight through a loop of area $0.01\\ \\text{m}^2$, much smaller than its wavelength. The amplitude of its magnetic field is $1\\ \\mu\\text{T}$. What is the amplitude of the voltage around the loop, in millivolts?",
+          fr: "Une onde radio de fréquence $1\\ \\text{MHz}$ traverse perpendiculairement une boucle de surface $0{,}01\\ \\text{m}^2$, bien plus petite que sa longueur d'onde. L'amplitude de son champ magnétique est $1\\ \\mu\\text{T}$. Quelle est l'amplitude de la tension le long de la boucle, en millivolts ?",
+        },
+        answer: 62.8,
+        tolerance: 1,
+        hints: [
+          {
+            en: "The voltage is the circulation of $\\vec E$, of amplitude $\\omega\\,\\Phi_B$, where $\\Phi_B$ is the flux of the magnetic field and $\\omega$ is $2\\pi$ times the frequency.",
+            fr: "La tension est la circulation de $\\vec E$, d'amplitude $\\omega\\,\\Phi_B$, où $\\Phi_B$ est le flux du champ magnétique et $\\omega$ vaut $2\\pi$ fois la fréquence.",
+          },
+        ],
+        explanation: {
+          en: "The field is the same over the whole loop, so the flux is $10^{-6}\\times 0.01 = 10^{-8}\\ \\text{Wb}$. Multiplied by $\\omega = 2\\pi\\times 10^6\\ \\text{s}^{-1}$, it gives $0.0628\\ \\text{V}$, that is $62.8\\ \\text{mV}$. This is how the loop antenna of a radio works.",
+          fr: "Le champ est le même sur toute la boucle, donc le flux vaut $10^{-6}\\times 0{,}01 = 10^{-8}\\ \\text{Wb}$. Multiplié par $\\omega = 2\\pi\\times 10^6\\ \\text{s}^{-1}$, il donne $0{,}0628\\ \\text{V}$, soit $62{,}8\\ \\text{mV}$. C'est ainsi que fonctionne l'antenne en boucle d'une radio.",
+        },
+      },
+      {
+        id: "em-maxwell-4",
+        statement: {
+          en: "In a calculation, the vector potential $\\vec A$ is replaced by $\\vec A + \\vec C$, where $\\vec C$ is the same vector everywhere and at all times. What changes?",
+          fr: "Dans un calcul, on remplace le potentiel vecteur $\\vec A$ par $\\vec A + \\vec C$, où $\\vec C$ est le même vecteur partout et à tout instant. Qu'est-ce qui change ?",
+        },
+        choices: [
+          {
+            text: { en: "Neither $\\vec E$ nor $\\vec B$", fr: "Ni $\\vec E$ ni $\\vec B$" },
+            correct: true,
+          },
+          { text: { en: "$\\vec B$ only", fr: "$\\vec B$ seulement" } },
+          { text: { en: "$\\vec E$ only", fr: "$\\vec E$ seulement" } },
+          { text: { en: "Both $\\vec E$ and $\\vec B$", fr: "$\\vec E$ et $\\vec B$" } },
+        ],
+        explanation: {
+          en: "$\\vec B$ only depends on how $\\vec A$ changes from place to place, and $\\vec E$ on how it changes in time. A constant vector changes neither. The potential is a tool: only the fields act on charges.",
+          fr: "$\\vec B$ ne dépend que de la façon dont $\\vec A$ change d'un endroit à l'autre, et $\\vec E$ de la façon dont il change dans le temps. Un vecteur constant ne modifie ni l'un ni l'autre. Le potentiel est un outil : seuls les champs agissent sur les charges.",
+        },
+      },
+      {
+        id: "em-maxwell-5",
+        statement: {
+          en: "A plane wave of wavelength $\\lambda$ moves along $z$, with $\\vec E$ along $x$. A rectangular loop has two sides along $x$, separated by $\\lambda$ along $z$. What is the circulation of $\\vec E$ around it?",
+          fr: "Une onde plane de longueur d'onde $\\lambda$ avance selon $z$, avec $\\vec E$ selon $x$. Une boucle rectangulaire a deux côtés selon $x$, séparés de $\\lambda$ le long de $z$. Que vaut la circulation de $\\vec E$ le long de cette boucle ?",
+        },
+        choices: [
+          { text: { en: "Zero at all times", fr: "Zéro à tout instant" }, correct: true },
+          { text: { en: "Zero only at some instants", fr: "Zéro à certains instants seulement" } },
+          { text: { en: "As large as possible", fr: "La plus grande possible" } },
+          {
+            text: {
+              en: "It depends on where the loop is",
+              fr: "Cela dépend de la position de la boucle",
+            },
+          },
+        ],
+        explanation: {
+          en: "One wavelength apart, the field is the same at every instant. The two sides along $x$ are followed in opposite directions, so they cancel, and the other two are perpendicular to $\\vec E$. With $\\lambda/2$, the two sides would add up.",
+          fr: "À une longueur d'onde de distance, le champ est le même à chaque instant. Les deux côtés selon $x$ sont parcourus en sens contraires, donc ils se compensent, et les deux autres sont perpendiculaires à $\\vec E$. Avec $\\lambda/2$, les deux côtés s'ajouteraient.",
+        },
+      },
+    ],
+  },
+  radiation: {
+    entry: [
+      {
+        id: "em-radiation-entry-1",
+        statement: {
+          en: "The amplitude of a wave decreases as $1/r$, where $r$ is the distance to its source. The distance is doubled. By how much is the intensity divided?",
+          fr: "L'amplitude d'une onde diminue comme $1/r$, où $r$ est la distance à la source. On double la distance. Par combien l'intensité est-elle divisée ?",
+        },
+        choices: [
+          { text: { en: "4", fr: "4" }, correct: true },
+          { text: { en: "2", fr: "2" } },
+          { text: { en: "8", fr: "8" } },
+          { text: { en: "It does not change", fr: "Elle ne change pas" } },
+        ],
+        explanation: {
+          en: "The intensity is the square of the amplitude: it decreases as $1/r^2$. The energy is the same, spread over a sphere four times larger.",
+          fr: "L'intensité est le carré de l'amplitude : elle diminue comme $1/r^2$. L'énergie est la même, répartie sur une sphère quatre fois plus grande.",
+        },
+      },
+      {
+        id: "em-radiation-entry-2",
+        statement: {
+          en: "A wave of wavelength $2\\ \\text{m}$ travels $0.5\\ \\text{m}$. By how much does its phase turn?",
+          fr: "Une onde de longueur d'onde $2\\ \\text{m}$ parcourt $0{,}5\\ \\text{m}$. De combien sa phase tourne-t-elle ?",
+        },
+        choices: [
+          { text: { en: "90°", fr: "90°" }, correct: true },
+          { text: { en: "180°", fr: "180°" } },
+          { text: { en: "45°", fr: "45°" } },
+          {
+            text: {
+              en: "It depends on the frequency too",
+              fr: "Cela dépend aussi de la fréquence",
+            },
+          },
+        ],
+        explanation: {
+          en: "One wavelength is a full turn. Here the wave travels a quarter of a wavelength, hence a quarter of a turn: $kd = 2\\pi\\times 0.5/2 = \\pi/2$.",
+          fr: "Une longueur d'onde correspond à un tour complet. Ici, l'onde parcourt un quart de longueur d'onde, donc un quart de tour : $kd = 2\\pi\\times 0{,}5/2 = \\pi/2$.",
+        },
+      },
+      {
+        id: "em-radiation-entry-3",
+        statement: {
+          en: "Two identical small antennas oscillate in phase. At the same distance from both, what is the intensity received, compared with a single antenna?",
+          fr: "Deux petites antennes identiques oscillent en phase. À égale distance des deux, quelle intensité reçoit-on, comparée à celle d'une seule antenne ?",
+        },
+        choices: [
+          { text: { en: "4 times more", fr: "4 fois plus" }, correct: true },
+          { text: { en: "2 times more", fr: "2 fois plus" } },
+          { text: { en: "The same", fr: "La même" } },
+          { text: { en: "Zero: the waves cancel", fr: "Zéro : les ondes s'annulent" } },
+        ],
+        explanation: {
+          en: "The two waves arrive in phase: the amplitudes add up, so the amplitude is doubled and the intensity multiplied by 4. Other directions receive less in return.",
+          fr: "Les deux ondes arrivent en phase : les amplitudes s'ajoutent, donc l'amplitude est doublée et l'intensité multipliée par 4. D'autres directions reçoivent moins en échange.",
+        },
+      },
+    ],
+    trap: {
+      id: "em-radiation-trap",
+      statement: {
+        en: "A small straight antenna sends a signal to a receiver. How should it be turned so that the receiver gets as much as possible?",
+        fr: "Une petite antenne droite envoie un signal à un récepteur. Comment la tourner pour qu'il en reçoive le plus possible ?",
+      },
+      choices: [
+        {
+          text: {
+            en: "Perpendicular to the direction of the receiver",
+            fr: "Perpendiculaire à la direction du récepteur",
+          },
+          correct: true,
+        },
+        {
+          text: {
+            en: "Pointing at the receiver, like an arrow",
+            fr: "Pointée vers le récepteur, comme une flèche",
+          },
+        },
+        { text: { en: "At 45°", fr: "À 45°" } },
+        {
+          text: {
+            en: "It does not matter: a small antenna sends the same in all directions",
+            fr: "Peu importe : une petite antenne envoie autant dans toutes les directions",
+          },
+        },
+      ],
+      explanation: {
+        en: "The electric field is parallel to the current, and must be perpendicular to the direction of the wave. An antenna pointing at the receiver has nothing to send it. This is why radio masts are vertical: they send light all around, towards the horizon.",
+        fr: "Le champ électrique suit la direction du courant, et doit être perpendiculaire à celle de l'onde. Une antenne pointée vers le récepteur n'a donc rien à lui envoyer. C'est pour cela que les antennes de radio sont verticales : elles émettent tout autour, vers l'horizon.",
+      },
+    },
+    check: {
+      id: "em-radiation-check",
+      statement: {
+        en: "At a great distance from a small antenna, the distance is doubled. By how much is the amplitude of the electric field divided?",
+        fr: "Très loin d'une petite antenne, on double la distance. Par combien l'amplitude du champ électrique est-elle divisée ?",
+      },
+      choices: [
+        { text: { en: "2", fr: "2" }, correct: true },
+        { text: { en: "4", fr: "4" } },
+        { text: { en: "8", fr: "8" } },
+        { text: { en: "It does not change", fr: "Elle ne change pas" } },
+      ],
+      explanation: {
+        en: "Far away, the field decreases as $1/r$. It would be divided by 8 very close to the antenna, where it varies as $1/r^3$. At a great distance, that part of the field has disappeared, and only the wave is left.",
+        fr: "Au loin, le champ diminue comme $1/r$. Il serait divisé par 8 tout près de l'antenne, où il varie comme $1/r^3$. À grande distance, cette partie du champ a disparu, et il ne reste que l'onde.",
+      },
+    },
+    exercises: [
+      {
+        id: "em-radiation-1",
+        kind: "numeric",
+        statement: {
+          en: "An FM radio antenna emits at $100\\ \\text{MHz}$. At which distance, in metres, is the limit $\\lambda/2\\pi$ between near and far? Take $c = 3\\times 10^8\\ \\text{m/s}$.",
+          fr: "Une antenne de radio FM émet à $100\\ \\text{MHz}$. À quelle distance, en mètres, se trouve la limite $\\lambda/2\\pi$ entre près et loin ? On prend $c = 3\\times 10^8\\ \\text{m/s}$.",
+        },
+        answer: 0.477,
+        tolerance: 0.02,
+        explanation: {
+          en: "$\\lambda = c/f = 3\\ \\text{m}$, and $3/2\\pi \\approx 0.48\\ \\text{m}$. For visible light, the same limit is a tenth of a micrometre: light is always observed from far away.",
+          fr: "$\\lambda = c/f = 3\\ \\text{m}$, et $3/2\\pi \\approx 0{,}48\\ \\text{m}$. Pour la lumière visible, la même limite est à un dixième de micromètre : on observe toujours la lumière de loin.",
+        },
+      },
+      {
+        id: "em-radiation-2",
+        kind: "numeric",
+        statement: {
+          en: "An antenna $1\\ \\text{m}$ wide emits at a wavelength of $3\\ \\text{cm}$. What is the distance $L^2/\\lambda$, in metres, well beyond which its pattern can be measured?",
+          fr: "Une antenne large de $1\\ \\text{m}$ émet à une longueur d'onde de $3\\ \\text{cm}$. Que vaut la distance $L^2/\\lambda$, en mètres, bien au-delà de laquelle on peut mesurer son diagramme ?",
+        },
+        answer: 33.3,
+        tolerance: 0.5,
+        explanation: {
+          en: "$1^2/0.03 \\approx 33\\ \\text{m}$, more than a thousand wavelengths. The limit $\\lambda/2\\pi$, on the other hand, is at $5\\ \\text{mm}$. For a large source, the two conditions have nothing in common.",
+          fr: "$1^2/0{,}03 \\approx 33\\ \\text{m}$, soit plus de mille longueurs d'onde. La limite $\\lambda/2\\pi$, elle, est à $5\\ \\text{mm}$. Pour une grande source, les deux conditions n'ont rien à voir.",
+        },
+      },
+      {
+        id: "em-radiation-3",
+        kind: "numeric",
+        statement: {
+          en: "A wire is $5$ wavelengths long and carries the same current everywhere. At which angle from the perpendicular to the wire, in degrees, is the first direction that receives nothing?",
+          fr: "Un fil est long de $5$ longueurs d'onde et parcouru par le même courant partout. À quel angle de la perpendiculaire au fil, en degrés, se trouve la première direction qui ne reçoit rien ?",
+        },
+        answer: 11.5,
+        tolerance: 0.3,
+        hints: [
+          {
+            en: "For a wire of length $L$, the first dark direction is at the angle $\\theta$ such that $L\\sin\\theta = \\lambda$.",
+            fr: "Pour un fil de longueur $L$, la première direction sombre est à l'angle $\\theta$ tel que $L\\sin\\theta = \\lambda$.",
+          },
+        ],
+        explanation: {
+          en: "$\\sin\\theta = \\lambda/L = 0.2$, hence $\\theta \\approx 11.5°$. The longer the source, the narrower its beam. A slit $5\\,\\lambda$ wide gives the same angle.",
+          fr: "$\\sin\\theta = \\lambda/L = 0{,}2$, donc $\\theta \\approx 11{,}5°$. Plus la source est longue, plus son faisceau est étroit. Une fente large de $5\\,\\lambda$ donne le même angle.",
+        },
+      },
+      {
+        id: "em-radiation-4",
+        statement: {
+          en: "Two small antennas have the same dipole moment. The second one oscillates twice as fast. How much more power does it radiate?",
+          fr: "Deux petites antennes ont le même moment dipolaire. La seconde oscille deux fois plus vite. Combien de fois plus de puissance rayonne-t-elle ?",
+        },
+        choices: [
+          { text: { en: "16 times", fr: "16 fois" }, correct: true },
+          { text: { en: "2 times", fr: "2 fois" } },
+          { text: { en: "4 times", fr: "4 fois" } },
+          { text: { en: "The same", fr: "Autant" } },
+        ],
+        explanation: {
+          en: "Far away, the field is proportional to $\\omega^2 p$, where $\\omega$ is $2\\pi$ times the frequency and $p$ the dipole moment, so it is multiplied by 4. The power goes as its square: 16. Slow circuits hardly radiate, whereas atoms, which are very fast, do it well.",
+          fr: "Au loin, le champ est proportionnel à $\\omega^2 p$, où $\\omega$ vaut $2\\pi$ fois la fréquence et $p$ est le moment dipolaire, donc il est multiplié par 4. La puissance varie comme son carré : 16. Les circuits lents ne rayonnent presque pas, alors que les atomes, très rapides, le font bien.",
+        },
+      },
+      {
+        id: "em-radiation-5",
+        statement: {
+          en: "An atom $0.1\\ \\text{nm}$ wide emits light of wavelength $500\\ \\text{nm}$. Its field is computed $5\\ \\text{nm}$ away from it. Which simplification is allowed?",
+          fr: "Un atome large de $0{,}1\\ \\text{nm}$ émet une lumière de longueur d'onde $500\\ \\text{nm}$. On calcule son champ à $5\\ \\text{nm}$ de lui. Quelle simplification est permise ?",
+        },
+        choices: [
+          {
+            text: {
+              en: "Treating it as a dipole, but not as a source of plane waves",
+              fr: "Le traiter comme un dipôle, mais pas comme une source d'ondes planes",
+            },
+            correct: true,
+          },
+          {
+            text: {
+              en: "Treating its wave as plane, but not the atom as a dipole",
+              fr: "Traiter son onde comme plane, mais pas l'atome comme un dipôle",
+            },
+          },
+          { text: { en: "Both", fr: "Les deux" } },
+          { text: { en: "Neither", fr: "Aucune des deux" } },
+        ],
+        explanation: {
+          en: "The atom is $5000$ times smaller than the wavelength, and $50$ times smaller than the distance: it is a dipole. But $5\\ \\text{nm}$ is well below $\\lambda/2\\pi \\approx 80\\ \\text{nm}$: there, the field is that of the charges, and it varies as $1/r^3$.",
+          fr: "L'atome est $5000$ fois plus petit que la longueur d'onde, et $50$ fois plus petit que la distance : c'est un dipôle. Mais $5\\ \\text{nm}$ est bien en dessous de $\\lambda/2\\pi \\approx 80\\ \\text{nm}$ : à cet endroit, le champ est celui des charges, et il varie comme $1/r^3$.",
         },
       },
     ],

@@ -34,6 +34,9 @@ export const SUMMARY_PICKS: Record<ModuleId, string[]> = {
   "em/light": ["E(t) =", "I = |E_1 + E_2|^2"],
   "em/propagation": ["E(x, z) = \\int F", "a \\approx"],
   "em/approximations": ["r = \\sqrt", "F\\!\\left("],
+  "em/polarisation": ["\\vec E = \\begin{pmatrix} E_x", "I = I_0\\cos^2"],
+  "em/maxwell": ["\\oint \\vec E", "\\vec E = -\\frac{\\partial \\vec A}"],
+  "em/radiation": ["\\vec A(\\vec r) =", "\\frac{I(\\theta)}"],
   "em/diffraction": ["I(\\theta) =", "z \\gg"],
 };
 

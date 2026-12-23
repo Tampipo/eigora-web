@@ -1,0 +1,168 @@
+## Polarisation
+
+<Prerequisites chapter="em" module="polarisation" />
+
+<Quiz module="polarisation" part="entry" />
+
+<Quiz module="polarisation" part="trap" />
+
+Le champ électrique n'est pas seulement un nombre : c'est un vecteur, perpendiculaire à la direction dans laquelle la lumière avance. Dans ce plan, il a deux composantes, et chacune oscille avec sa propre amplitude et sa propre phase. Le mouvement qu'elles dessinent ensemble s'appelle la **polarisation**.
+
+### Deux oscillations perpendiculaires
+
+La lumière avance selon l'axe $z$. On note $E_x$ et $E_y$ les composantes du champ sur deux axes perpendiculaires, et $\delta$ le retard de la seconde sur la première.
+
+<TwoOscillations
+  caption={
+    <>
+      En haut, le champ le long du trajet, à un instant donné : la lumière
+      avance selon z. Faites glisser la figure pour tourner autour. Le trait
+      est plus épais et plus clair devant l'axe z que derrière. Les courbes
+      grises sont les deux composantes seules, projetées sur le mur et sur le
+      sol. En bas, le champ au bout du trajet, vu de face par celui qui reçoit
+      la lumière : x vers le haut, y vers la gauche. Le trait orange est le
+      même champ dans les deux dessins.
+    </>
+  }
+/>
+
+Trois choses à essayer :
+
+- **$\delta = 0$ ou 180°.** Les deux composantes passent par zéro ensemble. Le champ reste sur une droite : la lumière est **rectiligne**. Le rapport des amplitudes fixe l'inclinaison de la droite.
+- **$\delta = 90°$ avec des amplitudes égales.** Quand l'une est maximale, l'autre est nulle. Le champ garde la même longueur et tourne : la lumière est **circulaire**. À +90° elle est **gauche**, elle tourne dans le sens inverse des aiguilles d'une montre. À −90° elle est **droite**.
+- **Tout le reste** donne une ellipse. L'intensité, elle, ne dépend jamais de $\delta$ : elle vaut $|E_x|^2 + |E_y|^2$.
+
+On range les deux composantes dans un vecteur complexe, où le retard est une phase :
+
+$$
+\vec E = \begin{pmatrix} E_x \\ E_y\,e^{i\delta} \end{pmatrix}, \qquad \vec E_{\text{gauche}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ i \end{pmatrix}, \qquad \vec E_{\text{droite}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ -i \end{pmatrix}
+$$
+
+### Le polariseur
+
+Un polariseur a un axe. Il laisse passer la composante du champ le long de cet axe, et absorbe l'autre. Les angles sont comptés à partir de $x$, en tournant vers $y$.
+
+<Polarisers
+  caption={
+    <>
+      La lumière arrive polarisée selon x. Le disque gris est un polariseur,
+      ses traits sont parallèles à son axe. Les dessins du bas montrent le
+      champ avant et après chaque élément, vu de face.
+    </>
+  }
+/>
+
+- **Tourner le polariseur** de 0 à 90°. La lumière qui sort est toujours rectiligne, le long de l'axe, et de plus en plus faible. À 90°, il ne reste rien : le polariseur est **croisé** avec la lumière.
+- **Ajouter un polariseur à 45° devant lui.** La lumière revient, avec le quart de l'intensité de départ.
+
+Prenons une lumière rectiligne d'amplitude $E$, donc d'intensité $I_0 = E^2$. Soit $\theta$ l'angle entre son champ et l'axe du polariseur. La composante transmise vaut $E\cos\theta$, et l'intensité transmise $I$ suit la **loi de Malus** :
+
+$$
+I = I_0\cos^2\theta
+$$
+
+Le polariseur ajouté n'est donc pas un simple filtre qui retirerait de la lumière. Il change la direction du champ. À 45°, il transmet la moitié, mais cette moitié n'est plus perpendiculaire au dernier polariseur, qui en transmet à son tour la moitié.
+
+<Quiz module="polarisation" part="check" />
+
+### La lame à retard
+
+Dans certains cristaux, comme le quartz, la lumière n'a pas la même vitesse selon la direction de son champ. Une lame taillée dans un tel cristal a un axe rapide. La composante du champ perpendiculaire à cet axe sort en retard, d'un retard proportionnel à l'épaisseur. Rien n'est absorbé.
+
+| Lame | Retard | Effet |
+|---|---|---|
+| **quart d'onde** | 90° | rectiligne à 45° de l'axe ↔ circulaire |
+| **demi-onde** | 180° | rectiligne → rectiligne, de l'autre côté de l'axe rapide et au même angle |
+
+Un polariseur suivi d'une lame quart d'onde, chacun tourné comme il faut, donne n'importe quelle polarisation.
+
+<PolarisationChallenge />
+
+On s'en sert tous les jours. Un pixel d'écran LCD est un cristal liquide entre deux polariseurs croisés : une tension électrique décide s'il tourne la polarisation, donc si la lumière passe. Au cinéma en 3D, une image est envoyée en circulaire gauche et l'autre en circulaire droite, et chaque verre des lunettes n'en laisse passer qu'une.
+
+<Theory title="Le calcul derrière une lame">
+
+Une lame a deux axes perpendiculaires, un rapide et un lent. On note :
+
+- $\alpha$ l'angle entre $x$ et l'axe rapide ;
+- $\varphi$ le retard que la lame ajoute à la composante lente : 90° pour une lame quart d'onde, 180° pour une demi-onde.
+
+Ce retard $\varphi$ est une propriété de la lame. Le retard $\delta$ du début de la page, celui de $E_y$ sur $E_x$, est une propriété de la lumière.
+
+Pour trouver le champ à la sortie, il y a trois étapes :
+
+1. **décomposer** le champ qui arrive sur les deux axes de la lame ;
+2. **retarder** la composante lente, en la multipliant par $e^{i\varphi}$ ;
+3. **recomposer** le champ, en additionnant les deux composantes.
+
+**Un exemple.** Une lumière d'amplitude 1, polarisée selon $x$, traverse une lame quart d'onde dont l'axe rapide est à $\alpha = -45°$. Les vecteurs de longueur 1 le long des deux axes sont :
+
+$$
+\vec e_{\text{rapide}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \qquad \vec e_{\text{lent}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}
+$$
+
+La lumière qui arrive a la même composante sur chacun, $\cos 45° = 1/\sqrt 2$. À la sortie, la composante lente est multipliée par $e^{i\varphi} = i$, puisque $\varphi = 90°$ :
+
+$$
+\begin{aligned}
+\vec E_{\text{sortie}} &= \frac{1}{\sqrt 2}\,\vec e_{\text{rapide}} + \frac{i}{\sqrt 2}\,\vec e_{\text{lent}} \\[4pt]
+&= \frac12\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \frac{i}{2}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \\[4pt]
+&= \frac{1+i}{2}\begin{pmatrix} 1 \\ i \end{pmatrix}
+\end{aligned}
+$$
+
+Le nombre $(1+i)/2 = \frac{1}{\sqrt 2}\,e^{i\pi/4}$ multiplie les deux composantes à la fois. Il retarde tout le champ d'un huitième de période, sans changer son mouvement. Le reste est $\vec E_{\text{gauche}}$ : la lumière est devenue circulaire gauche.
+
+**Le cas général.** On appelle $M$ la matrice de la lame, celle qui donne le champ de sortie à partir du champ d'entrée : $\vec E_{\text{sortie}} = M\,\vec E_{\text{entrée}}$. Les trois étapes s'y lisent de droite à gauche :
+
+$$
+M = \underbrace{R(\alpha)}_{\text{recomposer}}\;\underbrace{\begin{pmatrix} 1 & 0 \\ 0 & e^{i\varphi} \end{pmatrix}}_{\text{retarder}}\;\underbrace{R(-\alpha)}_{\text{décomposer}}
+$$
+
+$R(\alpha)$ est la matrice d'une rotation d'angle $\alpha$ :
+
+$$
+R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}
+$$
+
+Un polariseur dont l'axe est à l'angle $\alpha$ s'écrit de la même façon, avec 0 à la place de $e^{i\varphi}$ : la composante perpendiculaire à l'axe est absorbée au lieu d'être retardée.
+
+</Theory>
+
+<Theory title="Tout est aussi une somme de gauche et de droite">
+
+Les axes $x$ et $y$ ne sont pas la seule façon de décomposer le champ. Les deux polarisations circulaires conviennent aussi bien. Une lumière rectiligne en contient deux parts égales : deux vecteurs qui tournent en sens opposés, et dont la somme reste sur une droite.
+
+Cette droite est celle où ils se rencontrent. Si l'un prend un peu de retard, ils se rencontrent ailleurs, et la direction tourne de la moitié de ce retard. C'est ce qui se passe dans l'eau sucrée, où la gauche et la droite n'ont pas la même vitesse : la polarisation tourne en avançant, et l'angle mesure la quantité de sucre.
+
+</Theory>
+
+<Theory title="Deux champs perpendiculaires n'interfèrent pas">
+
+Pour deux ondes de champs $\vec E_1$ et $\vec E_2$, qui auraient seules les intensités $I_1$ et $I_2$, l'intensité est $|\vec E_1 + \vec E_2|^2 = I_1 + I_2 + 2\,\mathrm{Re}(\vec E_1^*\cdot\vec E_2)$. Le terme d'interférence contient le produit scalaire des deux champs. S'ils sont perpendiculaires, il est nul, quelle que soit leur phase. Pour cette raison, la page sur la lumière prenait des ondes dont les champs ont tous la même direction.
+
+La phase n'est pas perdue pour autant. Elle change la forme de l'ellipse, et un polariseur à 45° suffit à faire réapparaître les franges.
+
+</Theory>
+
+<Theory title="La lumière ordinaire">
+
+La lumière du Soleil ou d'une lampe n'a pas de polarisation fixe. Son champ change de direction au hasard, bien trop vite pour un détecteur. Un polariseur en transmet la moitié, quel que soit son axe, car $\cos^2\theta$ vaut ½ en moyenne. À la sortie, elle est rectiligne.
+
+La lumière réfléchie par l'eau ou par une route est, elle, surtout polarisée horizontalement. Des lunettes de soleil à axe vertical éliminent donc ces reflets plus que le reste.
+
+</Theory>
+
+<Quiz module="polarisation" part="exercises" />
+
+<Pitfall>
+
+Confondre une lumière circulaire et une lumière sans polarisation. Un polariseur seul ne les distingue pas : il en transmet la moitié dans les deux cas, quel que soit son axe. Mais l'une a une phase bien définie entre ses deux composantes, et l'autre non. Une lame quart d'onde les sépare : la première devient rectiligne et peut être éteinte, la seconde jamais.
+
+</Pitfall>
+
+<Bridge chapter="em" module="polarisation">
+
+On a admis que le champ électrique est perpendiculaire à la direction de la lumière, et qu'un champ magnétique l'accompagne. Les deux viennent des équations de Maxwell, qui disent aussi ce qui se passe près d'une source, là où cette image simple ne tient plus.
+
+</Bridge>

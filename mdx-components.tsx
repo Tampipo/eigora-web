@@ -24,8 +24,13 @@ import { GasMonteCarlo } from "@/components/simulations/GasMonteCarlo";
 import { OperatorMeasurement } from "@/components/simulations/OperatorMeasurement";
 import { PositionBins } from "@/components/simulations/PositionBins";
 import { SeparableStateViewer } from "@/components/simulations/SeparableStateViewer";
+import { LoopChallenge, LoopFields } from "@/components/simulations/MaxwellLoop";
+import { NearAndFar, ThreeFields, WireRadiation } from "@/components/simulations/Radiation";
+import { WireChallenge } from "@/components/simulations/WireChallenge";
 import { PlaneWaveBeam } from "@/components/simulations/PlaneWaveBeam";
 import { OneWave, TwoWaves } from "@/components/simulations/PlaneWaves";
+import { Polarisers, TwoOscillations } from "@/components/simulations/Polarisation";
+import { PolarisationChallenge } from "@/components/simulations/PolarisationChallenge";
 import { SlitBeam } from "@/components/simulations/SlitBeam";
 import { SlitDiffraction } from "@/components/simulations/SlitDiffraction";
 import { SpotChallenge } from "@/components/simulations/SpotChallenge";
@@ -68,6 +73,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     SlitBeam,
     PlaneWaveBeam,
     SpotChallenge,
+    TwoOscillations,
+    Polarisers,
+    PolarisationChallenge,
+    LoopFields,
+    LoopChallenge,
+    ThreeFields,
+    NearAndFar,
+    WireRadiation,
+    WireChallenge,
     FieldApproximations,
     FarChallenge,
     SlitDiffraction,

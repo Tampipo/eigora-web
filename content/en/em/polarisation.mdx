@@ -1,0 +1,168 @@
+## Polarisation
+
+<Prerequisites chapter="em" module="polarisation" />
+
+<Quiz module="polarisation" part="entry" />
+
+<Quiz module="polarisation" part="trap" />
+
+The electric field is not just a number: it is a vector, perpendicular to the direction in which light travels. In that plane it has two components, and each oscillates with its own amplitude and its own phase. The motion they draw together is called the **polarisation**.
+
+### Two perpendicular oscillations
+
+Light travels along the $z$ axis. We call $E_x$ and $E_y$ the components of the field on two perpendicular axes, and $\delta$ the delay of the second after the first.
+
+<TwoOscillations
+  caption={
+    <>
+      Above, the field along the way at a given instant: light moves along z.
+      Drag the figure to turn around it. The line is thicker and brighter in
+      front of the z axis than behind it. The grey curves are the two
+      components alone, projected on the wall and on the floor. Below, the
+      field at the end of the way, seen face on by who receives the light: x
+      upwards, y to the left. The orange line is the same field in both
+      drawings.
+    </>
+  }
+/>
+
+Three things to try:
+
+- **$\delta = 0$ or 180°.** Both components go through zero together. The field stays on a straight line: the light is **linear**. The ratio of the amplitudes sets the tilt of the line.
+- **$\delta = 90°$ with equal amplitudes.** When one is at its largest, the other is zero. The field keeps the same length and turns: the light is **circular**. At +90° it is **left**, it turns counterclockwise. At −90° it is **right**.
+- **Everything else** gives an ellipse. The intensity never depends on $\delta$: it is $|E_x|^2 + |E_y|^2$.
+
+The two components are stored in a complex vector, where the delay is a phase:
+
+$$
+\vec E = \begin{pmatrix} E_x \\ E_y\,e^{i\delta} \end{pmatrix}, \qquad \vec E_{\text{left}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ i \end{pmatrix}, \qquad \vec E_{\text{right}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ -i \end{pmatrix}
+$$
+
+### The polariser
+
+A polariser has an axis. It lets through the component of the field along this axis, and absorbs the other one. Angles are counted from $x$, turning towards $y$.
+
+<Polarisers
+  caption={
+    <>
+      The light arrives polarised along x. The grey disc is a polariser, its
+      lines are parallel to its axis. The drawings below show the field before
+      and after each element, seen face on.
+    </>
+  }
+/>
+
+- **Turn the polariser** from 0 to 90°. The light that comes out is always linear, along the axis, and weaker and weaker. At 90° nothing is left: the polariser is **crossed** with the light.
+- **Add a polariser at 45° in front of it.** The light comes back, with a quarter of the starting intensity.
+
+Take linear light of amplitude $E$, hence of intensity $I_0 = E^2$. Let $\theta$ be the angle between its field and the axis of the polariser. The component that gets through is $E\cos\theta$, and the intensity $I$ that gets through follows **Malus's law**:
+
+$$
+I = I_0\cos^2\theta
+$$
+
+The added polariser is therefore not a mere filter that takes light away. It changes the direction of the field. At 45° it lets half through, but this half is no longer perpendicular to the last polariser, which in turn lets half of it through.
+
+<Quiz module="polarisation" part="check" />
+
+### The wave plate
+
+In some crystals, such as quartz, the speed of light depends on the direction of its field. A plate cut in such a crystal has a fast axis. The component of the field perpendicular to this axis comes out late, by a delay proportional to the thickness. Nothing is absorbed.
+
+| Plate | Delay | Effect |
+|---|---|---|
+| **quarter-wave** | 90° | linear at 45° from the axis ↔ circular |
+| **half-wave** | 180° | linear → linear, on the other side of the fast axis and at the same angle |
+
+A polariser followed by a quarter-wave plate, each turned as needed, gives any polarisation.
+
+<PolarisationChallenge />
+
+These are used every day. A pixel of an LCD screen is a liquid crystal between two crossed polarisers: a voltage decides whether it turns the polarisation, hence whether light gets through. In a 3D cinema, one picture is sent left circular and the other right circular, and each lens of the glasses lets only one through.
+
+<Theory title="The calculation behind a plate">
+
+A plate has two perpendicular axes, a fast one and a slow one. We write:
+
+- $\alpha$ for the angle between $x$ and the fast axis;
+- $\varphi$ for the delay that the plate adds to the slow component: 90° for a quarter-wave plate, 180° for a half-wave plate.
+
+This delay $\varphi$ is a property of the plate. The delay $\delta$ at the start of the page, the one of $E_y$ after $E_x$, is a property of the light.
+
+Finding the field that comes out takes three steps:
+
+1. **split** the incoming field on the two axes of the plate;
+2. **delay** the slow component, by multiplying it by $e^{i\varphi}$;
+3. **rebuild** the field, by adding the two components.
+
+**An example.** Light of amplitude 1, polarised along $x$, goes through a quarter-wave plate whose fast axis is at $\alpha = -45°$. The vectors of length 1 along the two axes are:
+
+$$
+\vec e_{\text{fast}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \qquad \vec e_{\text{slow}} = \frac{1}{\sqrt 2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}
+$$
+
+The incoming light has the same component on each, $\cos 45° = 1/\sqrt 2$. On the way out, the slow component is multiplied by $e^{i\varphi} = i$, since $\varphi = 90°$:
+
+$$
+\begin{aligned}
+\vec E_{\text{out}} &= \frac{1}{\sqrt 2}\,\vec e_{\text{fast}} + \frac{i}{\sqrt 2}\,\vec e_{\text{slow}} \\[4pt]
+&= \frac12\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \frac{i}{2}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \\[4pt]
+&= \frac{1+i}{2}\begin{pmatrix} 1 \\ i \end{pmatrix}
+\end{aligned}
+$$
+
+The number $(1+i)/2 = \frac{1}{\sqrt 2}\,e^{i\pi/4}$ multiplies both components at once. It delays the whole field by an eighth of a period, without changing its motion. What remains is $\vec E_{\text{left}}$: the light has become left circular.
+
+**The general case.** We call $M$ the matrix of the plate, the one that gives the outgoing field from the incoming one: $\vec E_{\text{out}} = M\,\vec E_{\text{in}}$. The three steps are read from right to left:
+
+$$
+M = \underbrace{R(\alpha)}_{\text{rebuild}}\;\underbrace{\begin{pmatrix} 1 & 0 \\ 0 & e^{i\varphi} \end{pmatrix}}_{\text{delay}}\;\underbrace{R(-\alpha)}_{\text{split}}
+$$
+
+$R(\alpha)$ is the matrix of a rotation by the angle $\alpha$:
+
+$$
+R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}
+$$
+
+A polariser whose axis is at the angle $\alpha$ is written in the same way, with 0 in place of $e^{i\varphi}$: the component perpendicular to the axis is absorbed instead of being delayed.
+
+</Theory>
+
+<Theory title="Everything is also a sum of left and right">
+
+The axes $x$ and $y$ are not the only way to split the field. The two circular polarisations do just as well. Linear light contains equal shares of both: two vectors that turn in opposite directions, and whose sum stays on a line.
+
+This line is where they meet. If one of them falls a little behind, they meet elsewhere, and the direction turns by half of this delay. This is what happens in sugar water, where left and right do not have the same speed: the polarisation turns along the way, and the angle measures the amount of sugar.
+
+</Theory>
+
+<Theory title="Two perpendicular fields do not interfere">
+
+For two waves of fields $\vec E_1$ and $\vec E_2$, which alone would have the intensities $I_1$ and $I_2$, the intensity is $|\vec E_1 + \vec E_2|^2 = I_1 + I_2 + 2\,\mathrm{Re}(\vec E_1^*\cdot\vec E_2)$. The interference term contains the dot product of the two fields. If they are perpendicular it is zero, whatever their phase. This is why the page on light used waves whose fields all have the same direction.
+
+The phase is not lost, though. It changes the shape of the ellipse, and a polariser at 45° is enough to bring the fringes back.
+
+</Theory>
+
+<Theory title="Ordinary light">
+
+Light from the Sun or from a lamp has no fixed polarisation. Its field changes direction at random, far too fast for a detector. A polariser lets half of it through, whatever its axis, because $\cos^2\theta$ is ½ on average. What comes out is linear.
+
+Light reflected by water or by a road, on the other hand, is mostly polarised horizontally. Sunglasses with a vertical axis therefore remove these reflections more than the rest.
+
+</Theory>
+
+<Quiz module="polarisation" part="exercises" />
+
+<Pitfall>
+
+Confusing circular light with light that has no polarisation. A polariser on its own cannot tell them apart: it lets half through in both cases, whatever its axis. But one has a well defined phase between its two components, and the other does not. A quarter-wave plate separates them: the first becomes linear and can be put out, the second never can.
+
+</Pitfall>
+
+<Bridge chapter="em" module="polarisation">
+
+We took for granted that the electric field is perpendicular to the direction of light, and that a magnetic field comes with it. Both follow from Maxwell's equations, which also tell what happens close to a source, where this simple picture no longer holds.
+
+</Bridge>

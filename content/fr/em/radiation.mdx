@@ -1,0 +1,146 @@
+## Champ émis par une source
+
+<Prerequisites chapter="em" module="radiation" />
+
+<Quiz module="radiation" part="entry" />
+
+<Quiz module="radiation" part="trap" />
+
+Un courant qui oscille émet une onde. C'est le cas dans une antenne de radio comme dans un atome. On sait calculer le champ exact de n'importe quelle source, mais ce calcul est rarement nécessaire : assez loin, ou pour une source assez petite, il se simplifie beaucoup. Cette page dit quand on en a le droit.
+
+### Chaque morceau de courant émet une onde
+
+La source est un courant de densité $\vec j$, qui oscille à la pulsation $\omega$. On note $\lambda$ la longueur d'onde et $k = 2\pi/\lambda$. Chaque petit morceau de la source, placé en $\vec r\,'$ et de volume $d^3r'$, émet une onde sphérique. Au point $\vec r$ où l'on observe, à la distance $R = |\vec r - \vec r\,'|$ du morceau, cette onde est affaiblie comme $1/R$ et sa phase a tourné de $kR$. Le potentiel vecteur est la somme de toutes ces ondes :
+
+$$
+\vec A(\vec r) = \frac{\mu_0}{4\pi}\int \vec j(\vec r\,')\,\frac{e^{ikR}}{R}\,d^3r'
+$$
+
+On en tire $\vec B$ puis $\vec E$, comme sur la page précédente. Rien n'est négligé : la formule est exacte partout en dehors de la source.
+
+Trois longueurs entrent en jeu : la distance $r$ à la source, la longueur d'onde $\lambda$ et la taille $L$ de la source. Chaque approximation compare certaines d'entre elles.
+
+### Près et loin d'une petite source
+
+On prend d'abord une source bien plus petite que $\lambda$, avec un courant le long de l'axe $x$, vertical sur la figure. On l'appelle un **dipôle**. Dans la direction repérée par l'angle $\theta$, compté à partir de l'axe horizontal $z$, on compare son champ à celui d'une onde plane qui s'éloignerait de la source.
+
+<NearAndFar
+  caption={
+    <>
+      Le dipôle est en rouge, à gauche. Entre les deux lignes pointillées, le
+      champ est celui d'une onde plane, à l'écart toléré près. En bas,
+      l'amplitude des deux champs sur l'axe z, c'est-à-dire droit devant,
+      dans une unité où c = 1.
+    </>
+  }
+/>
+
+- **Loin**, les deux champs ont la même amplitude, et elle diminue comme $1/r$. L'énergie qui traverse une sphère, proportionnelle à $|\vec E|^2\times 4\pi r^2$, est donc la même à toute distance : elle part et ne revient pas.
+- **Près**, en dessous de $\lambda/2\pi \approx 0{,}16\,\lambda$, les courbes quittent la droite. Le champ devient celui des charges et du courant de l'antenne, comme s'ils étaient immobiles. Tout près, $\vec E$ varie comme $1/r^3$ et $\vec B$ comme $1/r^2$.
+- **Sur le côté**, la zone pointillée s'élargit avec la distance, mais n'atteint jamais l'axe $x$. Il reste en effet une composante de $\vec E$ le long de la direction $\theta$, qui diminue comme $1/r^2$. Comparée au reste du champ, elle vaut environ $\dfrac{2\tan\theta}{kr}$.
+
+La distance « loin » dépend donc de la direction. Pour un écart de 10 %, il suffit de $0{,}6\,\lambda$ droit devant, mais il faut environ $3\,\lambda$ à 45°.
+
+<Quiz module="radiation" part="check" />
+
+### Loin d'une source étendue
+
+Prenons maintenant une source de taille $L$ quelconque, vue de loin dans la direction du vecteur $\vec u$, de longueur 1. La distance à chaque morceau est presque $R \approx r - \vec u\cdot\vec r\,'$. On la garde dans la phase et on écrit simplement $1/r$ pour l'amplitude :
+
+$$
+\vec A(\vec r) \approx \frac{\mu_0}{4\pi}\,\frac{e^{ikr}}{r}\int \vec j(\vec r\,')\,e^{-ik\,\vec u\cdot\vec r\,'}\,d^3r', \qquad \vec E \approx i\omega\,\vec A_\perp
+$$
+
+$\vec A_\perp$ est la partie de $\vec A$ perpendiculaire à $\vec u$. L'intégrale est une **transformée de Fourier** du courant. C'est la formule de Fraunhofer, avec la même condition : $r \gg L^2/\lambda$.
+
+La figure montre un fil de longueur $L$, parcouru par le même courant partout. La courbe du bas est l'intensité envoyée dans chaque direction, comparée à celle d'un dipôle.
+
+<WireRadiation
+  caption={
+    <>
+      En haut, le champ exact autour du fil, en rouge à gauche. En bas,
+      l'intensité envoyée au loin dans chaque direction : plus la courbe est
+      éloignée du centre, plus il y a de lumière. L'axe z est horizontal,
+      comme sur la carte.
+    </>
+  }
+/>
+
+- **$L$ petit.** Les deux courbes se confondent. L'intensité varie comme $\cos^2\theta$ : elle est maximale perpendiculairement au fil, et nulle le long du fil.
+- **$L$ grand.** La lumière se concentre droit devant. Les morceaux du fil sont en phase pour $\theta = 0$, et de moins en moins dès que l'on s'écarte.
+- **$L > \lambda$.** Une direction ne reçoit plus rien, celle où $L\sin\theta = \lambda$. C'est la flèche orange : pour $L = 2\lambda$, elle est à 30° de l'axe $z$, et il y en a une autre à −30°. Sur la carte, choisissez l'intensité : une traînée sombre prolonge la flèche. Tout près du fil, il reste de la lumière, car cette direction ne s'éteint qu'au loin.
+- **Au-delà de cette direction**, un peu de lumière revient, 2 % du maximum. C'est trop peu pour la voir sur la courbe du bas. Passez en échelle logarithmique, où chaque cercle correspond à dix fois plus de lumière que le précédent : la courbe rentre jusqu'au centre à 30°, puis dessine un petit lobe.
+
+L'intensité dans la direction $\theta$, divisée par celle qui part droit devant, vaut, en notant $\beta$ la moitié du déphasage entre les deux bouts du fil :
+
+$$
+\frac{I(\theta)}{I(0)} = \cos^2\theta\left(\frac{\sin\beta}{\beta}\right)^2, \qquad \beta = \frac{\pi L\sin\theta}{\lambda}
+$$
+
+Le second facteur est celui d'une fente de largeur $L$. Un fil et une fente répartissent la lumière de la même façon, parce que c'est la même somme d'ondes.
+
+<WireChallenge />
+
+### Les trois approximations
+
+| Condition | Ce que l'on gagne |
+|---|---|
+| $r \gg \lambda$ | localement, chaque onde est plane : $\vec E$, $\vec B$ et la direction sont perpendiculaires |
+| $r \gg L$ et $r \gg L^2/\lambda$ | le champ est une transformée de Fourier du courant |
+| $L \ll \lambda$ et $r \gg L$ | la source entière se résume à un vecteur, son moment dipolaire |
+
+Elles sont indépendantes. Un atome est un dipôle même à une distance bien plus petite que $\lambda$. Une antenne de dix longueurs d'onde n'en est jamais un, même vue de très loin.
+
+<Theory title="Le dipôle">
+
+Si $L \ll \lambda$, l'exponentielle dans l'intégrale vaut 1 pour tous les morceaux. Il reste la somme des courants, que l'on écrit $\int \vec j\,d^3r' = -i\omega\,\vec p$. Le vecteur $\vec p$ est le **moment dipolaire** : pour deux charges $+q$ et $-q$ séparées par $\vec d$, il vaut $q\,\vec d$. Loin de lui :
+
+$$
+\vec E = \frac{\mu_0\,\omega^2}{4\pi}\,\frac{e^{ikr}}{r}\,\vec p_\perp
+$$
+
+Le champ est proportionnel à $\vec p_\perp$, la partie de $\vec p$ que l'on voit depuis le point d'observation. Vu le long de son axe, un dipôle ne montre rien, et n'envoie rien.
+
+En additionnant l'énergie envoyée dans toutes les directions, on obtient la puissance rayonnée, ou formule de Larmor :
+
+$$
+P = \frac{\mu_0\,\omega^4\,|\vec p\,|^2}{12\pi c}
+$$
+
+À moment égal, doubler la fréquence multiplie la puissance par 16.
+
+</Theory>
+
+<Theory title="Pourquoi un fil d'une longueur d'onde n'envoie rien au bout">
+
+Coupons un fil en deux moitiés. Dans la direction $\theta$, deux morceaux séparés de $L/2$ envoient des ondes décalées de $\frac{L}{2}\sin\theta$. Si $L\sin\theta = \lambda$, ce décalage est d'une demi-longueur d'onde. Chaque morceau de la première moitié est alors annulé par son voisin de la seconde.
+
+C'est l'argument des zones noires d'une fente, sur la page de diffraction. Il demande $\sin\theta = \lambda/L \le 1$ : un fil plus court qu'une longueur d'onde éclaire toutes les directions, sauf son axe.
+
+</Theory>
+
+<Theory title="Et une vraie antenne ?">
+
+Le courant ne peut pas être le même partout dans un fil isolé, car il doit s'annuler aux deux bouts. Dans une antenne de longueur $\lambda/2$, la plus courante, il a la forme d'une arche : maximal au milieu, nul aux extrémités. L'intensité devient
+
+$$
+\frac{I(\theta)}{I(0)} = \left(\frac{\cos\left(\frac{\pi}{2}\sin\theta\right)}{\cos\theta}\right)^2
+$$
+
+Elle s'écarte de celle d'un dipôle d'environ 10 %, contre 17 % pour le fil uniforme de même longueur : les bouts, qui sont les plus loin du centre, comptent moins.
+
+</Theory>
+
+<Quiz module="radiation" part="exercises" />
+
+<Pitfall>
+
+Croire que « loin » veut dire une seule chose. À $20\,\lambda$ d'une antenne longue de $10\,\lambda$, on est loin de chacun de ses morceaux, et l'onde de chacun est plane. Mais $L^2/\lambda$ vaut $100\,\lambda$ : la transformée de Fourier ne donne pas encore le bon champ. C'est la distance $L^2/\lambda$ qu'il faut dépasser pour mesurer le diagramme d'une grande antenne.
+
+</Pitfall>
+
+<Bridge chapter="em" module="radiation">
+
+Une source n'est pas forcément branchée à un générateur. Quand la lumière éclaire un électron, elle le fait osciller, et il rayonne à son tour comme un petit dipôle. Ce qu'on voit alors est de la lumière diffusée.
+
+</Bridge>

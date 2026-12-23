@@ -13,8 +13,9 @@ import {
 } from "react";
 import { useTranslations } from "next-intl";
 
-import type { ComplexFieldSchema } from "@/lib/api/schemas";
+import type { ComplexFieldSchema, LoopRequest } from "@/lib/api/schemas";
 import { cn } from "@/lib/cn";
+import { FigureFrame } from "./FigureFrame";
 import { COLORS } from "./plot-theme";
 
 // The animated map shared by the electromagnetism pages.
@@ -43,6 +44,10 @@ interface Overlay {
   probe?: { x: number; z: number };
   /** Where each wave goes: an arrow at its angle from the z axis, in radians. */
   directions?: Direction[];
+  /** A rectangle the reader follows counterclockwise. */
+  loop?: LoopRequest;
+  /** Length of a wire along x at the origin, drawn as a dot when it is 0. */
+  wire?: number;
 }
 
 export interface Direction {
@@ -111,31 +116,20 @@ export function WaveFigure({
   children?: ReactNode;
 }) {
   return (
-    <figure
+    <FigureFrame
       id={id}
-      className="not-prose my-10 scroll-mt-20 overflow-hidden rounded-xl border border-border bg-surface/40 shadow-card"
+      controls={controls}
+      caption={caption}
+      error={map.data ? map.error : null}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_250px]">
-        <div className="min-w-0">
-          {toolbar && (
-            <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-xs">
-              {toolbar}
-            </div>
-          )}
-          <WaveMap {...map} />
-          {children && <div className="border-t border-border p-2">{children}</div>}
+      {toolbar && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 text-xs">
+          {toolbar}
         </div>
-        <div className="space-y-3.5 border-t border-border p-4 lg:border-l lg:border-t-0">
-          {controls}
-          {map.error && map.data && <p className="text-xs text-red-400">{map.error.message}</p>}
-        </div>
-      </div>
-      {caption && (
-        <figcaption className="border-t border-border px-4 py-2 text-xs text-muted">
-          {caption}
-        </figcaption>
       )}
-    </figure>
+      <WaveMap {...map} />
+      {children && <div className="border-t border-border p-2">{children}</div>}
+    </FigureFrame>
   );
 }
 
@@ -253,7 +247,7 @@ function WaveCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const phase = useRef(0);
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const { openings, spot, screen, probe, directions } = overlay;
+  const { openings, spot, screen, probe, directions, loop, wire } = overlay;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -265,15 +259,15 @@ function WaveCanvas({
     return () => observer.disconnect();
   }, []);
 
-  // One pixel per sample, x upwards; the browser stretches it to the figure.
+  // One pixel per sample, x upwards; the browser stretches it to the figure. It
+  // blends colours, not fields, which shows as grain on a map of few samples:
+  // these get more pixels, with the field in between.
   const map = useMemo(() => {
-    const [nx, nz] = [data.x.length, data.z.length];
-    const re = new Float32Array(nx * nz);
-    const im = new Float32Array(nx * nz);
-    for (let i = 0; i < nx; i++) {
-      re.set(data.field.re[nx - 1 - i], i * nz);
-      im.set(data.field.im[nx - 1 - i], i * nz);
-    }
+    const finer = Math.max(1, Math.round(240 / data.x.length));
+    const nx = (data.x.length - 1) * finer + 1;
+    const nz = (data.z.length - 1) * finer + 1;
+    const re = refine(data.field.re, finer);
+    const im = refine(data.field.im, finer);
     const canvas = document.createElement("canvas");
     canvas.width = nz;
     canvas.height = nx;
@@ -296,13 +290,30 @@ function WaveCanvas({
         screen,
         probe,
         directions,
+        loop,
+        wire,
       });
       onFrame?.(phase.current);
       if (moving) raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [map, data, view, moving, size, full, onFrame, openings, spot, screen, probe, directions]);
+  }, [
+    map,
+    data,
+    view,
+    moving,
+    size,
+    full,
+    onFrame,
+    openings,
+    spot,
+    screen,
+    probe,
+    directions,
+    loop,
+    wire,
+  ]);
 
   const drag = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!onPoint) return;
@@ -325,10 +336,29 @@ function WaveCanvas({
       onPointerMove={drag}
       className={cn(
         "absolute inset-0 h-full w-full",
-        onPoint && (probe ? "cursor-move touch-none" : "cursor-ew-resize touch-pan-y"),
+        onPoint && (probe || loop ? "cursor-move touch-none" : "cursor-ew-resize touch-pan-y"),
       )}
     />
   );
+}
+
+/** Values between the samples, `finer` times closer, first row last. */
+function refine(rows: number[][], finer: number) {
+  const nx = (rows.length - 1) * finer + 1;
+  const nz = (rows[0].length - 1) * finer + 1;
+  const out = new Float32Array(nx * nz);
+  for (let i = 0; i < nx; i++) {
+    const [row, u] = [Math.floor(i / finer), (i % finer) / finer];
+    const below = rows[row];
+    const above = u > 0 ? rows[row + 1] : below;
+    for (let j = 0, at = (nx - 1 - i) * nz; j < nz; j++, at++) {
+      const [k, v] = [Math.floor(j / finer), (j % finer) / finer];
+      const l = v > 0 ? k + 1 : k;
+      out[at] =
+        (1 - u) * ((1 - v) * below[k] + v * below[l]) + u * ((1 - v) * above[k] + v * above[l]);
+    }
+  }
+  return out;
 }
 
 function paintMap(
@@ -375,7 +405,7 @@ function draw(
   size: { w: number; h: number },
   map: HTMLCanvasElement,
   data: WaveData,
-  { openings, spot, screen, probe, directions }: Overlay,
+  { openings, spot, screen, probe, directions, loop, wire }: Overlay,
 ) {
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx) return;
@@ -428,6 +458,17 @@ function draw(
     strokeOver(ctx, ring, COLORS.reference, 2);
   }
 
+  if (wire !== undefined) {
+    const line = new Path2D();
+    line.moveTo(left, toY(wire / 2));
+    line.lineTo(left, toY(-wire / 2));
+    ctx.lineCap = "round";
+    strokeOver(ctx, line, COLORS.accent, 7);
+    ctx.lineCap = "butt";
+  }
+
+  if (loop) drawLoop(ctx, toX(loop.z), toY(loop.x), loop.width * scale, loop.height * scale);
+
   if (directions) drawDirections(ctx, directions, { x: left, y: toY(0), length: 3 * scale });
 
   if (screen) drawScreen(ctx, size, { left, top, width, height, at: toX(screen.z) }, screen.light);
@@ -467,6 +508,27 @@ function strokeOver(
   ctx.lineWidth = width;
   ctx.strokeStyle = color;
   ctx.stroke(path);
+}
+
+/** A rectangle around a point, with the way it is followed on each side. */
+function drawLoop(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  const path = new Path2D();
+  path.rect(x - w / 2, y - h / 2, w, h);
+  const s = Math.min(1, w / 24, h / 24);
+  // Middle of each side, and the direction there; y goes down on a canvas.
+  for (const [ux, uy] of [
+    [1, 0],
+    [0, -1],
+    [-1, 0],
+    [0, 1],
+  ]) {
+    const [mx, my] = [x - (uy * w) / 2, y + (ux * h) / 2];
+    for (const side of [1, -1]) {
+      path.moveTo(mx + 5 * s * ux, my + 5 * s * uy);
+      path.lineTo(mx + s * (6 * side * uy - 4 * ux), my + s * (6 * side * ux - 4 * uy));
+    }
+  }
+  strokeOver(ctx, path, COLORS.reference, 2);
 }
 
 /** Arrows from the middle of the left side, and their angle with the z axis. */

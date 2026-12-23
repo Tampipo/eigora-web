@@ -173,6 +173,21 @@
         "title": "La lumière en tant que champs",
         "summary": "Un champ qui oscille en chaque point, résumé par une amplitude et une phase. Additionner deux lumières, et parfois obtenir du noir.",
         "tags": "champ électrique, onde plane, amplitude complexe, phase, interférences, intensité"
+      },
+      "polarisation": {
+        "title": "Polarisation",
+        "summary": "Le champ électrique a une direction, et cette direction bouge : lumière rectiligne, circulaire ou elliptique, et comment la transformer.",
+        "tags": "polarisation, loi de Malus, polariseur, lame quart d'onde, circulaire, rectiligne"
+      },
+      "maxwell": {
+        "title": "Équations de Maxwell, et les champs A, E et B",
+        "summary": "Suivre les champs le long d'une boucle pour voir ce que les équations disent, puis d'où viennent le potentiel vecteur et l'onde.",
+        "tags": "équations de Maxwell, champ magnétique, potentiel vecteur, Faraday, circulation, flux, équation d'onde"
+      },
+      "radiation": {
+        "title": "Champ émis par une source",
+        "summary": "Un courant qui oscille envoie de la lumière : le champ exact près et loin de lui, et les trois approximations qui le simplifient.",
+        "tags": "rayonnement, dipôle, antenne, champ proche, champ lointain, zone de rayonnement, approximation dipolaire"
       }
     }
   },
@@ -687,6 +702,112 @@
         "yours": "votre onde",
         "done": "Les trois points sont éteints. Regardez la carte en intensité : la lumière est allée ailleurs."
       }
+    },
+    "polarisation": {
+      "canvas": "Lumière qui avance de gauche à droite, avec le mouvement du champ électrique vu de face entre les éléments. {summary}",
+      "faceOn": "le champ vu de face, en recevant la lumière",
+      "polariser": "polariseur",
+      "plate": "lame",
+      "kind": {
+        "dark": "éteinte",
+        "linear": "rectiligne",
+        "left": "circulaire gauche",
+        "right": "circulaire droite",
+        "ellipticLeft": "elliptique gauche",
+        "ellipticRight": "elliptique droite"
+      },
+      "alongX": "amplitude selon x",
+      "alongY": "amplitude selon y",
+      "delay": "retard de y sur x",
+      "last": "axe du polariseur",
+      "middle": "axe du polariseur ajouté",
+      "addMiddle": "ajouter un polariseur avant",
+      "axisOfPolariser": "axe du polariseur",
+      "axisOfPlate": "axe rapide de la lame",
+      "challenge": {
+        "title": "Défi : fabriquer une polarisation",
+        "result": "lumière obtenue : {kind}",
+        "done": "Une lame quart d'onde passe du rectiligne au circulaire et inversement, une lame demi-onde fait tourner le rectiligne, et les deux ne perdent aucune lumière.",
+        "circular": {
+          "intro": "La lumière arrive polarisée selon x. Tournez la lame quart d'onde pour obtenir une circulaire gauche, dessinée en tirets.",
+          "hint": "il faut deux parts égales sur les axes de la lame, et le bon sens de rotation"
+        },
+        "turn": {
+          "intro": "La lumière arrive polarisée selon x. Tournez la lame demi-onde pour la faire sortir rectiligne à 60° de x.",
+          "hint": "une lame demi-onde renvoie la polarisation de l'autre côté de son axe, comme un miroir"
+        },
+        "straighten": {
+          "intro": "La lumière arrive circulaire gauche. Tournez la lame quart d'onde pour la faire sortir rectiligne à 30° de x.",
+          "hint": "la sortie est toujours rectiligne, à 45° de l'axe de la lame"
+        },
+        "dark": {
+          "intro": "La lumière arrive circulaire gauche. Avec la lame quart d'onde et le polariseur, éteignez-la complètement.",
+          "hint": "regardez la polarisation entre les deux éléments, puis croisez le polariseur avec elle"
+        }
+      },
+      "view": {
+        "oblique": "De biais",
+        "side": "De côté",
+        "front": "De face"
+      }
+    },
+    "loop": {
+      "canvas": "Un champ autour d'une petite antenne, et une boucle rectangulaire centrée en x = {x}, z = {z}, en longueurs d'onde. La boucle se déplace en la faisant glisser.",
+      "width": "largeur, selon z",
+      "height": "hauteur, selon x",
+      "amplitudes": "amplitudes (maximum au cours du temps)",
+      "challenge": {
+        "title": "Défi : régler la boucle",
+        "name": "boucle large de {width} λ",
+        "most": {
+          "intro": "La boucle est centrée à 5 λ de l'antenne. Quelle est la plus petite largeur pour laquelle la circulation de E passe par un maximum ?",
+          "hint": "les deux côtés verticaux doivent recevoir des champs opposés"
+        },
+        "none": {
+          "intro": "Quelle est la plus petite largeur qui annule presque la circulation de E ?",
+          "hint": "il faut autant de bleu que d'orange dans la boucle"
+        },
+        "again": {
+          "intro": "Et la largeur suivante qui l'annule presque ? Cette fois, les valeurs sont cachées.",
+          "hint": "combien de longueurs d'onde faut-il ajouter ?"
+        },
+        "hidden": "Les valeurs apparaissent quand vous vérifiez.",
+        "done": "Maximum à λ/2, presque rien à λ, puis à 2 λ. Il reste un peu de circulation, car l'onde faiblit entre les deux côtés."
+      }
+    },
+    "radiation": {
+      "pointCanvas": "Un champ autour d'une petite antenne placée à l'origine, et un point en x = {x}, z = {z}, en longueurs d'onde. Le point se déplace en le faisant glisser.",
+      "wireCanvas": "Un champ autour d'un fil de longueur {length} longueurs d'onde, placé le long de l'axe x.",
+      "drag": "Faites glisser le cercle sur la carte pour choisir le point.",
+      "amplitudes": "amplitudes (maximum au cours du temps) au point choisi, à {r} λ de l'antenne",
+      "allowed": "écart toléré",
+      "atPoint": "au point choisi",
+      "distance": "distance à l'antenne",
+      "gap": "écart à l'onde plane",
+      "law": "1/r",
+      "ahead": "distance r / λ, droit devant",
+      "amplitude": "amplitude",
+      "worst": "écart entre les deux courbes, au plus",
+      "length": "longueur du fil",
+      "dipole": "dipôle",
+      "wire": "fil",
+      "challenge": {
+        "title": "Défi : la longueur du fil",
+        "name": "fil de {length} λ",
+        "small": "Quel est le fil le plus long que l'on peut remplacer par un dipôle, si l'on tolère un écart de 10 % ?",
+        "dark": "Quel est le fil le plus court qui n'envoie rien à 30° de l'axe z ?",
+        "blind": "Et à 45° ? Cette fois, prédisez la longueur sans la figure.",
+        "short": "le fil cherché est plus long",
+        "long": "le fil cherché est plus court",
+        "hidden": "La figure apparaît quand vous vérifiez.",
+        "done": "0,36 λ, puis 2 λ et 1,41 λ. Dans les deux derniers cas, L sin θ vaut une longueur d'onde."
+      },
+      "dark": "direction θ sans lumière",
+      "none": "aucune",
+      "scale": "Échelle :",
+      "linear": "linéaire",
+      "log": "logarithmique",
+      "circles": "d'un cercle au suivant : 10 fois plus de lumière"
     }
   }
 }

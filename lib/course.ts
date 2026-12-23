@@ -61,6 +61,9 @@ export const REQUIRES: Record<ModuleId, ModuleId[]> = {
   "em/light": [],
   "em/propagation": ["em/light"],
   "em/approximations": ["em/propagation"],
+  "em/polarisation": ["em/light"],
+  "em/maxwell": ["em/polarisation"],
+  "em/radiation": ["em/maxwell", "em/approximations"],
   // The far pattern is where the plane waves of the slits come apart.
   "em/diffraction": ["em/propagation"],
 };
@@ -182,6 +185,37 @@ export const TEMPLATE_PAGES: Partial<Record<ModuleId, TemplatePage>> = {
       },
     ],
     next: "em/diffraction",
+  },
+  "em/polarisation": {
+    background: [
+      {
+        fr: "Projection d'un vecteur, matrice de rotation",
+        en: "Projection of a vector, rotation matrix",
+      },
+    ],
+    next: "em/maxwell",
+  },
+  "em/maxwell": {
+    background: [
+      {
+        fr: "Flux d'un champ à travers une surface, circulation le long d'une boucle",
+        en: "Flux of a field through a surface, circulation around a loop",
+      },
+      {
+        fr: "Divergence, rotationnel et gradient",
+        en: "Divergence, curl and gradient",
+      },
+    ],
+    next: "em/radiation",
+  },
+  "em/radiation": {
+    background: [
+      {
+        fr: "Transformée de Fourier d'une porte",
+        en: "Fourier transform of a rectangular function",
+      },
+    ],
+    next: null,
   },
   "em/diffraction": {
     background: [

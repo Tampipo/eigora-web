@@ -1,0 +1,157 @@
+## Équations de Maxwell, et les champs A, E et B
+
+<Prerequisites chapter="em" module="maxwell" />
+
+<Quiz module="maxwell" part="entry" />
+
+<Quiz module="maxwell" part="trap" />
+
+Jusqu'ici, la lumière était un champ électrique $\vec E$. Elle contient aussi un champ magnétique $\vec B$, et les deux ne sont pas indépendants : quatre équations les relient entre eux et à la matière qui les produit.
+
+### Ce que disent les quatre équations
+
+Il y a deux façons de résumer un champ de vecteurs dans une région :
+
+- son **flux** à travers une surface : on additionne, sur toute la surface, la composante du champ perpendiculaire à elle ;
+- sa **circulation** le long d'une boucle : on additionne, sur tout le contour, la composante du champ le long du chemin.
+
+La divergence ($\mathrm{div}$) est le flux qui sort d'un très petit volume, divisé par ce volume. Le rotationnel ($\overrightarrow{\mathrm{rot}}$) est la circulation autour d'une très petite boucle, divisée par sa surface. On note $\rho$ la densité de charge, $\vec j$ la densité de courant et $c$ la vitesse de la lumière. $\varepsilon_0$ et $\mu_0$ sont deux constantes du vide, avec $\varepsilon_0\mu_0 c^2 = 1$.
+
+| Équation | Ce qu'elle dit |
+|---|---|
+| $\mathrm{div}\,\vec E = \rho/\varepsilon_0$ | le champ électrique sort des charges positives et entre dans les négatives |
+| $\mathrm{div}\,\vec B = 0$ | il n'existe pas de charge magnétique : ce qui entre ressort |
+| $\overrightarrow{\mathrm{rot}}\,\vec E = -\dfrac{\partial \vec B}{\partial t}$ | un champ $\vec B$ qui change fait circuler $\vec E$ |
+| $\overrightarrow{\mathrm{rot}}\,\vec B = \mu_0\,\vec j + \dfrac{1}{c^2}\dfrac{\partial \vec E}{\partial t}$ | un courant, ou un champ $\vec E$ qui change, fait circuler $\vec B$ |
+
+### Une boucle dans le champ
+
+Une très petite antenne est placée à l'origine. Un courant y oscille le long de l'axe $x$, vertical sur la figure. L'axe $z$ va vers la droite et l'axe $y$ vers vous. Dans ce plan, $\vec E$ n'a que des composantes $E_x$ et $E_z$, et $\vec B$ n'a que la composante $B_y$ : il traverse la figure.
+
+La figure compare trois nombres, pour une boucle rectangulaire que l'on déplace :
+
+- $\Phi_B$, le flux de $\vec B$ à travers la boucle ;
+- la circulation de $\vec E$ le long de la boucle, dans le sens des flèches, notée $\oint \vec E\cdot d\vec\ell$, où $d\vec\ell$ est un petit pas sur la boucle ;
+- la circulation du **potentiel vecteur** $\vec A$, un troisième champ que l'on définit juste après.
+
+Les longueurs sont en longueurs d'onde $\lambda$. Les champs sont mesurés dans une unité où $c = 1$. La pulsation $\omega$ vaut alors $2\pi$, et on multiplie deux des trois nombres par $\omega$ pour les comparer au dernier.
+
+<LoopFields
+  caption={
+    <>
+      La carte montre un champ autour de l'antenne, en rouge à gauche : bleu
+      pour une valeur positive, orange pour une valeur négative. En bas, le
+      flux et les circulations pour la boucle dessinée, chacun calculé
+      séparément. La courbe grise épaisse et la courbe fine posée dessus sont
+      le flux de B et la circulation de A.
+    </>
+  }
+/>
+
+- **Déplacer et déformer la boucle.** Les trois amplitudes changent, mais elles restent égales entre elles. La circulation de $\vec E$ a toujours un quart de période de retard sur le flux. C'est l'équation de Faraday, appliquée à une boucle entière :
+
+$$
+\oint \vec E\cdot d\vec\ell = -\frac{d\Phi_B}{dt}
+$$
+
+- **Élargir la boucle jusqu'à $\lambda/2$.** Elle contient alors une seule couleur à certains instants, et le flux est grand. Vers $\lambda$, elle contient toujours autant de bleu que d'orange, et il ne reste presque rien.
+
+Pourquoi un quart de période ? Une oscillation $e^{-i\omega t}$ dérivée puis changée de signe est multipliée par $i\omega$. Le facteur $\omega$ donne l'amplitude, et le facteur $i$ un retard d'un quart de période.
+
+<Quiz module="maxwell" part="check" />
+
+<LoopChallenge />
+
+### Le potentiel vecteur
+
+Comme $\mathrm{div}\,\vec B = 0$, on peut toujours écrire $\vec B$ comme le rotationnel d'un autre champ, le potentiel vecteur $\vec A$. Pour une boucle, cela veut dire que la circulation de $\vec A$ est égale au flux de $\vec B$ : c'est ce que montre la figure.
+
+En remplaçant $\vec B$ dans l'équation de Faraday, on trouve que $\vec E + \partial\vec A/\partial t$ ne circule jamais. C'est donc le gradient d'un nombre, $-V$, où $V$ est le potentiel électrique créé par les charges :
+
+$$
+\vec E = -\frac{\partial \vec A}{\partial t} - \overrightarrow{\mathrm{grad}}\,V, \qquad \vec B = \overrightarrow{\mathrm{rot}}\,\vec A
+$$
+
+Pourquoi ajouter un champ de plus ? Parce qu'il est plus simple que les deux autres. Chaque morceau de courant crée un potentiel $\vec A$ parallèle à lui. Ici, le courant est selon $x$ : $\vec A$ n'a que la composante $A_x$, partout.
+
+<ThreeFields
+  caption={
+    <>
+      Les quatre composantes autour de la même antenne, à choisir au-dessus de
+      la carte. En bas, trois d'entre elles au point entouré, au cours du
+      temps. Le cadran est réglé sur la plus grande des amplitudes.
+    </>
+  }
+/>
+
+- **Loin, droit devant** (le point de départ). $\vec E$ et $\vec B$ ont la même amplitude et passent par leur maximum au même instant. Le potentiel a un quart de période d'avance sur eux : $V$ ne joue presque plus aucun rôle, et $E_x \approx i\omega A_x$.
+- **Loin, au-dessus de l'antenne** ($x = 2{,}5$, $z = 0$). $\omega A_x$ vaut 0,40, mais $\vec E$ seulement 0,05 et $\vec B$ zéro. Le terme des charges compense presque celui de $\vec A$. Une antenne n'éclaire pas le long de son axe.
+- **Choisir la carte $E_z$.** Elle est vide sur l'axe $z$ et remplie sur les côtés : $\vec E$ s'incline pour rester perpendiculaire à la direction dans laquelle l'onde s'éloigne.
+
+### L'onde plane
+
+Loin de la source, la courbure des ondes ne se voit plus. Soit $\vec u$ le vecteur de longueur 1 dans la direction où l'onde avance. Les équations donnent alors :
+
+$$
+\vec B = \frac{1}{c}\,\vec u\times\vec E, \qquad \vec E\cdot\vec u = 0
+$$
+
+Les deux champs sont perpendiculaires entre eux et à la direction de l'onde. Ils oscillent en phase, et leurs amplitudes sont dans un rapport $c$.
+
+<Theory title="D'où vient l'onde">
+
+Dans le vide, sans charge ni courant, on prend le rotationnel de l'équation de Faraday et on remplace $\overrightarrow{\mathrm{rot}}\,\vec B$ par $\frac{1}{c^2}\partial\vec E/\partial t$ :
+
+$$
+\overrightarrow{\mathrm{rot}}\,(\overrightarrow{\mathrm{rot}}\,\vec E) = -\frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2}
+$$
+
+Le double rotationnel vaut $\overrightarrow{\mathrm{grad}}(\mathrm{div}\,\vec E) - \Delta\vec E$, où $\Delta$, le laplacien, est la somme des dérivées secondes selon $x$, $y$ et $z$. Comme $\mathrm{div}\,\vec E = 0$, il reste l'équation d'onde :
+
+$$
+\Delta\vec E = \frac{1}{c^2}\frac{\partial^2\vec E}{\partial t^2}
+$$
+
+Le terme $\frac{1}{c^2}\partial\vec E/\partial t$ est celui que Maxwell a ajouté. Sans lui, il n'y aurait pas d'onde. Et $c = 1/\sqrt{\varepsilon_0\mu_0}$ se calcule avec deux constantes mesurées sur des charges et des aimants : c'est ainsi que Maxwell a compris que la lumière est une onde électromagnétique.
+
+</Theory>
+
+<Theory title="Pourquoi les champs sont perpendiculaires à la direction">
+
+Pour une onde plane $\vec E\,e^{i(\vec k\cdot\vec r - \omega t)}$, où $\vec k = k\,\vec u$ et $k = \omega/c$, dériver par rapport à la position revient à multiplier par $i\vec k$. Les équations deviennent des produits de vecteurs :
+
+$$
+\vec k\cdot\vec E = 0, \qquad \vec k\times\vec E = \omega\vec B
+$$
+
+La première dit que $\vec E$ est perpendiculaire à $\vec k$. La seconde donne $\vec B$, perpendiculaire aux deux, d'amplitude $kE/\omega = E/c$. Il n'y a aucun facteur $i$ : les deux champs sont en phase.
+
+</Theory>
+
+<Theory title="Il y a plusieurs potentiels pour les mêmes champs">
+
+Soit $\chi$ une fonction quelconque de la position et du temps. En remplaçant $\vec A$ par $\vec A + \overrightarrow{\mathrm{grad}}\,\chi$ et $V$ par $V - \partial\chi/\partial t$, on ne change ni $\vec E$ ni $\vec B$. Choisir l'un de ces potentiels s'appelle choisir une **jauge**.
+
+Les figures utilisent la jauge de Lorenz, $\mathrm{div}\,\vec A + \frac{1}{c^2}\partial V/\partial t = 0$. C'est elle qui rend $\vec A$ simple : chaque composante obéit à sa propre équation d'onde, avec pour source la même composante du courant.
+
+$$
+\Delta\vec A - \frac{1}{c^2}\frac{\partial^2\vec A}{\partial t^2} = -\mu_0\,\vec j
+$$
+
+La carte de $A_x$ dépend donc de ce choix. Celles de $\vec E$ et de $\vec B$, et la circulation de $\vec A$ le long d'une boucle fermée, n'en dépendent pas.
+
+</Theory>
+
+<Quiz module="maxwell" part="exercises" />
+
+<Pitfall>
+
+Imaginer que $\vec E$ et $\vec B$ se créent l'un l'autre à tour de rôle, l'un étant maximal quand l'autre est nul. Dans une onde plane, ils sont maximaux au même endroit et au même instant. L'équation de Faraday relie la variation de $\vec B$ dans le temps à celle de $\vec E$ dans l'espace, pas la valeur de l'un à celle de l'autre un peu plus tard. Et les deux viennent du même courant, celui de la source.
+
+</Pitfall>
+
+<Bridge chapter="em" module="maxwell">
+
+On a pris le champ de l'antenne comme donné. Il reste à le calculer à partir du courant, pour une source de n'importe quelle forme, et à savoir à partir de quelle distance on peut le simplifier.
+
+</Bridge>

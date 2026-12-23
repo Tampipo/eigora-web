@@ -7,8 +7,14 @@
  */
 import type {
   HTTPValidationError,
+  LoopRequest,
+  LoopResponse,
+  PolarisationRequest,
+  PolarisationResponse,
   PropagationRequest,
   PropagationResponse,
+  RadiationRequest,
+  RadiationResponse,
   WavesRequest,
   WavesResponse
 } from '.././schemas';
@@ -106,6 +112,146 @@ export const propagationV1EmPropagationPost = async (propagationRequest: Propaga
     headers: { 'Content-Type': 'application/json', ...options?.headers },
     body: JSON.stringify(
       propagationRequest,)
+  }
+);}
+
+
+/**
+ * Follow the polarisation of a plane wave through polarisers and plates.
+
+One stage per gap between elements. The phase gained along the way is left
+out: at a distance z behind an element, multiply by exp(ikz).
+ * @summary Polarisation
+ */
+export type polarisationV1EmPolarisationPostResponse200 = {
+  data: PolarisationResponse
+  status: 200
+}
+
+export type polarisationV1EmPolarisationPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type polarisationV1EmPolarisationPostResponseSuccess = (polarisationV1EmPolarisationPostResponse200) & {
+  headers: Headers;
+};
+export type polarisationV1EmPolarisationPostResponseError = (polarisationV1EmPolarisationPostResponse422) & {
+  headers: Headers;
+};
+
+export type polarisationV1EmPolarisationPostResponse = (polarisationV1EmPolarisationPostResponseSuccess | polarisationV1EmPolarisationPostResponseError)
+
+export const getPolarisationV1EmPolarisationPostUrl = () => {
+
+
+  
+
+  return `/v1/em/polarisation`
+}
+
+export const polarisationV1EmPolarisationPost = async (polarisationRequest: PolarisationRequest, options?: RequestInit): Promise<polarisationV1EmPolarisationPostResponse> => {
+  
+  return customFetch<polarisationV1EmPolarisationPostResponse>(getPolarisationV1EmPolarisationPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      polarisationRequest,)
+  }
+);}
+
+
+/**
+ * Potential and fields around a source, near and far.
+
+One complex map each: the page animates them and reads them at any point.
+ * @summary Radiation
+ */
+export type radiationV1EmRadiationPostResponse200 = {
+  data: RadiationResponse
+  status: 200
+}
+
+export type radiationV1EmRadiationPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type radiationV1EmRadiationPostResponseSuccess = (radiationV1EmRadiationPostResponse200) & {
+  headers: Headers;
+};
+export type radiationV1EmRadiationPostResponseError = (radiationV1EmRadiationPostResponse422) & {
+  headers: Headers;
+};
+
+export type radiationV1EmRadiationPostResponse = (radiationV1EmRadiationPostResponseSuccess | radiationV1EmRadiationPostResponseError)
+
+export const getRadiationV1EmRadiationPostUrl = () => {
+
+
+  
+
+  return `/v1/em/radiation`
+}
+
+export const radiationV1EmRadiationPost = async (radiationRequest: RadiationRequest, options?: RequestInit): Promise<radiationV1EmRadiationPostResponse> => {
+  
+  return customFetch<radiationV1EmRadiationPostResponse>(getRadiationV1EmRadiationPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      radiationRequest,)
+  }
+);}
+
+
+/**
+ * Follow A and E around a rectangle, and add up B inside it.
+
+curl A = B and curl E = -dB/dt make the three results the same number, up to a
+factor i omega. Each one is computed on its own.
+ * @summary Loop
+ */
+export type loopV1EmLoopPostResponse200 = {
+  data: LoopResponse
+  status: 200
+}
+
+export type loopV1EmLoopPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+    
+export type loopV1EmLoopPostResponseSuccess = (loopV1EmLoopPostResponse200) & {
+  headers: Headers;
+};
+export type loopV1EmLoopPostResponseError = (loopV1EmLoopPostResponse422) & {
+  headers: Headers;
+};
+
+export type loopV1EmLoopPostResponse = (loopV1EmLoopPostResponseSuccess | loopV1EmLoopPostResponseError)
+
+export const getLoopV1EmLoopPostUrl = () => {
+
+
+  
+
+  return `/v1/em/loop`
+}
+
+export const loopV1EmLoopPost = async (loopRequest: LoopRequest, options?: RequestInit): Promise<loopV1EmLoopPostResponse> => {
+  
+  return customFetch<loopV1EmLoopPostResponse>(getLoopV1EmLoopPostUrl(),
+  {      
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      loopRequest,)
   }
 );}
 

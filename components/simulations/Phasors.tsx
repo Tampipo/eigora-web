@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Tanguy Marsault - Eigora
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useCallback, useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useTranslations } from "next-intl";
 
 import { COLORS } from "./plot-theme";
@@ -14,9 +14,11 @@ import { PlotLegend } from "./PlotLegend";
 // that the height of the arrow is the field at that instant.
 
 export interface Phasor {
-  name: string;
+  name: ReactNode;
   re: number;
   im: number;
+  /** Drawn wide and pale, for a line that another one should cover. */
+  under?: boolean;
 }
 
 type Tick = (phase: number) => void;
@@ -27,6 +29,8 @@ const [T0, T1] = [205, 505];
 const PERIODS = 2;
 export const WAVE_LINES = [COLORS.series[2], COLORS.series[3]];
 const TOTAL = COLORS.reference;
+const PALE = "rgba(232,235,242,0.4)";
+const lineOf = ({ under }: Phasor, n: number) => (under ? PALE : WAVE_LINES[n]);
 
 /** What links the arrows to the animated map: give `onFrame` to the map. */
 export function useClock() {
@@ -40,6 +44,7 @@ export function Phasors({
   total,
   full,
   tick,
+  apart,
 }: {
   /** The waves added at this point, drawn tip to tail. */
   waves: Phasor[];
@@ -47,6 +52,8 @@ export function Phasors({
   /** Amplitude that fills the dial. */
   full: number;
   tick: RefObject<Tick>;
+  /** Quantities to compare, not to add: every arrow starts from the centre. */
+  apart?: boolean;
 }) {
   const t = useTranslations("sims.phasors");
   const dial = useRef<SVGGElement | null>(null);
@@ -85,7 +92,7 @@ export function Phasors({
     [CX - scale * im, CY - scale * re] as const;
 
   const starts = waves.map((_, n) =>
-    waves.slice(0, n).reduce((sum, w) => ({ re: sum.re + w.re, im: sum.im + w.im }), {
+    waves.slice(0, apart ? 0 : n).reduce((sum, w) => ({ re: sum.re + w.re, im: sum.im + w.im }), {
       re: 0,
       im: 0,
     }),
@@ -95,7 +102,10 @@ export function Phasors({
     <div>
       <PlotLegend
         items={[
-          ...waves.map((w, n) => ({ name: w.name, style: `2px solid ${WAVE_LINES[n]}` })),
+          ...waves.map((w, n) => ({
+            name: w.name,
+            style: `${w.under ? 6 : 2}px solid ${lineOf(w, n)}`,
+          })),
           { name: total.name, style: `3px solid ${TOTAL}` },
         ]}
       />
@@ -104,14 +114,22 @@ export function Phasors({
         <line x1={CX} x2={CX} y1={CY - RADIUS} y2={CY + RADIUS} stroke={COLORS.grid} />
         <line x1={CX - RADIUS} x2={T1} y1={CY} y2={CY} stroke={COLORS.axis} />
         <line x1={T0} x2={T0} y1={CY - RADIUS} y2={CY + RADIUS} stroke={COLORS.axis} />
-        <text x={T0 + 6} y={CY - RADIUS + 8} fontSize={11} fill={COLORS.muted}>
-          E(t)
-        </text>
+        {!apart && (
+          <text x={T0 + 6} y={CY - RADIUS + 8} fontSize={11} fill={COLORS.muted}>
+            E(t)
+          </text>
+        )}
         <text x={T1} y={H - 4} fontSize={11} fill={COLORS.muted} textAnchor="end">
           {t("time", { count: PERIODS })}
         </text>
         {waves.map((w, n) => (
-          <polyline key={n} points={trace(w)} fill="none" stroke={WAVE_LINES[n]} strokeWidth={1.4} />
+          <polyline
+            key={n}
+            points={trace(w)}
+            fill="none"
+            stroke={lineOf(w, n)}
+            strokeWidth={w.under ? 6 : 1.4}
+          />
         ))}
         <polyline points={trace(total)} fill="none" stroke={TOTAL} strokeWidth={2.4} />
         <line ref={link} stroke={COLORS.faint} strokeDasharray="4 4" />
@@ -121,8 +139,8 @@ export function Phasors({
               key={n}
               from={place(starts[n])}
               to={place({ re: starts[n].re + w.re, im: starts[n].im + w.im })}
-              color={WAVE_LINES[n]}
-              width={2}
+              color={lineOf(w, n)}
+              width={w.under ? 6 : 2}
             />
           ))}
           <Arrow from={[CX, CY]} to={place(total)} color={TOTAL} width={3} />

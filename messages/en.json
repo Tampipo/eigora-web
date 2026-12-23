@@ -173,6 +173,21 @@
         "title": "Light as fields",
         "summary": "A field that oscillates at every point, summed up by an amplitude and a phase. Adding two lights, and sometimes getting darkness.",
         "tags": "electric field, plane wave, complex amplitude, phase, interference, intensity"
+      },
+      "polarisation": {
+        "title": "Polarisation",
+        "summary": "The electric field has a direction, and this direction moves: linear, circular or elliptic light, and how to turn one into another.",
+        "tags": "polarisation, Malus's law, polariser, quarter-wave plate, circular, linear"
+      },
+      "maxwell": {
+        "title": "Maxwell's equations, and the fields A, E and B",
+        "summary": "Following the fields around a loop to see what the equations say, then where the vector potential and the wave come from.",
+        "tags": "Maxwell's equations, magnetic field, vector potential, Faraday, circulation, flux, wave equation"
+      },
+      "radiation": {
+        "title": "Field of a source",
+        "summary": "A current that oscillates sends light: the exact field near it and far from it, and the three approximations that make it simpler.",
+        "tags": "radiation, dipole, antenna, near field, far field, dipole approximation"
       }
     }
   },
@@ -687,6 +702,112 @@
         "yours": "your wave",
         "done": "All three points are dark. Look at the map in intensity: the light has gone elsewhere."
       }
+    },
+    "polarisation": {
+      "canvas": "Light travelling from left to right, with the motion of the electric field seen face on between the elements. {summary}",
+      "faceOn": "the field seen face on, receiving the light",
+      "polariser": "polariser",
+      "plate": "plate",
+      "kind": {
+        "dark": "dark",
+        "linear": "linear",
+        "left": "left circular",
+        "right": "right circular",
+        "ellipticLeft": "left elliptic",
+        "ellipticRight": "right elliptic"
+      },
+      "alongX": "amplitude along x",
+      "alongY": "amplitude along y",
+      "delay": "delay of y after x",
+      "last": "axis of the polariser",
+      "middle": "axis of the added polariser",
+      "addMiddle": "add a polariser before it",
+      "axisOfPolariser": "axis of the polariser",
+      "axisOfPlate": "fast axis of the plate",
+      "challenge": {
+        "title": "Challenge: make a polarisation",
+        "result": "light obtained: {kind}",
+        "done": "A quarter-wave plate goes from linear to circular and back, a half-wave plate turns linear light, and neither loses any light.",
+        "circular": {
+          "intro": "The light arrives polarised along x. Turn the quarter-wave plate to get the left circular light drawn with dashes.",
+          "hint": "the two axes of the plate need equal shares, and the rotation must go the right way"
+        },
+        "turn": {
+          "intro": "The light arrives polarised along x. Turn the half-wave plate so that it leaves linear, at 60° from x.",
+          "hint": "a half-wave plate sends the polarisation to the other side of its axis, like a mirror"
+        },
+        "straighten": {
+          "intro": "The light arrives left circular. Turn the quarter-wave plate so that it leaves linear, at 30° from x.",
+          "hint": "the output is always linear, at 45° from the axis of the plate"
+        },
+        "dark": {
+          "intro": "The light arrives left circular. With the quarter-wave plate and the polariser, put it out completely.",
+          "hint": "look at the polarisation between the two elements, then cross the polariser with it"
+        }
+      },
+      "view": {
+        "oblique": "At an angle",
+        "side": "From the side",
+        "front": "Face on"
+      }
+    },
+    "loop": {
+      "canvas": "A field around a small antenna, and a rectangular loop centred at x = {x}, z = {z}, in wavelengths. Drag the loop to move it.",
+      "width": "width, along z",
+      "height": "height, along x",
+      "amplitudes": "amplitudes (largest value over time)",
+      "challenge": {
+        "title": "Challenge: set the loop",
+        "name": "loop {width} λ wide",
+        "most": {
+          "intro": "The loop is centred 5 λ away from the antenna. What is the smallest width for which the circulation of E goes through a maximum?",
+          "hint": "the two vertical sides must receive opposite fields"
+        },
+        "none": {
+          "intro": "What is the smallest width that almost cancels the circulation of E?",
+          "hint": "the loop must hold as much blue as orange"
+        },
+        "again": {
+          "intro": "And the next width that almost cancels it? This time, the values are hidden.",
+          "hint": "how many wavelengths must be added?"
+        },
+        "hidden": "The values appear when you check.",
+        "done": "A maximum at λ/2, almost nothing at λ, then at 2 λ. A little circulation is left, because the wave gets weaker between the two sides."
+      }
+    },
+    "radiation": {
+      "pointCanvas": "A field around a small antenna at the origin, and a point at x = {x}, z = {z}, in wavelengths. Drag the point to move it.",
+      "wireCanvas": "A field around a wire {length} wavelengths long, along the x axis.",
+      "drag": "Drag the circle on the map to choose the point.",
+      "amplitudes": "amplitudes (largest value over time) at the chosen point, {r} λ from the antenna",
+      "allowed": "allowed gap",
+      "atPoint": "at the chosen point",
+      "distance": "distance to the antenna",
+      "gap": "gap with a plane wave",
+      "law": "1/r",
+      "ahead": "distance r / λ, straight ahead",
+      "amplitude": "amplitude",
+      "worst": "largest gap between the two curves",
+      "length": "length of the wire",
+      "dipole": "dipole",
+      "wire": "wire",
+      "challenge": {
+        "title": "Challenge: the length of the wire",
+        "name": "wire of {length} λ",
+        "small": "What is the longest wire that can be replaced by a dipole, if a gap of 10% is allowed?",
+        "dark": "What is the shortest wire that sends nothing at 30° from the z axis?",
+        "blind": "And at 45°? This time, predict the length without the figure.",
+        "short": "the wire to find is longer",
+        "long": "the wire to find is shorter",
+        "hidden": "The figure appears when you check.",
+        "done": "0.36 λ, then 2 λ and 1.41 λ. In the last two cases, L sin θ is one wavelength."
+      },
+      "dark": "direction θ without light",
+      "none": "none",
+      "scale": "Scale:",
+      "linear": "linear",
+      "log": "logarithmic",
+      "circles": "from one circle to the next: 10 times more light"
     }
   }
 }
